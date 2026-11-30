@@ -1,0 +1,130 @@
+# Pubblica il sito su Aruba ogni volta che cambia la cartella public/.
+# Alla prima esecuzione salva una copia completa del vecchio sito (artifact "vecchio-sito-aruba")
+# e solo dopo sostituisce i file sul server.
+# Servono tre "Repository secrets": FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+# Facoltativo: la variabile FTP_DIR (cartella del sito sul server); se manca viene trovata da sola.
+
+name: Pubblica su Aruba
+
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', '.github/workflows/pubblica-su-aruba.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: aruba
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_DIR: ${{ vars.FTP_DIR }}
+    steps:
+      - name: Controllo dati FTP
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Mancano i dati FTP. Aggiungi FTP_SERVER, FTP_USERNAME e FTP_PASSWORD in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Installa lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Prepara la connessione
+        run: |
+          cat > ~/.lftprc <<'EOF'
+          set ftp:ssl-allow true
+          set ssl:verify-certificate false
+          set ftp:passive-mode true
+          set net:max-retries 3
+          set net:timeout 30
+          set net:reconnect-interval-base 5
+          EOF
+          printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
+          chmod 600 ~/.netrc
+
+      - name: Trova la cartella del sito sul server
+        id: dir
+        run: |
+          if [ -n "$FTP_DIR" ]; then DIR="$FTP_DIR"; else
+            LIST=$(lftp -c "open $FTP_SERVER; cls -1" | tr -d '\r')
+            echo "Contenuto della cartella principale FTP:"; echo "$LIST"
+            DIR=""
+            for c in www.braccobrand.com braccobrand.com public_html htdocs www; do
+              if echo "$LIST" | grep -qx "$c/\?"; then DIR="/$c"; break; fi
+            done
+            if [ -z "$DIR" ]; then
+              echo "::error::Non trovo la cartella del sito sul server (vedi elenco sopra). Crea la variabile FTP_DIR in Settings > Secrets and variables > Actions > Variables."
+              exit 1
+            fi
+          fi
+          echo "Cartella del sito: $DIR"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Esiste già la copia del vecchio sito?
+        id: backup
+        run: |
+          if git ls-remote --exit-code --heads origin backup-vecchio-sito >/dev/null 2>&1; then
+            echo "fatto=si" >> "$GITHUB_OUTPUT"; echo "Copia del vecchio sito già presente: la salto."
+          else
+            echo "fatto=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Scarica il vecchio sito (solo la prima volta)
+        if: steps.backup.outputs.fatto == 'no'
+        run: |
+          mkdir -p vecchio-sito
+          lftp -c "open $FTP_SERVER; mirror --parallel=4 --verbose=1 '${{ steps.dir.outputs.dir }}' vecchio-sito"
+          echo "File salvati: $(find vecchio-sito -type f | wc -l)"; du -sh vecchio-sito
+
+      - name: Conserva la copia come allegato (90 giorni)
+        if: steps.backup.outputs.fatto == 'no'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vecchio-sito-aruba
+          path: vecchio-sito
+          retention-days: 90
+          include-hidden-files: true
+
+      - name: Conserva la copia nel ramo backup-vecchio-sito
+        if: steps.backup.outputs.fatto == 'no'
+        run: |
+          find vecchio-sito -type f -size +90M -print -delete || true
+          cd vecchio-sito
+          git init -q -b backup-vecchio-sito
+          git config user.name "Pubblicazione automatica"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Copia del vecchio sito prima della sostituzione" || git commit -q --allow-empty -m "Copia del vecchio sito (vuota)"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" backup-vecchio-sito
+
+      - name: Carica il nuovo sito
+        run: |
+          lftp -c "open $FTP_SERVER; mirror -R --delete --parallel=4 --verbose=1 --exclude-glob cgi-bin/ public/ '${{ steps.dir.outputs.dir }}'"
+
+      - name: Controlla che il sito risponda
+        run: |
+          sleep 10
+          for u in https://www.braccobrand.com/ https://braccobrand.com/ http://www.braccobrand.com/; do
+            code=$(curl -s -o /tmp/p.html -w '%{http_code}' -L "$u" || true)
+            echo "$u -> $code"
+            if [ "$code" = "200" ] && grep -q 'BraccoBrand' /tmp/p.html; then echo "Il nuovo sito è online."; exit 0; fi
+          done
+          echo "::warning::Il sito non risponde ancora con la pagina nuova: potrebbe servire qualche minuto (cache) oppure la cartella FTP non è quella giusta."
+
+      - name: Pulizia
+        if: always()
+        run: rm -f ~/.netrc

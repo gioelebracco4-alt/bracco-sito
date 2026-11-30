@@ -1,14 +1,16 @@
 # Sito BraccoBrand — Calore & Design
 
-Sito di Ceramiche Bracco srl (Petralia Soprana): stufe a pellet e a legna, piastrelle, arredo bagno e parquet.
+Sito di Ceramiche Bracco S.r.l. unipersonale (Petralia Soprana): stufe, minipiscine, arredo bagno,
+pavimenti e rivestimenti, parquet e porte. Online su https://www.braccobrand.com (hosting Aruba).
 
-## Struttura
+## Come funziona
+- Il sito è nella cartella `public/`: `index.html` più la cartella `assets/` (foto, video, dati, script).
+- Ogni modifica a `public/` salvata sul ramo `main` va online da sola su Aruba
+  (vedi la scheda **Actions** di GitHub, «Pubblica su Aruba»).
+- La copia del vecchio sito, salvata prima della prima pubblicazione, è nel ramo `backup-vecchio-sito`.
 
-- `index.html` — anteprima con selettore Desktop / Mobile (mostra `sito.html`)
-- `sito.html` — il sito completo, con CSS, font, logo e JS incorporati
-- `assets/img`, `assets/video` — foto e video usati dal sito
-- `sorgente/` — i file sorgente del sito (HTML, CSS, JS, font, logo)
-  - `sorgente/build-preview.py` — rigenera `sito.html` e l'anteprima:
-    `python3 sorgente/build-preview.py sorgente <cartella-output>`
+## Vederlo sul proprio computer
+Aprire un terminale nella cartella `public/` e lanciare `python3 -m http.server 8000`,
+poi aprire http://localhost:8000 nel browser.
 
-Per vederlo in locale basta aprire `index.html` (o `sito.html`) nel browser.
+Regole di lavoro e sezioni bloccate: vedi `CLAUDE.md`.

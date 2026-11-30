@@ -1,0 +1,256 @@
+<title>Conformità BraccoBrand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Fascicolo per lo studio legale: colonna di lettura stretta, tabelle larghe scorrevoli, indice in testa */
+:root{
+  --bg:#fbfbf9; --paper:#ffffff; --fg:#1d1f1b; --muted:#5c6157; --line:#dfe2da;
+  --accent:#467a17; --accent-soft:#eef5e6; --warn:#8a5a00; --warn-soft:#fbf3e2;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141613; --paper:#1b1e1a; --fg:#e8ebe4; --muted:#a3a99c; --line:#30352d;
+  --accent:#9bd35a; --accent-soft:#223019; --warn:#f0c068; --warn-soft:#33291a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141613; --paper:#1b1e1a; --fg:#e8ebe4; --muted:#a3a99c; --line:#30352d;
+  --accent:#9bd35a; --accent-soft:#223019; --warn:#f0c068; --warn-soft:#33291a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(30px,5vw,44px);margin:6px 0 10px}
+h2{font-size:26px;margin:56px 0 14px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+h3{font-size:19px;margin:24px 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.meta{color:var(--muted);font-size:14px}
+.draft{background:var(--warn-soft);color:var(--fg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);
+  border-radius:6px;padding:14px 16px;margin:22px 0;font-size:14.5px}
+.draft strong{color:var(--warn)}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 24px;margin:26px 0 0;padding:0;list-style:none;font-size:14px}
+nav.toc a{color:var(--fg);text-decoration:none;display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line)}
+nav.toc a span{color:var(--accent);font-weight:600;min-width:1.4em}
+nav.toc a:hover{color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+table.wide{min-width:980px}
+table.mid{min-width:680px}
+td.num{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+td.pt{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-bottom:3px}
+.ob{background:var(--accent-soft);color:var(--accent)}
+.bp{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.na{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.wa{background:var(--warn-soft);color:var(--warn)}
+code{font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;color:var(--fg)}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.ph{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--warn-soft);padding:1px 5px;border-radius:4px}
+ol.qs{counter-reset:q;list-style:none;padding:0;display:grid;gap:10px}
+ol.qs li{counter-increment:q;display:grid;grid-template-columns:2.2em 1fr;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0}
+ol.qs li::before{content:counter(q);font-family:var(--serif);font-size:22px;color:var(--accent);line-height:1}
+ol.qs li>div{min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px}
+.cols>div{min-width:0}
+footer{margin-top:64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<header class="prose">
+  <div class="eyebrow">Fascicolo per la revisione legale</div>
+  <h1>Conformità del sito www.braccobrand.com</h1>
+  <div class="meta">Report tecnico del 30/11/2026 · Versione del sito: anteprima 276 · Titolare: Ceramiche Bracco S.r.l. unipersonale, P.IVA 06578710821</div>
+  <div class="draft"><strong>BOZZA.</strong> I testi legali pubblicati nell'anteprima del sito (informativa privacy, cookie policy, note legali, informative brevi dei moduli) sono bozze preparate sulla base del funzionamento reale del sito. Vanno rivisti da un avvocato o consulente privacy prima della messa online. Le domande aperte sono raccolte nella sezione 5.</div>
+  <p>Il sito è una vetrina dello showroom (stufe, arredo bagno, pavimenti, porte, minipiscine) ospitata da Aruba. Non vende online e non mostra prezzi. Raccoglie contatti con una registrazione facoltativa all'ingresso e con il modulo del simulatore «Render» del bagno. I contatti finiscono in un foglio Google e in una notifica email al negozio. Gli altri contatti passano da WhatsApp, aperto dall'utente.</p>
+</header>
+
+<nav class="toc" aria-label="Indice">
+  <a href="#s1"><span>1</span>I 20 punti di verifica</a>
+  <a href="#s2"><span>2</span>Modifiche visibili sul sito</a>
+  <a href="#s3"><span>3</span>Dati da compilare</a>
+  <a href="#s4"><span>4</span>Responsabili del trattamento e DPA</a>
+  <a href="#s5"><span>5</span>Questioni per l'avvocato</a>
+  <a href="#s6"><span>6</span>Contrasto dei colori</a>
+  <a href="#s7"><span>7</span>Licenze e diritti sulle immagini</a>
+  <a href="#s8"><span>8</span>Procedura per le richieste privacy</a>
+</nav>
+
+<h2 id="s1"><span class="n">01</span>I 20 punti di verifica</h2>
+<p class="prose meta">Legenda: <span class="tag ob">Obbligo</span> requisito di legge · <span class="tag bp">Buona pratica</span> consigliato · <span class="tag na">Non applicabile</span> al sito.</p>
+<div class="scroll"><table class="wide">
+<thead><tr><th>#</th><th>Punto</th><th>Prima</th><th>Intervento</th><th>Esito</th><th>Natura</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="pt">Informativa privacy</td><td>Mini-informativa di 4 righe</td><td>Pagina completa <code>#privacy</code> (art. 13 GDPR), informativa breve accanto ai moduli, link nel footer</td><td>Conforme (bozza)</td><td><span class="tag ob">Obbligo</span></td></tr>
+<tr><td class="num">2</td><td class="pt">Note legali</td><td>Assenti</td><td>Pagina <code>#note-legali</code>: gestore, natura informativa del sito, Render, Conto Termico, regole del profilo, crediti e licenze, foro</td><td>Conforme (bozza)</td><td><span class="tag ob">Obbligo</span> per i dati del gestore (D.Lgs. 70/2003, art. 7); il resto è buona pratica</td></tr>
+<tr><td class="num">3</td><td class="pt">Recesso</td><td>—</td><td>Nessuna modifica: il sito non vende e non incassa pagamenti</td><td>Non applicabile al sito</td><td><span class="tag na">Non applicabile</span> Obbligo solo per vendite a distanza o fuori dai locali (vedi punto 6 della sezione 5)</td></tr>
+<tr><td class="num">4</td><td class="pt">Cookie policy</td><td>Assente</td><td>Pagina <code>#cookie</code> con l'elenco reale: nessun cookie, due memorie tecniche del browser</td><td>Conforme (bozza)</td><td><span class="tag ob">Obbligo</span></td></tr>
+<tr><td class="num">5</td><td class="pt">Banner e terze parti</td><td>Mappa OpenStreetMap caricata in automatico, libreria di riserva da Cloudflare, invio dei moduli con cookie Google</td><td>Rimossi OpenStreetMap e Cloudflare; moduli inviati senza cookie</td><td>Nessun dato a terzi senza un'azione dell'utente: il banner <strong>non serve</strong></td><td><span class="tag ob">Obbligo</span> (consenso preventivo)</td></tr>
+<tr><td class="num">6</td><td class="pt">Moduli e consensi</td><td>Casella «acconsento al trattamento», caselle già spuntate nel Render, nessuna prova del consenso</td><td>Formula «Ho letto l'informativa», caselle sempre vuote, offerte facoltative e separate, informativa breve, registro con testo accettato e versione dell'informativa</td><td>Conforme</td><td><span class="tag ob">Obbligo</span></td></tr>
+<tr><td class="num">7</td><td class="pt">Minimizzazione</td><td>Comune obbligatorio nella registrazione; registro di ogni «Accesso al sito»</td><td>Comune facoltativo nella registrazione e nel profilo (resta obbligatorio nel Render, per il sopralluogo); eliminato il registro degli accessi; i clic su WhatsApp vengono contati senza il testo del messaggio</td><td>Conforme</td><td><span class="tag ob">Obbligo</span></td></tr>
+<tr><td class="num">8</td><td class="pt">Servizi esterni e font</td><td>Font già incorporati; un precaricamento inutilizzato; riserva Cloudflare</td><td>Rimossi il precaricamento inutilizzato e Cloudflare. Elenco dei fornitori e DPA nella sezione 4</td><td>Font serviti dal sito (Bodoni Moda, Prata, Archivo, Cormorant)</td><td><span class="tag ob">Obbligo</span> (artt. 28 e 44 GDPR)</td></tr>
+<tr><td class="num">9</td><td class="pt">Dark pattern</td><td>Finestra di registrazione a ogni sessione</td><td>Saltabile («Salta», X, Esc, clic fuori, «Continua senza registrarti»); se saltata non ricompare per 30 giorni; mai sopra le pagine legali. Nessun conto alla rovescia né «ultimi pezzi»</td><td>Conforme. <span class="tag wa">Da valutare</span> titolo «Imperdibile, questa settimana»</td><td><span class="tag ob">Obbligo</span> (Codice del Consumo, artt. 20–23)</td></tr>
+<tr><td class="num">10</td><td class="pt">Prezzi</td><td>Nessun prezzo di prodotto</td><td>Nessuna modifica. Il calcolatore Conto Termico mostra incentivi, non prezzi, con l'avviso «importi indicativi». Le schede delle stufe rimandano all'etichetta energetica</td><td>Conforme</td><td><span class="tag ob">Obbligo</span> solo se si pubblicano prezzi</td></tr>
+<tr><td class="num">11</td><td class="pt">Recensioni</td><td>Nessuna recensione</td><td>Nessuna modifica («5 stelle» indica la certificazione ambientale DM 186/2017, non recensioni)</td><td>Conforme</td><td><span class="tag ob">Obbligo</span> se presenti</td></tr>
+<tr><td class="num">12</td><td class="pt">Promesse</td><td>Nessun «migliore», «garantito» o «assicurato»; Conto Termico già con «fino a» e avviso</td><td>Testi invariati; le note legali precisano che l'incentivo dipende da prodotto e requisiti e lo stabilisce il GSE</td><td>Conforme</td><td><span class="tag ob">Obbligo</span> (pratiche commerciali)</td></tr>
+<tr><td class="num">13</td><td class="pt">Testi alternativi</td><td>26 immagini con alt; campioni colore delle schede senza descrizione</td><td>Alt descrittivo sul campione colore (marca, modello, colore). Le foto decorative restano con alt vuoto</td><td>Conforme</td><td><span class="tag bp">Buona pratica</span> (vedi nota EAA)</td></tr>
+<tr><td class="num">14</td><td class="pt">Contrasto</td><td>—</td><td>Solo segnalazione, colori non modificati (sezione 6)</td><td>Da decidere</td><td><span class="tag bp">Buona pratica</span></td></tr>
+<tr><td class="num">15</td><td class="pt">Tastiera</td><td>Tutto raggiungibile; Esc chiude le finestre; indicatore di focus presente</td><td>Errori dei moduli annunciati ai lettori di schermo (<code>role="alert"</code>); nome accessibile al pulsante WhatsApp della barra</td><td>Conforme</td><td><span class="tag bp">Buona pratica</span></td></tr>
+<tr><td class="num">16</td><td class="pt">Dati nel footer</td><td>Solo «Ceramiche Bracco srl»</td><td>Sede legale, P.IVA, REA, capitale sociale e PEC inseriti come segnaposto</td><td><span class="tag wa">Da compilare</span></td><td><span class="tag ob">Obbligo</span> (art. 2250 c.c.; art. 35 DPR 633/1972)</td></tr>
+<tr><td class="num">17</td><td class="pt">Minori</td><td>—</td><td>Dichiarazione «ho almeno 18 anni» nella casella dell'informativa (registrazione e Render), senza data di nascita; paragrafo «Minori» nell'informativa</td><td>Conforme</td><td><span class="tag bp">Buona pratica</span></td></tr>
+<tr><td class="num">18</td><td class="pt">Comunicazioni commerciali</td><td>Solo notifiche interne al negozio</td><td>Nessuna email commerciale. Offerte solo su WhatsApp con consenso, revoca con «STOP». Nessun telemarketing: manca un consenso specifico per il telefono</td><td>Conforme</td><td><span class="tag ob">Obbligo</span> (art. 130 Codice privacy)</td></tr>
+<tr><td class="num">19</td><td class="pt">Licenze</td><td>—</td><td>Solo segnalazione, nulla sostituito (sezione 7)</td><td><span class="tag wa">Da regolarizzare</span> foto dei marchi</td><td><span class="tag ob">Obbligo</span> (diritto d'autore)</td></tr>
+<tr><td class="num">20</td><td class="pt">Diritti dell'interessato</td><td>Nessuno strumento</td><td>Pulsante «Chiedi la cancellazione dei tuoi dati» nel profilo; la richiesta viene registrata con scadenza a 30 giorni e notificata al negozio con le operazioni da fare. Chi non è registrato scrive via email o WhatsApp</td><td>Conforme</td><td><span class="tag ob">Obbligo</span> (artt. 12–22 GDPR)</td></tr>
+</tbody></table></div>
+<p class="prose"><strong>European Accessibility Act.</strong> Si applica al commercio elettronico e ad altri servizi elencati. Il sito è una vetrina senza vendita online, quindi di norma è fuori dal suo ambito. In più, le microimprese che forniscono servizi (meno di 10 dipendenti e fatturato o bilancio fino a 2 milioni di euro) ne sono esentate. Dalla visura camerale del 30/10/2025 risulta 1 addetto al 30/06/2025, quindi l'impresa rientra tra le microimprese (fatturato da confermare sotto i 2 milioni di euro). I punti 13–15 sono applicati come buona pratica.</p>
+
+<h2 id="s2"><span class="n">02</span>Modifiche visibili sul sito</h2>
+<div class="cols">
+<div>
+<h3>Finestra di registrazione</h3>
+<ul>
+<li>Casella: «Ho letto l'informativa privacy e ho almeno 18 anni.»</li>
+<li>Offerte: «…dello showroom (facoltativo).»</li>
+<li>«Comune di residenza (facoltativo)».</li>
+<li>In fondo: «I tuoi dati servono solo a ricontattarti e a gestire il tuo profilo. Informativa privacy».</li>
+<li>Se viene saltata, non ricompare per 30 giorni.</li>
+</ul>
+<h3>Il tuo profilo</h3>
+<ul>
+<li>«Comune di residenza (facoltativo)».</li>
+<li>Pulsante «Chiedi la cancellazione dei tuoi dati», con doppio tocco di conferma.</li>
+</ul>
+<h3>Render bagno, riepilogo finale</h3>
+<ul>
+<li>Casella: «Ho letto l'informativa privacy, ho almeno 18 anni e chiedo di essere ricontattato per questo progetto.»</li>
+<li>Caselle sempre vuote all'apertura.</li>
+<li>Sotto il pulsante: «Usiamo i tuoi dati solo per rispondere a questa richiesta. Informativa privacy».</li>
+</ul>
+</div>
+<div>
+<h3>Contatti</h3>
+<p>Nota sotto il messaggio WhatsApp precompilato: «… Lo invii tu, quando vuoi. · Informativa privacy».</p>
+<h3>Conto Termico</h3>
+<p>La mappa usa solo i confini comunali, senza mappe stradali esterne. Dicitura «Mappa: confini ISTAT, Openpolis (CC-BY 4.0)».</p>
+<h3>Footer</h3>
+<ul>
+<li>Riga del copyright con sede legale, P.IVA, REA, capitale sociale e PEC (segnaposto).</li>
+<li>Link «Privacy · Cookie · Note legali».</li>
+</ul>
+<h3>Nuove pagine</h3>
+<p>«Informativa privacy», «Cookie policy», «Note legali e condizioni d'uso».</p>
+<h3>Non modificati</h3>
+<p>Apertura del sito, promozione «Imperdibile, questa settimana», colori, caratteri, impaginazione e animazioni.</p>
+</div>
+</div>
+
+<h2 id="s3"><span class="n">03</span>Dati da compilare</h2>
+<div class="cols">
+<div>
+<h3>Dati del negozio (inseriti dalla visura del 30/10/2025)</h3>
+<ul>
+<li>Ceramiche Bracco S.r.l. unipersonale, amministratore unico Bracco Cristofaro</li>
+<li>Sede legale: Via Primo Maggio 90, 90026 Petralia Soprana (PA)</li>
+<li>P.IVA e C.F. 06578710821</li>
+<li>REA PA-400151, Registro delle Imprese di Palermo ed Enna</li>
+<li>Capitale sociale € 28.217,72 interamente versato</li>
+<li>PEC ceramichebraccosrl@pec.it</li>
+<li>Email (anche per la privacy): ceramichebracco@gmail.com</li>
+<li>WhatsApp +39 377 962 0456, telefono 0921 641957</li>
+<li>Foro per i non consumatori: Termini Imerese <span class="tag wa">Da verificare</span></li>
+</ul>
+</div>
+<div>
+<h3>Da decidere o verificare</h3>
+<ul>
+<li><span class="ph">[DURATA LOG ARUBA]</span>: dall'area clienti Aruba</li>
+<li>Versione e data dei documenti: <span class="ph">[1.0]</span> del <span class="ph">[GG/MM/AAAA]</span></li>
+<li>Tempi di conservazione proposti: 12 mesi (richieste senza acquisto), 24 mesi (consenso alle offerte), 6 mesi (statistiche dei clic), 5 anni (prova del consenso e delle richieste)</li>
+<li><span class="ph">[SVILUPPATORE / MANUTENTORE]</span>: nome e Paese, se ha accesso a sito, foglio o casella email</li>
+<li><span class="ph">[STUDIO COMMERCIALE]</span>, se riceve dati dei clienti</li>
+</ul>
+</div>
+</div>
+
+<h2 id="s4"><span class="n">04</span>Responsabili del trattamento e DPA</h2>
+<div class="scroll"><table class="mid">
+<thead><tr><th>Con chi</th><th>Perché</th><th>Come</th></tr></thead>
+<tbody>
+<tr><td class="pt">Sviluppatore</td><td>Solo se ha accesso al foglio contatti, alla casella email del negozio, allo script o al pannello Aruba</td><td>Nomina a responsabile del trattamento (art. 28 GDPR), da predisporre</td></tr>
+<tr><td class="pt">Aruba S.p.A.</td><td>Hosting del sito e registri del server</td><td>Accordo sul trattamento incluso nelle condizioni Aruba: da verificare e accettare nell'area clienti</td></tr>
+<tr><td class="pt">Google</td><td>Foglio, script e casella Gmail che contengono i dati dei clienti</td><td><span class="tag wa">Criticità</span> Il negozio oggi usa un account Gmail gratuito, che non prevede un DPA. Proposta: passare a Google Workspace e accettare il Cloud Data Processing Addendum prima di attivare la raccolta dei contatti</td></tr>
+<tr><td class="pt">WhatsApp (Meta)</td><td>WhatsApp Business per richieste e offerte</td><td>Termini di WhatsApp Business e relativi termini sul trattamento dei dati</td></tr>
+<tr><td class="pt">Anthropic</td><td>Una procedura automatica con Claude legge oggi la casella email del negozio; dopo la messa online vi transiterebbero anche le notifiche con i dati dei clienti (USA)</td><td>Da valutare: sospendere la procedura dopo la messa online, oppure limitarla a messaggi senza dati dei clienti</td></tr>
+</tbody></table></div>
+
+<h2 id="s5"><span class="n">05</span>Questioni per l'avvocato</h2>
+<p class="prose">Punti da verificare prima della messa online.</p>
+<ol class="qs">
+<li><div><strong>Testi legali.</strong> Informativa privacy, cookie policy, note legali e informative brevi dei moduli.</div></li>
+<li><div><strong>Base giuridica della registrazione all'ingresso.</strong> La registrazione è facoltativa e i dati servono a «gestire il profilo» (art. 6.1.b). Verificare che la richiesta sia proporzionata e che la possibilità di saltarla basti a escludere un consenso condizionato.</div></li>
+<li><div><strong>Tempi di conservazione</strong> proposti nella sezione 3.</div></li>
+<li><div><strong>Gmail gratuito o Google Workspace</strong> e trasferimento dei dati negli USA (EU-US Data Privacy Framework, clausole contrattuali standard).</div></li>
+<li><div><strong>«Imperdibile, questa settimana».</strong> La sezione è bloccata per volontà del titolare e non è stata toccata. Se la promozione non è davvero limitata alla settimana, il titolo potrebbe configurare un'urgenza ingannevole (art. 23, lett. g, Codice del Consumo). Va aggiornata ogni settimana o rinominata.</div></li>
+<li><div><strong>Contratti del negozio</strong> (fuori dal sito). Informativa e modulo di recesso per i preventivi firmati a casa del cliente o accettati a distanza con acconto; eccezione per i beni su misura (art. 59, lett. c, Codice del Consumo).</div></li>
+<li><div><strong>Liste WhatsApp per le offerte.</strong> Consenso raccolto dal sito con prova salvata (testo accettato e versione dell'informativa); revoca con «STOP»; nessuna chiamata promozionale senza un consenso specifico per il telefono.</div></li>
+<li><div><strong>Foto dei marchi</strong> (sezione 7). Il negozio è rivenditore dei prodotti presentati e riceve le immagini direttamente dalle aziende, tramite cataloghi e materiali per i rivenditori. Verificare se questo rapporto basta a coprire l'uso sul sito (contratti di rivendita, condizioni delle aree riservate) o se conviene una conferma scritta di ciascuna azienda.</div></li>
+</ol>
+
+<h2 id="s6"><span class="n">06</span>Contrasto dei colori</h2>
+<p class="prose">Verifica WCAG 2.1 livello AA. Solo segnalazione: i colori non sono stati modificati.</p>
+<div class="scroll"><table class="mid">
+<thead><tr><th>Dove</th><th>Colore attuale</th><th>Rapporto</th><th>Richiesto</th><th>Alternativa conforme</th></tr></thead>
+<tbody>
+<tr><td>Nota sotto «Invia su WhatsApp»</td><td>#8e8e93 su bianco</td><td class="num">3,26</td><td class="num">4,5</td><td>#75757a (4,58)</td></tr>
+<tr><td>Testi terziari</td><td>#86868b su bianco</td><td class="num">3,62</td><td class="num">4,5</td><td>#75757a (4,58)</td></tr>
+<tr><td>Nomi dei Paesi sulla mappa</td><td>#8d8577 su #c9dde9</td><td class="num">2,61</td><td class="num">4,5</td><td>#655f55 (4,52)</td></tr>
+<tr><td>Nomi dei mari sulla mappa</td><td>#46708e al 72% su #c9dde9</td><td class="num">≈2,1</td><td class="num">4,5</td><td>#4e6270 (4,54)</td></tr>
+<tr><td>Verde del marchio usato come testo</td><td>#83be40 su bianco</td><td class="num">2,23</td><td class="num">4,5</td><td>#59812b (4,57); i testi del sito usano già #467a17 (5,18)</td></tr>
+</tbody></table></div>
+<p class="prose meta">Superano la soglia: testo scuro sulla barra verde (7,54), testi secondari (5,07), verde dei testi (5,18), grigi della registrazione (5,14), verde chiaro su fondo scuro (9,22).</p>
+
+<h2 id="s7"><span class="n">07</span>Licenze e diritti sulle immagini</h2>
+<div class="scroll"><table class="mid">
+<thead><tr><th>Elemento</th><th>Licenza o fonte</th><th>Uso commerciale</th></tr></thead>
+<tbody>
+<tr><td>Caratteri Bodoni Moda, Prata, Archivo, Cormorant Garamond (incorporati nel sito)</td><td>SIL Open Font License 1.1</td><td>Consentito; citati nelle note legali</td></tr>
+<tr><td>Leaflet</td><td>BSD-2</td><td>Consentito</td></tr>
+<tr><td>three.js</td><td>MIT</td><td>Consentito</td></tr>
+<tr><td>Confini comunali ISTAT / Openpolis</td><td>CC-BY 4.0</td><td>Consentito con attribuzione (presente)</td></tr>
+<tr><td>Icone</td><td>Disegnate nel codice del sito</td><td>Consentito</td></tr>
+<tr><td><strong>Foto, PDF e schede dei produttori</strong></td><td>Siti e cataloghi dei marchi</td><td><span class="tag wa">Da confermare</span><br>
+Il negozio è rivenditore dei marchi presentati e riceve le immagini dalle aziende tramite cataloghi e materiali per i rivenditori. Rischio basso; per tutelarsi è consigliata una conferma scritta dell'uso online (basta un'email).<br>
+<strong>Ceramica Globo:</strong> autorizzazione controfirmata e rinviata il 30/11/2026.<br>
+<strong>Woodco / Flow:</strong> richiesta firmata inviata il 30/11/2026.<br>
+<strong>Conferme scritte ricevute:</strong> Dielle, 30/11/2026 (autorizza l'uso di immagini e schede tecniche; condizione: nessun prezzo di vendita, già rispettata).<br>
+<strong>Richiesta di conferma scritta inviata il 30/11/2026</strong>, in attesa di risposta: Florim, Treesse, Samo, Gessi, Ritmonio, Vema, Alice, RAK, Catalano, Gardenia, Impronta, GME, Duplach, Flaviker/ABK, La Nordica-Extraflame, Karag, Marca Corona, La Fenice, Tuscania, Austroflamm, GD Dorigo, MR Art Design, Sintesi.<br>
+<strong>Richiesta ancora da inviare</strong> (manca l'indirizzo): Austroflamm, GD Dorigo, Nusco, MR Art Design, Sintesi.<br>
+<span hidden>(La Nordica-Extraflame, Austroflamm, Treesse, Catalano, Alice, RAK, Karag, Samo, GME, Duplach, Gessi, Ritmonio, Vema, GD Dorigo, Nusco, MR Art Design, Flaviker/ABK, Marca Corona, Tuscania, Gardenia, Impronta, Sintesi, La Fenice, Dielle)</span></td></tr>
+<tr><td>Video della pagina iniziale e del racconto della legna</td><td>Fonte non documentata</td><td><span class="tag wa">Da verificare</span></td></tr>
+<tr><td>Immagine di anteprima per la condivisione</td><td>Fonte non documentata</td><td><span class="tag wa">Da verificare</span></td></tr>
+</tbody></table></div>
+
+<h2 id="s8"><span class="n">08</span>Procedura per le richieste privacy</h2>
+<div class="prose">
+<p><strong>Chi riceve.</strong> Il negozio. Le richieste fatte dal profilo vengono registrate nel foglio «Richieste privacy» con la scadenza a 30 giorni già calcolata e notificate via email. Chi non è registrato scrive via email o WhatsApp.</p>
+<p><strong>Operazioni da fare entro 30 giorni:</strong></p>
+<ol>
+<li>cancellare le righe dell'interessato nel foglio contatti;</li>
+<li>cancellare le email di notifica che lo riguardano, anche dal Cestino;</li>
+<li>toglierlo dalle liste broadcast di WhatsApp ed eliminare la chat se non serve per un contratto in corso;</li>
+<li>annotare la data in «Evasa il» e rispondere all'interessato.</li>
+</ol>
+<p><strong>Revoca delle offerte.</strong> Se un cliente scrive «STOP», va tolto dalla lista broadcast e nel foglio va indicato «no» in «Offerte su WhatsApp».</p>
+</div>
+
+<footer>Report tecnico preparato sulla base del funzionamento del sito al 30/11/2026. Non costituisce parere legale.</footer>
+</div>
