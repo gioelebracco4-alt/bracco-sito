@@ -7,6 +7,39 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Stufe a pellet e a legna, piastrelle, arredo bagno e parquet. Scopri i prodotti BraccoBrand a Petralia Soprana e scrivici su WhatsApp.">
 <link rel="canonical" href="https://www.braccobrand.com/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#83be40">
+<script>
+/* Se il server non consegna un'immagine o un video al primo tentativo, riprova da solo fino a 3 volte. */
+(function () {
+  document.addEventListener('error', function (e) {
+    var t = e.target, tag = t && t.tagName;
+    if (tag !== 'IMG' && tag !== 'VIDEO' && tag !== 'SOURCE') return;
+    var el = tag === 'SOURCE' ? t.parentNode : t;
+    var n = +(el.getAttribute('data-riprova') || 0);
+    if (n >= 3) return;
+    el.setAttribute('data-riprova', n + 1);
+    var bump = function (u) { if (!u || u.indexOf('data:') === 0 || u.indexOf('blob:') === 0) return u; try { var x = new URL(u, location.href); x.searchParams.set('r', n + 1); return x.href; } catch (_) { return u; } };
+    var bumpSet = function (s) { return s ? s.split(',').map(function (p) { p = p.trim().split(/\s+/); p[0] = bump(p[0]); return p.join(' '); }).join(', ') : s; };
+    setTimeout(function () {
+      if (el.tagName === 'VIDEO') {
+        var srcs = el.querySelectorAll('source');
+        if (srcs.length) srcs.forEach(function (s) { s.src = bump(s.getAttribute('src')); }); else el.src = bump(el.getAttribute('src'));
+        el.load();
+        return;
+      }
+      var pic = el.parentNode && el.parentNode.tagName === 'PICTURE' ? el.parentNode : null;
+      if (pic) pic.querySelectorAll('source').forEach(function (s) { s.srcset = bumpSet(s.getAttribute('srcset')); });
+      if (el.getAttribute('srcset')) el.srcset = bumpSet(el.getAttribute('srcset'));
+      el.src = bump(el.getAttribute('src'));
+    }, 700 * (n + 1));
+  }, true);
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="BraccoBrand">
@@ -6215,8 +6248,8 @@ html.is-gated, html.is-gated body { overflow: hidden; }
   <!-- Promozione della settimana: immagine a tutto schermo, titolo e due azioni in basso al centro -->
   <section class="promo" id="promozione" aria-labelledby="promo-title">
     <picture>
-      <source srcset="assets/img/promo-heidi-mobile.webp" media="(max-width: 734px) and (orientation: portrait)">
-      <img class="promo__img" src="assets/img/promo-heidi.webp" srcset="assets/img/promo-heidi.webp 1920w, assets/img/promo-heidi-4k.webp 3840w" sizes="100vw" width="3840" height="2563" alt="Austroflamm Heidi Back 2.0 accesa in un soggiorno moderno con pareti a listelli di legno" loading="lazy">
+      <source srcset="assets/img/promo-heidi-mobile.webp?v=20261201" media="(max-width: 734px) and (orientation: portrait)">
+      <img class="promo__img" src="assets/img/promo-heidi.webp?v=20261201" srcset="assets/img/promo-heidi.webp?v=20261201 1920w, assets/img/promo-heidi-4k.webp?v=20261201 3840w" sizes="100vw" width="3840" height="2563" alt="Austroflamm Heidi Back 2.0 accesa in un soggiorno moderno con pareti a listelli di legno" loading="lazy">
     </picture>
     <div class="promo__shade" aria-hidden="true"></div>
     <div class="promo__copy">
@@ -6626,8 +6659,8 @@ html.is-gated, html.is-gated body { overflow: hidden; }
        A sinistra la foto a piena altezza con la fiamma che respira; a destra la scheda su carta avorio. -->
   <div class="pd">
     <figure class="pd__stage">
-      <img class="pd__bg" src="assets/img/settimana-heidi.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="pd__img" src="assets/img/settimana-heidi.webp" width="1600" height="2000" alt="Austroflamm Heidi Back 2.0 accesa in un soggiorno, con un dolce nello scomparto di cottura" loading="lazy">
+      <img class="pd__bg" src="assets/img/settimana-heidi.webp?v=20261201" alt="" aria-hidden="true" loading="lazy">
+      <img class="pd__img" src="assets/img/settimana-heidi.webp?v=20261201" width="1600" height="2000" alt="Austroflamm Heidi Back 2.0 accesa in un soggiorno, con un dolce nello scomparto di cottura" loading="lazy">
       <span class="pd__flame" aria-hidden="true"></span>
       <figcaption class="pd__caption"><span>Austroflamm</span>Heidi Back 2.0</figcaption>
     </figure>
@@ -9106,7 +9139,7 @@ window.BRACCO.doors = {
     var p = byId(id);
     if (!p) return;
     if (!ready) {
-      var pic = p.dialog ? 'assets/img/settimana-heidi.webp' : p.img.replace(/\.webp$/, '-hd.webp');
+      var pic = p.dialog ? 'assets/img/settimana-heidi.webp?v=20261201' : p.img.replace(/\.webp$/, '-hd.webp');
       withLoader(function () { openSheet(id, opener, true); }, pic, p.dialog ? document.getElementById(p.dialog) : sheet);
       return;
     }
@@ -9672,7 +9705,7 @@ window.BRACCO.doors = {
     document.querySelectorAll('[data-promo-open]').forEach(function (b) {
       b.addEventListener('click', function () {
         promoOpener = b;
-        withLoader(function () { promo.showModal(); promo.scrollTop = 0; body.classList.add('is-locked'); }, 'assets/img/settimana-heidi.webp', promo);
+        withLoader(function () { promo.showModal(); promo.scrollTop = 0; body.classList.add('is-locked'); }, 'assets/img/settimana-heidi.webp?v=20261201', promo);
       });
     });
     promo.querySelector('[data-promo-close]').addEventListener('click', function () { promo.close(); });

@@ -1,9 +1,17 @@
-# Le pagine HTML vanno sempre ricontrollate sul server: così ogni aggiornamento del sito si vede subito
-# (la cache di Aruba non serve una copia vecchia della home page). Foto, video e script restano in cache.
+# Velocità del sito su Aruba
+
+# 1. Compressione: HTML, script, dati e SVG viaggiano compressi (molto più leggeri)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
 <IfModule mod_headers.c>
+  # 2. Le pagine HTML vanno sempre ricontrollate sul server: ogni aggiornamento del sito si vede subito
   <FilesMatch "\.html?$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # 3. Foto, video, script e dati restano nel browser per 7 giorni: chi torna sul sito non li riscarica
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|mp4|webm|js|json|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
