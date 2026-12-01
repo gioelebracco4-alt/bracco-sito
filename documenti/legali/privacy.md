@@ -1,7 +1,7 @@
 # Informativa sul trattamento dei dati personali
 **ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 («GDPR») — sito www.braccobrand.com**
 
-Versione 1.0 del 30/11/2026
+Versione 1.1 del 01/12/2026
 
 ## 1. Chi tratta i tuoi dati (titolare)
 
@@ -47,7 +47,8 @@ I dati sono trattati dal personale di BraccoBrand autorizzato e istruito. Li com
 
 | Fornitore | Servizio | Sede / trasferimenti |
 |---|---|---|
-| **Aruba S.p.A.** | Hosting del sito e registri tecnici del server | Italia (UE) |
+| **Netlify, Inc.** | Hosting e distribuzione del sito, registri tecnici del server | USA e rete di server in più Paesi. Trasferimento basato su EU-US Data Privacy Framework e Clausole contrattuali standard (accordo sul trattamento dei dati di Netlify) |
+| **Aruba S.p.A.** | Registrazione del dominio braccobrand.com e servizio DNS | Italia (UE) |
 | **Google Ireland Ltd** (Google Workspace) | Foglio di calcolo dove salviamo le richieste e invio delle email di notifica al negozio | UE; eventuali trasferimenti verso gli USA basati su EU-US Data Privacy Framework e Clausole contrattuali standard, nell'ambito del Cloud Data Processing Addendum di Google |
 | **WhatsApp Ireland Ltd / Meta** | Ricezione e invio dei messaggi WhatsApp, liste per le offerte (solo se hai dato il consenso) | Irlanda; trasferimenti verso gli USA basati su Data Privacy Framework e Clausole contrattuali standard |
 | **Consulente fiscale del negozio** | Solo se diventi cliente, per gli obblighi fiscali | Italia |
@@ -64,7 +65,7 @@ I dati non vengono diffusi.
 | **Consenso alle offerte** su WhatsApp | Fino alla revoca, e comunque non oltre 24 mesi dall'ultimo contatto con te; poi ti chiediamo se vuoi continuare |
 | **Profilo sul sito** | Fino a quando non lo elimini; i dati inviati a noi seguono le regole sopra |
 | Profilo e progetti salvati **sul tuo dispositivo** | Finché non li cancelli tu (Esci dal profilo o dati del browser) |
-| **Registri tecnici del server** | Secondo le impostazioni del fornitore di hosting (Aruba S.p.A.) |
+| **Registri tecnici del server** | Secondo le impostazioni del fornitore di hosting (Netlify, Inc.) |
 | **Statistiche dei clic** | 6 mesi |
 | **Richieste di esercizio dei diritti** e prova del consenso | Per il tempo necessario a dimostrarli, fino a 5 anni |
 
