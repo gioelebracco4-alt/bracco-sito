@@ -6138,6 +6138,22 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 @media (max-width: 860px) { .gate__card { grid-template-columns: 1fr !important; min-height: 0 !important; } .gate__art { height: 240px; } .gate__cap span { display: none; } }
 @media (max-width: 734px) { .gate { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); } .gate__art { height: 230px; } .gate__in { padding: 30px 24px 26px !important; gap: 14px !important; } .gate__in .gate__top { top: -212px; } .lux__title { font-size: 42px; } .lux__sub { font-size: 19px; line-height: 27px; } .lux__f input { font-size: 22px; min-height: 48px; } .gate__mark { width: 50px; height: 50px; } .lux__go { min-height: 64px; } }
 @media (prefers-reduced-motion: reduce) { .gate__s { transition: opacity 0.6s ease; transform: none !important; } }
+
+/* TELEFONO (richiesta del titolare, 01/12/2026): nell'apertura e nella promozione della settimana
+   l'immagine o il video stanno in alto, interi e senza scritte sopra; titolo, testo e pulsanti sotto, su fondo scuro.
+   Solo per schermi fino a 734 px in verticale: su computer e tablet non cambia nulla. */
+@media (max-width: 734px) and (orientation: portrait) {
+  section.hero { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; background: var(--scene-1); }
+  section.hero .hero__media { position: relative; inset: auto; flex: none; width: 100%; height: 62svh; min-height: 340px; object-position: 50% 55%; }
+  section.hero .hero__shade { inset: auto 0 auto 0; top: calc(max(62svh, 340px) - 120px); height: 121px; background: linear-gradient(to bottom, rgba(29, 29, 31, 0), var(--scene-1)); }
+  section.hero .hero__copy { margin-top: -36px; padding: 0 var(--space-16) var(--space-56, 56px); gap: var(--space-12); }
+
+  section.promo { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; background: var(--scene-1); }
+  section.promo picture { position: relative; inset: auto; display: block; flex: none; width: 100%; height: 64svh; min-height: 360px; }
+  section.promo .promo__img { object-position: 50% 45%; }
+  section.promo .promo__shade { inset: auto 0 auto 0; top: calc(max(64svh, 360px) - 120px); height: 121px; background: linear-gradient(to bottom, rgba(29, 29, 31, 0), var(--scene-1)); }
+  section.promo .promo__copy { margin-top: -36px; padding: 0 var(--space-16) var(--space-56, 56px); }
+}
 </style>
 </head>
 <body>
