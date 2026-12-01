@@ -58,8 +58,8 @@ jobs:
         run: |
           curl -sS -X PATCH -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" -H "Content-Type: application/json" \
             "https://api.netlify.com/api/v1/sites/${{ steps.sito.outputs.id }}" \
-            -d '{"custom_domain":"www.braccobrand.com","domain_aliases":["braccobrand.com"],"force_ssl":true}' \
-            | jq '{custom_domain, domain_aliases, ssl_url}'
+            -d '{"custom_domain":"www.braccobrand.com","domain_aliases":["braccobrand.com"]}' \
+            | jq '{custom_domain, domain_aliases, ssl_url, code, message, errors}'
 
       - name: Pubblica
         run: npx --yes netlify-cli@17 deploy --prod --dir public --site "${{ steps.sito.outputs.id }}" --message "${{ github.sha }}"
