@@ -1,7 +1,7 @@
 # Informativa sul trattamento dei dati personali
 **ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 («GDPR») — sito www.braccobrand.com**
 
-Versione 1.1 del 01/12/2026
+Versione 1.2 del 01/12/2026
 
 ## 1. Chi tratta i tuoi dati (titolare)
 
@@ -13,7 +13,7 @@ Non abbiamo nominato un Responsabile della protezione dei dati (DPO) perché non
 
 | Dove sul sito | Dati | Obbligatori? |
 |---|---|---|
-| **Registrazione all'ingresso e «Il tuo profilo»** | Nome e cognome, cellulare, comune di residenza (facoltativo), scelta sulle offerte via WhatsApp, conferma di maggiore età | Nome e cellulare sì, per creare il profilo. La registrazione è facoltativa: il sito si può visitare senza registrarsi |
+| **Registrazione all'ingresso e «Il tuo profilo»** | Nome e cognome, cellulare, scelta sulle offerte via WhatsApp, conferma di maggiore età; nel profilo, se vuoi, anche il comune di residenza (facoltativo) | Nome e cellulare sì, per creare il profilo. La registrazione è facoltativa: il sito si può visitare senza registrarsi |
 | **Modulo «Ricevi il tuo progetto» del Render bagno** | Nome e cognome, cellulare, comune di residenza, le scelte del progetto (misure della stanza, prodotti, finiture), scelta sulle offerte | Nome, cellulare e comune sì, per poterti ricontattare |
 | **Messaggi WhatsApp precompilati** (pulsanti «Scrivici su WhatsApp», «Richiedi informazioni», composer della sezione Contatti, Conto Termico) | Quello che scegli di scrivere: nome, comune, prodotto di interesse, messaggio | Tutto facoltativo. Il messaggio lo invii tu dalla tua app WhatsApp |
 | **Calcolatore Conto Termico** | Comune; posizione approssimativa solo se tocchi «Usa la mia posizione» | La posizione resta sul tuo dispositivo e non ci viene inviata |
