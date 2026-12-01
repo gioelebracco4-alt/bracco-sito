@@ -9750,8 +9750,13 @@ window.BRACCO.doors = {
     // telefono: una tendina alla volta nello stesso spazio e il video un po' più lento
     // per dare il tempo di leggere ogni passaggio
     var howPhone = window.matchMedia('(max-width: 734px) and (orientation: portrait)');
-    var howDots = null;
-    function howRate() { howVideo.playbackRate = howPhone.matches ? 0.75 : 1; }
+    // su telefono ogni tendina resta 6 secondi: la velocità del video si adatta alla durata di ogni scena
+    function howRate() {
+      if (!howPhone.matches) { howVideo.playbackRate = 1; return; }
+      var i = Math.max(0, howCurrent), d = howVideo.duration || 22.8;
+      var len = (i + 1 < starts.length ? starts[i + 1] : d) - starts[i];
+      howVideo.playbackRate = Math.min(2, Math.max(0.5, len / 6));
+    }
     howVideo.addEventListener('play', howRate);
     howVideo.addEventListener('loadedmetadata', howRate);
     if (howPhone.addEventListener) howPhone.addEventListener('change', howRate);
@@ -9764,7 +9769,7 @@ window.BRACCO.doors = {
         b.parentNode.classList.toggle('is-on', k === i);
         b.querySelector('.how__bar i').style.width = '0%';
       });
-      if (howDots) howDots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
+      howRate();
     }
     // luce ambiente: una copia minuscola e sfocata del video illumina lo sfondo e lo unisce al titolo
     var ambient = document.getElementById('how-ambient');
@@ -9806,11 +9811,11 @@ window.BRACCO.doors = {
     }
     setChapter(0);
     // riserva per il telefono: se il video non parte (per esempio con il risparmio energetico),
-    // le tendine si danno il cambio da sole ogni 7 secondi mentre la sezione è visibile
+    // le tendine si danno il cambio da sole ogni 6 secondi mentre la sezione è visibile
     setInterval(function () {
       if (!howPhone.matches || !inView || reduce) return;
       if (howVideo.paused || howVideo.readyState < 2) setChapter((howCurrent + 1) % howBtns.length);
-    }, 7000);
+    }, 6000);
   }
 
   // ---------- Conto Termico 3.0: zona climatica del comune e incentivo per tipologia di stufa ----------
