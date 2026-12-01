@@ -1,0 +1,8 @@
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^braccobrand\.com$ [NC]
+RewriteRule ^(.*)$ https://www.braccobrand.com/$1 [R=301,L]
+
+RedirectMatch 301 ^/contatti/?$ https://braccobrand.com/#contatti
+
+RedirectMatch 301 ^/product-category/stufe/?$ https://braccobrand.com/

@@ -1,0 +1,17 @@
+AGGIORNAMENTO PRIVACY BRACCOBRAND — 25/10/2026
+
+Il pacchetto contiene privacy-cookie.html e le 10 pagine online scaricate il 25/10/2026, modificate esclusivamente aggiungendo il link Privacy e cookie al footer.
+
+PRIMA DEL CARICAMENTO
+1. Conservare una copia dei file attualmente su Aruba.
+2. Confermare che non siano state modificate le pagine dopo questa preparazione. In tal caso integrare il link nelle nuove pagine senza sovrascriverle con queste copie.
+3. Verificare con il pannello/assistenza Aruba durata effettiva dei log, eventuali cookie infrastrutturali, responsabili e localizzazione applicabili al proprio contratto. Nel testo sono usati criteri di conservazione, senza inventare un numero di giorni.
+4. Confermare che i criteri di conservazione della corrispondenza descritti siano effettivamente applicati e verificare le condizioni privacy di Gmail/WhatsApp usati dall’azienda, inclusi eventuali trasferimenti. La sola pubblicazione della pagina non sostituisce queste verifiche organizzative.
+
+CARICAMENTO
+Estrarre lo ZIP. Caricare privacy-cookie.html e tutti gli altri file .html nella cartella principale www.braccobrand.com, sostituendo le pagine omonime. Non caricare LEGGIMI.txt. Non occorre modificare DNS, immagini, CSS o JavaScript.
+
+VERIFICA
+Aprire il sito e una pagina catalogo, raggiungere il fondo e premere Privacy e cookie. Provare anche sul telefono. Il pacchetto non aggiunge banner, statistiche, cookie o pubblicità. Se si aggiungono pagine nuove, inserire anche in esse il link privacy-cookie.html. Se si aggiungono tracciamenti, aggiornare informativa e gestione preventiva del consenso.
+
+Non è stato effettuato alcun caricamento su Aruba da questa conversazione.
