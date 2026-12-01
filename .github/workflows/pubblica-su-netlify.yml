@@ -1,0 +1,65 @@
+# Pubblica il sito su Netlify ogni volta che cambia la cartella public/.
+# Serve il segreto NETLIFY_AUTH_TOKEN (chiave personale creata su app.netlify.com).
+# Alla prima esecuzione crea da solo il sito Netlify "braccobrand" se non esiste.
+
+name: Pubblica su Netlify
+
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', 'netlify.toml', '.github/workflows/pubblica-su-netlify.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: netlify
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NOME_SITO: braccobrand
+    steps:
+      - name: Controllo chiave Netlify
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::Manca il segreto NETLIFY_AUTH_TOKEN in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Trova o crea il sito su Netlify
+        id: sito
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" -H "Content-Type: application/json" "$@"; }
+          ID=$(api "https://api.netlify.com/api/v1/sites?name=$NOME_SITO&filter=all" | jq -r --arg n "$NOME_SITO" '[.[] | select(.name==$n)][0].id // empty')
+          if [ -z "$ID" ]; then
+            for n in "$NOME_SITO" "$NOME_SITO-calore-design" "$NOME_SITO-petralia"; do
+              R=$(api -X POST https://api.netlify.com/api/v1/sites -d "{\"name\":\"$n\"}")
+              ID=$(echo "$R" | jq -r '.id // empty')
+              if [ -n "$ID" ]; then NOME_SITO=$n; echo "Creato il sito Netlify $n"; break; fi
+              echo "Nome $n non disponibile: $(echo "$R" | jq -r '.message // .errors // .' | head -c 200)"
+            done
+          else
+            echo "Sito Netlify già esistente: $NOME_SITO"
+          fi
+          if [ -z "$ID" ]; then echo "::error::Non riesco a creare il sito su Netlify (controlla la chiave)."; exit 1; fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          URL=$(api "https://api.netlify.com/api/v1/sites/$ID" | jq -r '.ssl_url // .url')
+          echo "Indirizzo di prova: $URL"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Pubblica
+        run: npx --yes netlify-cli@17 deploy --prod --dir public --site "${{ steps.sito.outputs.id }}" --message "${{ github.sha }}"
+
+      - name: Controlla che il sito risponda
+        run: |
+          sleep 5
+          code=$(curl -s -o /tmp/p.html -w '%{http_code}' "${{ steps.sito.outputs.url }}/")
+          echo "${{ steps.sito.outputs.url }} -> $code"
+          grep -o '<title>[^<]*</title>' /tmp/p.html || true

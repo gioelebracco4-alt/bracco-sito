@@ -1,0 +1,27 @@
+# Impostazioni del sito su Netlify (pubblicato dalla cartella public/)
+[build]
+  publish = "public"
+
+# Le pagine HTML vanno sempre ricontrollate: ogni aggiornamento si vede subito
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Foto, video, script e dati restano nel browser per 7 giorni
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# braccobrand.com senza www porta sempre a www.braccobrand.com
+[[redirects]]
+  from = "https://braccobrand.com/*"
+  to = "https://www.braccobrand.com/:splat"
+  status = 301
+  force = true
