@@ -6157,7 +6157,6 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 
 /* TELEFONO (richiesta del titolare, 01/12/2026): in «Il fuoco, ripensato» le quattro tendine stanno nello stesso
    spazio sotto il video e si danno il cambio una alla volta, così il video resta sempre in vista. */
-.how__dots { display: none; }
 @media (max-width: 734px) and (orientation: portrait) {
   section.how .how__steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   section.how .how__steps li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px);
@@ -6165,10 +6164,6 @@ html.is-gated, html.is-gated body { overflow: hidden; }
   section.how .how__steps li.is-on { opacity: 1; visibility: visible; transform: none;
     transition: opacity 0.7s ease 0.2s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s, visibility 0s; }
   section.how .how__steps li .how__step-text { opacity: 1; }
-  section.how .how__dots { display: flex; justify-content: center; gap: 4px; margin-top: var(--space-12); }
-  section.how .how__dots button { position: relative; width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
-  section.how .how__dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%; transform: translate(-50%, -50%); transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
-  section.how .how__dots button[aria-current="step"]::after { background: var(--green); border-color: var(--green); transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 10px rgba(131, 190, 64, 0.7); }
 }
 @media (prefers-reduced-motion: reduce) { section.how .how__steps li { transition: none !important; transform: none !important; } }
 </style>
@@ -9752,26 +9747,11 @@ window.BRACCO.doors = {
     var starts = howBtns.map(function (b) { return Number(b.dataset.start); });
     var progress = document.getElementById('how-progress');
     var howCurrent = -1, inView = false;
-    // telefono: una tendina alla volta nello stesso spazio, con i puntini per sceglierla e il video più lento
+    // telefono: una tendina alla volta nello stesso spazio e il video un po' più lento
     // per dare il tempo di leggere ogni passaggio
     var howPhone = window.matchMedia('(max-width: 734px) and (orientation: portrait)');
     var howDots = null;
-    (function () {
-      var wrap = document.createElement('div');
-      wrap.className = 'how__dots';
-      wrap.setAttribute('role', 'group');
-      wrap.setAttribute('aria-label', 'Passaggi del racconto');
-      howDots = howBtns.map(function (b, k) {
-        var d = document.createElement('button');
-        d.type = 'button';
-        d.setAttribute('aria-label', 'Passaggio ' + (k + 1) + ': ' + b.querySelector('.how__step-title').textContent);
-        d.addEventListener('click', function () { b.click(); });
-        wrap.appendChild(d);
-        return d;
-      });
-      document.getElementById('how-steps').insertAdjacentElement('afterend', wrap);
-    })();
-    function howRate() { howVideo.playbackRate = howPhone.matches ? 0.65 : 1; }
+    function howRate() { howVideo.playbackRate = howPhone.matches ? 0.75 : 1; }
     howVideo.addEventListener('play', howRate);
     howVideo.addEventListener('loadedmetadata', howRate);
     if (howPhone.addEventListener) howPhone.addEventListener('change', howRate);
