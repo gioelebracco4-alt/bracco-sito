@@ -148,6 +148,12 @@ def domini():
     for nome in ('www.' + DOMINIO, DOMINIO):
         r = cf('POST', f'/accounts/{acc}/pages/projects/{PROGETTO}/domains', {'name': nome})
         print('Dominio', nome, 'collegato' if r.get('success') else '(già collegato o in attesa) ' + errori(r))
+    # Se un dominio è rimasto in attesa (aggiunto prima che Cloudflare gestisse il dominio), rilancia la verifica
+    r = cf('GET', f'/accounts/{acc}/pages/projects/{PROGETTO}/domains')
+    for d in r.get('result', []):
+        if d.get('status') != 'active':
+            x = cf('PATCH', f"/accounts/{acc}/pages/projects/{PROGETTO}/domains/{d['name']}")
+            print('Verifica rilanciata per', d['name'], 'ok' if x.get('success') else errori(x))
     r = cf('GET', f'/accounts/{acc}/pages/projects/{PROGETTO}/domains')
     for d in r.get('result', []):
         print('  ', d['name'], '->', d.get('status'), (d.get('verification_data') or {}).get('status', ''))
