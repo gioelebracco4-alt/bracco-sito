@@ -2,6 +2,8 @@
 # Serve il segreto CLOUDFLARE_API_TOKEN (chiave creata su dash.cloudflare.com).
 # Alla prima esecuzione aggiunge il dominio, copia i record della posta Aruba,
 # crea il progetto "braccobrand" e stampa i server DNS da mettere su Aruba.
+# Per ogni pull request pubblica invece un'ANTEPRIMA (indirizzo https://<ramo>.braccobrand.pages.dev),
+# senza toccare il sito vero: va online solo dopo l'unione a main.
 
 name: Pubblica su Cloudflare
 
@@ -9,14 +11,52 @@ on:
   push:
     branches: [main]
     paths: ['public/**', 'strumenti/cloudflare.py', '.github/workflows/pubblica-su-cloudflare.yml']
+  pull_request:
+    paths: ['public/**']
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare
+  group: cloudflare-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
   cancel-in-progress: false
 
 jobs:
+  anteprima:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      pull-requests: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          fetch-depth: 1
+      - name: Account
+        id: cf
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: python3 strumenti/cloudflare.py account
+      - name: Pubblica l'anteprima
+        id: ant
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
+          RAMO: ${{ github.head_ref }}
+        run: |
+          npx --yes wrangler@3 pages deploy public --project-name braccobrand --branch "$RAMO" --commit-dirty=true | tee /tmp/out.txt
+          ALIAS=$(echo "$RAMO" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28 | sed -E 's/-+$//')
+          echo "url=https://$ALIAS.braccobrand.pages.dev" >> "$GITHUB_OUTPUT"
+      - name: Scrivi il link dell'anteprima nella pull request
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} -R ${{ github.repository }} \
+            --body "Anteprima di questa modifica (il sito vero non cambia finché non si unisce a main): ${{ steps.ant.outputs.url }}" || true
+
   pubblica:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

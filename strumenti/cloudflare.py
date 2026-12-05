@@ -175,5 +175,9 @@ def domini():
         print('   verifica', c.get('hostname'), c.get('certificate_status'), c.get('verification_status'))
 
 
+def solo_account():
+    output('account', account())
+
+
 if __name__ == '__main__':
-    {'prepara': prepara, 'domini': domini}[sys.argv[1]]()
+    {'prepara': prepara, 'domini': domini, 'account': solo_account}[sys.argv[1]]()
