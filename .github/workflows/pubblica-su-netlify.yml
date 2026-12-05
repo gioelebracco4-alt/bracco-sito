@@ -1,13 +1,13 @@
 # Pubblica il sito su Netlify ogni volta che cambia la cartella public/.
 # Serve il segreto NETLIFY_AUTH_TOKEN (chiave personale creata su app.netlify.com).
 # Alla prima esecuzione crea da solo il sito Netlify "braccobrand" se non esiste.
+# DISATTIVATO in automatico dal 05/12/2026: il sito ora è su Cloudflare (pubblica-su-cloudflare.yml).
+# Ogni pubblicazione su Netlify consumava crediti dello stesso conto di bracestudios.it.
+# Si può ancora lanciare a mano da GitHub > Actions se servisse.
 
 name: Pubblica su Netlify
 
 on:
-  push:
-    branches: [main]
-    paths: ['public/**', 'netlify.toml', '.github/workflows/pubblica-su-netlify.yml']
   workflow_dispatch:
 
 concurrency:
