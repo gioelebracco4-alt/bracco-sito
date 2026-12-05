@@ -156,7 +156,23 @@ def domini():
             print('Verifica rilanciata per', d['name'], 'ok' if x.get('success') else errori(x))
     r = cf('GET', f'/accounts/{acc}/pages/projects/{PROGETTO}/domains')
     for d in r.get('result', []):
-        print('  ', d['name'], '->', d.get('status'), (d.get('verification_data') or {}).get('status', ''))
+        print('  ', d['name'], '->', d.get('status'), (d.get('verification_data') or {}).get('status', ''),
+              (d.get('validation_data') or {}).get('status', ''), (d.get('validation_data') or {}).get('error_message', ''))
+
+    # Lucchetto HTTPS del dominio: il certificato universale copre braccobrand.com e www
+    z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
+    u = cf('GET', f'/zones/{z}/ssl/universal/settings')
+    print('Certificato universale attivo:', (u.get('result') or {}).get('enabled'), errori(u) if not u.get('success') else '')
+    if u.get('success') and not u['result'].get('enabled'):
+        print('Attivo il certificato universale:', cf('PATCH', f'/zones/{z}/ssl/universal/settings', {'enabled': True}).get('success'))
+    p = cf('GET', f'/zones/{z}/ssl/certificate_packs?status=all')
+    for c in p.get('result', []):
+        print('   certificato', c.get('type'), c.get('status'), c.get('hosts'))
+    if not p.get('success'):
+        print('   certificati:', errori(p))
+    v = cf('GET', f'/zones/{z}/ssl/verification')
+    for c in v.get('result', []) or []:
+        print('   verifica', c.get('hostname'), c.get('certificate_status'), c.get('verification_status'))
 
 
 if __name__ == '__main__':
