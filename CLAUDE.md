@@ -15,7 +15,10 @@ Le modifiche per telefono vanno scritte dentro media query della sezione interes
 
 ## Struttura
 - `public/` — il sito esattamente come va su Aruba: `index.html` (tutto il sito in un file) e `assets/`.
-- `.github/workflows/pubblica-su-aruba.yml` — ogni modifica a `public/` su `main` viene caricata su Aruba via FTP
+- Il sito è servito da **Cloudflare Pages** (progetto `braccobrand`; DNS del dominio su Cloudflare dal 05/12/2026,
+  posta ancora su Aruba). `.github/workflows/pubblica-su-cloudflare.yml` pubblica da solo ogni modifica a `public/` su `main`
+  (segreto CLOUDFLARE_API_TOKEN; script `strumenti/cloudflare.py`). Netlify non pubblica più in automatico.
+- `.github/workflows/pubblica-su-aruba.yml` (copia di riserva) — ogni modifica a `public/` su `main` viene caricata su Aruba via FTP
   (segreti FTP_SERVER, FTP_USERNAME, FTP_PASSWORD). La prima volta salva il vecchio sito nel ramo `backup-vecchio-sito`.
 - `documenti/legali/*.md` — testi di privacy, note legali e cookie. Dopo una modifica rigenerarli dentro
   `public/index.html` (oggetto `window.BRACCO_LEGAL`) con `strumenti/md2html.py`, e aggiornare data e versione.
