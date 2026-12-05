@@ -1,0 +1,61 @@
+# Pubblica il sito su Cloudflare Pages ogni volta che cambia la cartella public/.
+# Serve il segreto CLOUDFLARE_API_TOKEN (chiave creata su dash.cloudflare.com).
+# Alla prima esecuzione aggiunge il dominio, copia i record della posta Aruba,
+# crea il progetto "braccobrand" e stampa i server DNS da mettere su Aruba.
+
+name: Pubblica su Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', 'strumenti/cloudflare.py', '.github/workflows/pubblica-su-cloudflare.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Controllo chiave Cloudflare
+        id: chiave
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Manca il segreto CLOUDFLARE_API_TOKEN: pubblicazione su Cloudflare saltata."
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.chiave.outputs.ok == 'si'
+        with:
+          fetch-depth: 1
+
+      - name: Prepara dominio, posta e progetto
+        id: cf
+        if: steps.chiave.outputs.ok == 'si'
+        run: python3 strumenti/cloudflare.py prepara
+
+      - name: Pubblica
+        if: steps.chiave.outputs.ok == 'si'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
+        run: npx --yes wrangler@3 pages deploy public --project-name braccobrand --branch main --commit-dirty=true
+
+      - name: Collega www.braccobrand.com e braccobrand.com
+        if: steps.chiave.outputs.ok == 'si'
+        run: python3 strumenti/cloudflare.py domini
+
+      - name: Controlla che il sito risponda
+        if: steps.chiave.outputs.ok == 'si'
+        run: |
+          sleep 5
+          code=$(curl -s -o /tmp/p.html -w '%{http_code}' "https://${{ steps.cf.outputs.pagesdev }}/")
+          echo "https://${{ steps.cf.outputs.pagesdev }} -> $code"
+          grep -o '<title>[^<]*</title>' /tmp/p.html || true
