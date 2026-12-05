@@ -12254,6 +12254,8 @@ window.BRACCO.doors = {
   B._prof = load(); paintBtn();
   var skipped = false; try { var ts = +localStorage.getItem('bracco_salta') || 0; skipped = sessionStorage.getItem('bracco_salta') === '1' || (Date.now() - ts < 30 * 864e5); } catch (e) {}
   if (/^#(privacy|cookie|note-legali)$/.test(location.hash)) skipped = true; // chi legge i documenti legali non viene interrotto
+  // i motori di ricerca (Google, Bing...) leggono il sito senza la finestra di benvenuto: per chi visita non cambia nulla
+  if (/googlebot|google-inspectiontool|storebot-google|adsbot-google|bingbot|bingpreview|duckduckbot|yandex|applebot|baiduspider|facebookexternalhit|petalbot/i.test(navigator.userAgent || '')) skipped = true;
   var openGate = function () { gate.showModal(); gate.scrollTop = 0; requestAnimationFrame(function () { gate.scrollTop = 0; }); };
   if (!B._prof && !skipped) { document.documentElement.classList.add('is-gated'); openGate(); }
 })();
