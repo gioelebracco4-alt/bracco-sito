@@ -1,0 +1,688 @@
+#!/usr/bin/env python3
+"""BraccoBrand — genera le pagine dedicate (una cartella con index.html per pagina) e la sitemap.
+
+Uso:  python3 strumenti/genera-pagine.py
+Le pagine finiscono in public/<indirizzo>/index.html. I testi sono qui sotto, nella lista PAGINE:
+per cambiare una frase si modifica qui e si rilancia lo script. Non toccare a mano i file generati.
+Regole: niente prezzi, solo foto ufficiali già presenti in public/assets/img, chiamate all'azione su WhatsApp.
+"""
+import html, json, os, datetime
+from urllib.parse import quote
+
+RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
+SITO = 'https://www.braccobrand.com'
+WA = '393779620456'
+OGGI = datetime.date.today().isoformat()
+NEGOZIO_ID = SITO + '/#negozio'
+
+NAP = {
+    'nome': 'BraccoBrand – Ceramiche Bracco',
+    'via': 'Via Primo Maggio 90', 'cap': '90026', 'citta': 'Petralia Soprana', 'prov': 'PA',
+    'tel': '0921 641957', 'tel_href': '+390921641957', 'wa': '377 9620456',
+    'email': 'ceramichebracco@gmail.com',
+    'maps': 'https://www.google.com/maps/search/?api=1&query=Ceramiche+Bracco+Via+Primo+Maggio+90+Petralia+Soprana',
+}
+ORARI_SCHEMA = [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "13:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:30", "closes": "19:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"},
+]
+MADONIE = ['Petralia Soprana', 'Petralia Sottana', 'Gangi', 'Castellana Sicula', 'Polizzi Generosa',
+           'Alimena', 'Bompietro', 'Blufi', 'Geraci Siculo', 'Castelbuono']
+
+
+def wa(testo):
+    return 'https://wa.me/%s?text=%s' % (WA, quote(testo))
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+# ---------------------------------------------------------------------------------------------
+# Stufe: dati presi dalle schede ufficiali già pubblicate nella home (window.BRACCO.products)
+STUFE = {
+    'luisella': ('La Nordica-Extraflame', 'Luisella 5.0 Maxi', 'Stufa a pellet ermetica ventilata, slim',
+                 'Profonda soli 29 cm, con ventilazione escludibile: pensata per corridoi e stanze strette.',
+                 [('Potenza', '2,5–7,0 kW'), ('Volume riscaldabile', '201 m³'), ('Serbatoio', '10 kg')]),
+    'ketty': ('La Nordica-Extraflame', 'Ketty 5.0', 'Stufa a pellet ventilata',
+              'Compatta, in acciaio verniciato in quattro colori: il calore di casa senza ingombro.',
+              [('Potenza', '2,5–6,5 kW'), ('Volume riscaldabile', '186 m³'), ('Serbatoio', '15 kg')]),
+    'angelica': ('La Nordica-Extraflame', 'Angelica Evo', 'Stufa a pellet ermetica ventilata',
+                 'WiFi di serie e ventilazione escludibile, per gestirla anche fuori casa.',
+                 [('Potenza', '3,0–8,0 kW'), ('Volume riscaldabile', '229 m³'), ('Rendimento', '94–91 %')]),
+    'klaudia': ('La Nordica-Extraflame', 'Klaudia Plus AD Evo', 'Stufa a pellet ermetica canalizzata',
+                'Porta il calore anche in un’altra stanza: una uscita canalizzata fino a 8 metri, termostatabile.',
+                [('Potenza', '3,0–8,0 kW'), ('Volume riscaldabile', '229 m³'), ('Canalizzazione', '1 uscita, fino a 8 m')]),
+    'floriana': ('La Nordica-Extraflame', 'Floriana Idro Crystal', 'Termostufa a pellet',
+                 'Scalda anche l’acqua dell’impianto di riscaldamento: per chi vuole alimentare i termosifoni.',
+                 [('Potenza', '5,7–19,4 kW'), ('Resa all’acqua', '4,3–16,8 kW'), ('Volume riscaldabile', '556 m³')]),
+    'borea': ('Dielle', 'Borea Hybrid 10 kW', 'Stufa combinata legna e pellet',
+              'Legna quando vuoi la fiamma vera, pellet quando vuoi comodità; ventilazione forzata escludibile.',
+              [('Potenza', '10 kW'), ('Combustibile', 'Legna e pellet')]),
+    'margaret': ('La Nordica-Extraflame', 'Margaret Petra', 'Stufa ermetica combinata pellet e legna',
+                 'Acciaio e pietra naturale. Funziona a pellet o a legna, con serbatoio da 30 kg.',
+                 [('Potenza', 'Pellet 3,0–10,0 kW · Legna 6,0–10,1 kW'), ('Volume riscaldabile', '287 m³'), ('Legna max', '33 cm')]),
+    'heidi': ('Austroflamm', 'Heidi Back 2.0', 'Stufa a legna con scomparto di cottura',
+              'Sopra il focolare uno scomparto di cottura integrato; il piano in Ceran tiene in caldo mentre cucini.',
+              [('Potenza', '7,5 kW'), ('Riscalda fino a', '80 m²')]),
+    'larissa': ('La Nordica-Extraflame', 'Larissa', 'Stufa a legna con controllo automatico della combustione',
+                'Ghisa smaltata Nero Antracite, controllo automatico dell’aria e WiFi integrato.',
+                [('Potenza', '9,3 kW'), ('Volume riscaldabile', '267 m³'), ('Legna max', '33 cm')]),
+}
+
+
+def scheda_stufa(k):
+    brand, nome, tipo, testo, specs = STUFE[k]
+    msg = 'Buongiorno, vorrei informazioni su prezzo e disponibilità della stufa %s %s.' % (brand, nome)
+    return {'img': 'assets/img/%s.webp' % k, 'brand': brand, 'nome': nome, 'sotto': tipo, 'testo': testo,
+            'specs': specs, 'link': wa(msg), 'link_testo': 'Chiedi prezzo e disponibilità'}
+
+
+def scheda(img, brand, nome, testo, sotto='', link=None, specs=None, land=True):
+    return {'img': img, 'brand': brand, 'nome': nome, 'sotto': sotto, 'testo': testo, 'specs': specs or [],
+            'link': link or wa('Buongiorno, vorrei informazioni su %s %s.' % (brand, nome)),
+            'link_testo': 'Chiedi informazioni', 'land': land}
+
+
+# ---------------------------------------------------------------------------------------------
+PAGINE = [
+ {
+  'slug': 'stufe-a-pellet', 'menu': 'Stufe a pellet',
+  'title': 'Stufe a pellet a Petralia Soprana e nelle Madonie | BraccoBrand',
+  'desc': 'Stufe e termostufe a pellet La Nordica-Extraflame e Dielle nello showroom di Petralia Soprana: scelta della potenza, Conto Termico 3.0, consegna e montaggio in tutta la Sicilia.',
+  'kick': 'Showroom · Petralia Soprana', 'h1': 'Stufe a pellet, <em>scelte per la tua casa.</em>',
+  'lead': 'Nel nostro showroom di Petralia Soprana trovi stufe a pellet ventilate, canalizzate e termostufe di La Nordica-Extraflame e Dielle, da vedere dal vivo. Ti aiutiamo a scegliere la potenza giusta per i tuoi spazi, verifichiamo il Conto Termico e consegniamo e montiamo in tutta la Sicilia.',
+  'img': ('assets/img/klaudia.webp', 'assets/img/klaudia-hd.webp', 'Stufa a pellet La Nordica-Extraflame Klaudia Plus AD Evo in un soggiorno'),
+  'wa': 'Buongiorno, vorrei un consiglio per scegliere una stufa a pellet.',
+  'sezioni': [
+    ('Quale stufa a pellet fa per te', '''
+<p>La domanda giusta non è «quanti kW», ma <strong>quanti metri cubi devi scaldare e come è fatta la casa</strong>. Ogni scheda tecnica indica il volume riscaldabile: è il dato da confrontare con le tue stanze (superficie per altezza del soffitto). In montagna, con muri spessi e inverni lunghi come nelle Madonie, conviene ragionare con margine.</p>
+<ul>
+<li><strong>Ventilata</strong>: spinge l’aria calda nella stanza e la scalda in fretta. È la scelta più comune per soggiorno e zona giorno.</li>
+<li><strong>Canalizzata</strong>: oltre alla stanza dove si trova, manda aria calda in un altro ambiente attraverso un condotto (sulla Klaudia Plus AD Evo, una uscita fino a 8 metri).</li>
+<li><strong>Termostufa (idro)</strong>: scalda l’acqua dell’impianto e quindi i termosifoni, come una caldaia. La Floriana Idro Crystal arriva a 556 m³ riscaldabili.</li>
+<li><strong>Slim</strong>: profondità ridotta per corridoi e ingressi. La Luisella 5.0 Maxi è profonda 29 cm.</li>
+</ul>
+<p>Se ti piace anche la fiamma della legna, guarda le stufe <a href="/stufe-a-legna/">combinate legna e pellet</a>: Margaret Petra e Borea Hybrid.</p>'''),
+  ],
+  'schede_titolo': 'Le stufe a pellet in showroom',
+  'schede_intro': 'Dati dalle schede ufficiali dei produttori. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
+  'schede': [scheda_stufa(k) for k in ['luisella', 'ketty', 'angelica', 'klaudia', 'floriana', 'margaret', 'borea']],
+  'passi_titolo': 'Come lavoriamo',
+  'passi': [('Ci racconti la casa', 'Metri quadri, altezza, dove andrebbe la stufa e cosa usi oggi per scaldare. Bastano due foto su WhatsApp.'),
+            ('La scegli dal vivo', 'In showroom a Petralia Soprana vedi finiture, misure e ingombri prima di decidere.'),
+            ('Verifichiamo l’incentivo', 'Se sostituisci un vecchio generatore controlliamo con te il Conto Termico 3.0.'),
+            ('Consegna e montaggio', 'Portiamo e montiamo la stufa in tutta la Sicilia, dalle Madonie a Palermo.')],
+  'faq': [
+    ('Quale potenza di stufa a pellet mi serve?', 'Dipende dal volume da scaldare e dall’isolamento della casa. Le schede indicano il volume riscaldabile: per esempio 186 m³ per Ketty 5.0, 229 m³ per Angelica Evo e Klaudia Plus AD Evo. Mandaci misure e foto su WhatsApp e ti diciamo quale modello è adatto.'),
+    ('Posso scaldare più stanze con una stufa a pellet?', 'Sì, con una stufa canalizzata, che porta aria calda in un’altra stanza attraverso un condotto, oppure con una termostufa collegata ai termosifoni, come la Floriana Idro Crystal.'),
+    ('Le stufe a pellet rientrano nel Conto Termico 3.0?', 'Il Conto Termico riguarda la sostituzione di un vecchio generatore di calore con uno ad alta efficienza. Requisiti e importi dipendono dal modello e dalla pratica: li verifichiamo con te. Trovi i dettagli nella pagina dedicata al <a href="/conto-termico/">Conto Termico 3.0</a>.'),
+    ('Fate consegna e montaggio fuori dalle Madonie?', 'Sì: consegniamo e montiamo in tutta la Sicilia. Leggi come funziona nella pagina <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
+    ('Quanto costa una stufa a pellet?', 'Sul sito non pubblichiamo prezzi perché dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità della stufa che ti interessa.'),
+  ],
+  'correlati': ['stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'stufe-a-legna', 'menu': 'Stufe a legna',
+  'title': 'Stufe a legna e combinate legna-pellet nelle Madonie | BraccoBrand',
+  'desc': 'Stufe a legna Austroflamm e La Nordica-Extraflame, stufe combinate legna e pellet: vedile accese nello showroom di Petralia Soprana. Consegna e montaggio in Sicilia.',
+  'kick': 'Showroom · Petralia Soprana', 'h1': 'Stufe a legna, <em>il fuoco vero.</em>',
+  'lead': 'Una stufa a legna moderna scalda di più con meno legna, fa meno fumo e meno cenere, e diventa il centro della stanza. Nel nostro showroom di Petralia Soprana trovi stufe a legna Austroflamm e La Nordica-Extraflame e stufe combinate legna e pellet, con consegna e montaggio in tutta la Sicilia.',
+  'img': ('assets/img/larissa.webp', 'assets/img/larissa-hd.webp', 'Stufa a legna La Nordica-Extraflame Larissa in ghisa Nero Antracite'),
+  'wa': 'Buongiorno, vorrei un consiglio per scegliere una stufa a legna.',
+  'sezioni': [
+    ('Perché una stufa a legna moderna', '''
+<p>Nelle Madonie la legna è di casa. Una stufa moderna la sfrutta meglio di un camino aperto: <strong>brucia anche i gas del legno</strong>, quindi più calore da ogni ciocco, meno fumo e meno cenere. Ghisa, acciaio e refrattari accumulano il calore e lo restituiscono a lungo, anche quando la fiamma si abbassa.</p>
+<ul>
+<li><strong>A legna con controllo automatico</strong>: la Larissa regola da sola l’aria della combustione e ha il WiFi integrato.</li>
+<li><strong>A legna con scomparto di cottura</strong>: la Austroflamm Heidi Back 2.0 scalda la casa e cucina con lo stesso fuoco.</li>
+<li><strong>Combinata legna e pellet</strong>: Margaret Petra e Borea Hybrid ti lasciano scegliere ogni giorno tra la fiamma della legna e la comodità del pellet programmabile.</li>
+</ul>
+<p>Controlla sempre la <strong>lunghezza massima dei ciocchi</strong> (33 cm su Larissa e Margaret Petra) e il diametro dello scarico fumi rispetto alla canna fumaria che hai già. Se preferisci accendere con un tasto, guarda le <a href="/stufe-a-pellet/">stufe a pellet</a>.</p>'''),
+  ],
+  'schede_titolo': 'Le stufe a legna e combinate in showroom',
+  'schede_intro': 'Dati dalle schede ufficiali dei produttori. Prezzo e disponibilità su richiesta.',
+  'schede': [scheda_stufa(k) for k in ['heidi', 'larissa', 'margaret', 'borea']],
+  'passi_titolo': 'Come lavoriamo',
+  'passi': [('Ci racconti la casa', 'Stanze da scaldare, canna fumaria esistente, dove vorresti la stufa. Due foto su WhatsApp bastano per iniziare.'),
+            ('La vedi dal vivo', 'In showroom guardi materiali, vetro e ingombri prima di scegliere.'),
+            ('Verifichiamo l’incentivo', 'Se sostituisci un vecchio camino o una vecchia stufa controlliamo il Conto Termico 3.0.'),
+            ('Consegna e montaggio', 'In tutta la Sicilia, dalle Madonie a Palermo.')],
+  'faq': [
+    ('Meglio una stufa a legna o a pellet?', 'La legna dà la fiamma vera e sfrutta un combustibile che in montagna spesso hai già; il pellet si programma e si accende da solo. Se non vuoi scegliere, una stufa combinata come Margaret Petra o Borea Hybrid funziona con entrambi.'),
+    ('Che legna posso usare?', 'Legna ben stagionata e della lunghezza giusta per il focolare: su Larissa e Margaret Petra la lunghezza massima è 33 cm. La legna umida scalda meno e sporca il vetro.'),
+    ('Posso cucinare con la stufa a legna?', 'Con la Austroflamm Heidi Back 2.0 sì: ha uno scomparto di cottura sopra il focolare e un piano in Ceran che tiene in caldo.'),
+    ('Una stufa a legna rientra nel Conto Termico 3.0?', 'Può rientrare se sostituisce un vecchio generatore e se il modello rispetta i requisiti richiesti per la biomassa. Lo verifichiamo modello per modello: vedi la pagina <a href="/conto-termico/">Conto Termico 3.0</a>.'),
+    ('Quanto costa?', 'Non pubblichiamo prezzi online: dipendono da modello e installazione. Scrivici su WhatsApp e ti rispondiamo con prezzo e disponibilità.'),
+  ],
+  'correlati': ['stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'piastrelle-pavimenti', 'menu': 'Piastrelle e pavimenti',
+  'title': 'Piastrelle, pavimenti e rivestimenti a Petralia Soprana | BraccoBrand',
+  'desc': 'Gres porcellanato, grandi lastre e rivestimenti Florim, ABK, Flaviker, Gardenia Orchidea, Tuscania, La Fenice e altri nello showroom di Petralia Soprana, Madonie.',
+  'kick': 'Pavimenti e rivestimenti', 'h1': 'Piastrelle e pavimenti, <em>da toccare prima di scegliere.</em>',
+  'lead': 'Nello showroom Ceramiche Bracco di Petralia Soprana scegli pavimenti e rivestimenti in gres porcellanato, grandi lastre e superfici decorate di nove marchi italiani. Li vedi e li tocchi dal vivo, e ti aiutiamo con formati, colori e posa, per la casa e per l’esterno.',
+  'img': ('assets/img/casa/prod/tus-caementum-amb.webp', 'assets/img/casa/prod/tus-caementum-amb4k.webp', 'Pavimento in gres porcellanato effetto cemento Tuscania Caementum'),
+  'wa': 'Buongiorno, vorrei un consiglio su piastrelle e pavimenti.',
+  'sezioni': [
+    ('Come scegliere un pavimento', '''
+<p>Prima ancora del colore conta <strong>dove va posato</strong>: interno o esterno, bagno, cucina o soggiorno. Il gres porcellanato regge acqua, gelo e usura, per questo è la scelta più diffusa sia in casa sia fuori.</p>
+<ul>
+<li><strong>Il formato</strong>: le grandi lastre (fino a 122 × 122 cm nella collezione Tuscania Caementum, 120 × 120 cm in La Fenice Touch) riducono le fughe e allargano visivamente la stanza.</li>
+<li><strong>L’effetto</strong>: cemento, pietra, resina, marmo, legno. L’effetto pietra Ceppo di Gré di Tuscania esiste anche in lastre da 2 cm per esterni.</li>
+<li><strong>La finitura</strong>: per terrazze e scale esterne serve una superficie antiscivolo.</li>
+<li><strong>Pavimento e parete insieme</strong>: molte collezioni hanno rivestimenti e decori coordinati, come i decori Foliage, Motive e Cube di La Fenice Touch.</li>
+</ul>
+<p>Se cerchi il calore del legno guarda anche il <a href="/parquet/">parquet</a>; per il bagno completo vai su <a href="/arredo-bagno/">arredo bagno</a>.</p>'''),
+  ],
+  'marchi': ['Florim', 'ABK', 'Flaviker', 'Gardenia Orchidea', 'Impronta', 'Sintesi', 'Tuscania', 'La Fenice', 'Marca Corona'],
+  'schede_titolo': 'Alcune collezioni in showroom',
+  'schede_intro': 'Una selezione: in showroom trovi tutte le collezioni, i campioni e i colori.',
+  'schede': [
+    scheda('assets/img/casa/prod/tus-caementum-amb.webp', 'Tuscania', 'Caementum', 'Un cemento morbido e materico in sei tonalità, fino a 122 × 122 cm, anche da esterno.', 'Effetto cemento'),
+    scheda('assets/img/casa/prod/fen-touch-amb.webp', 'La Fenice', 'Touch', 'La morbidezza della resina spatolata in cinque toni neutri, con decori per la parete.', 'Effetto resina'),
+    scheda('assets/img/casa/prod/abk-poetry-amb.webp', 'ABK', 'Poetry Net', 'La trama del tessuto in grandi lastre, firmata con Paola Navone OTTO Studio, per pareti sartoriali.', 'Effetto tessuto'),
+    scheda('assets/img/casa/prod/gar-orosei-amb.webp', 'Gardenia Orchidea', 'Orosei', 'La pietra calcarea di Orosei: superficie chiara e compatta, con piccoli fossili e toni delicati.', 'Effetto pietra'),
+    scheda('assets/img/casa/prod/imp-travertini-amb.webp', 'Impronta', 'Travertini', 'Venature orizzontali e toni sabbia del travertino classico.', 'Effetto travertino'),
+    scheda('assets/img/casa/prod/mc-terra-amb.webp', 'Marca Corona', 'Terra', 'Il cotto vintage dagli archivi storici di Marca Corona, in sei tonalità, con esagone e decori.', 'Effetto cotto-cemento'),
+  ],
+  'passi_titolo': 'Come lavoriamo',
+  'passi': [('Ci mandi misure e foto', 'Una piantina anche a mano e qualche foto della stanza su WhatsApp.'),
+            ('Scegli dal vivo', 'In showroom confronti campioni, formati e decori con la luce vera.'),
+            ('Ricevi il preventivo', 'Con quantità calcolate sulle tue misure.'),
+            ('Consegna', 'In tutta la Sicilia, dalle Madonie a Palermo.')],
+  'faq': [
+    ('Che differenza c’è tra pavimento e rivestimento?', 'Il pavimento si calpesta e deve reggere usura e, fuori, il gelo; il rivestimento va a parete, in bagno, cucina o soggiorno, e può essere più leggero e decorato. Molte collezioni li offrono coordinati.'),
+    ('Avete piastrelle per esterni?', 'Sì: alcune collezioni hanno versioni per esterni, per esempio Tuscania Caementum e Ceppo di Gré, anche in lastre da 2 cm.'),
+    ('Posso vedere i campioni prima di decidere?', 'Sì, nello showroom di Petralia Soprana. Avvisaci prima su WhatsApp e ti prepariamo le collezioni che ti interessano.'),
+    ('Quanto materiale devo ordinare?', 'Lo calcoliamo noi sulle tue misure, tenendo conto di formato e posa. Mandaci le misure delle stanze.'),
+  ],
+  'correlati': ['parquet', 'arredo-bagno', 'porte', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'parquet', 'menu': 'Parquet',
+  'title': 'Parquet e pavimenti SPC effetto legno nelle Madonie | BraccoBrand',
+  'desc': 'Parquet Woodco in rovere, noce e teak, in plancia o a spina, e pavimenti SPC Flow resistenti all’acqua con posa a click: showroom a Petralia Soprana.',
+  'kick': 'Pavimenti in legno', 'h1': 'Parquet, <em>il calore sotto i piedi.</em>',
+  'lead': 'Nello showroom di Petralia Soprana trovi il parquet Woodco in rovere, noce e teak, in plancia o a spina, e i pavimenti SPC Flow effetto legno, resistenti all’acqua, che si posano a click anche sopra il pavimento esistente.',
+  'img': ('assets/img/casa/prod/wc-dream-amb.webp', 'assets/img/casa/prod/wc-dream-amb4k.webp', 'Parquet Woodco Dream in un soggiorno'),
+  'wa': 'Buongiorno, vorrei informazioni sul parquet.',
+  'sezioni': [
+    ('Parquet o SPC effetto legno?', '''
+<p><strong>Il parquet</strong> è legno vero: rovere, noce, teak, con la sua venatura e il suo calore. Si sceglie per essenza, formato (plancia o spina) e finitura.</p>
+<p><strong>L’SPC Flow</strong> ha l’aspetto del legno ma è resistente all’acqua e agli urti. Si posa flottante con incastro a click, anche sopra il pavimento che hai già: è la strada più rapida per rinnovare casa senza demolire. Flow 40 ha spessore 5 mm con materassino incorporato; Flow 55 è la versione più robusta e silenziosa, anche in effetto cemento.</p>
+<p>Per bagni e zone molto umide valuta anche il <a href="/piastrelle-pavimenti/">gres effetto legno</a>.</p>'''),
+  ],
+  'marchi': ['Woodco', 'Flow'],
+  'schede_titolo': 'Collezioni in showroom',
+  'schede_intro': 'Una selezione delle collezioni Woodco e Flow.',
+  'schede': [
+    scheda('assets/img/casa/prod/wc-dream-amb.webp', 'Woodco', 'Dream', 'La collezione più ampia: rovere, noce, teak e olmo in tante tonalità.', 'Rovere, noce, teak'),
+    scheda('assets/img/casa/prod/wc-kalika-amb.webp', 'Woodco', 'Kalika', 'Rovere piallato a mano e spazzolato, finitura oliata: caldo e vellutato al tatto.', 'Rovere piallato a mano'),
+    scheda('assets/img/casa/prod/wc-sense-amb.webp', 'Woodco', 'Sense', 'Parquet sottile in rovere europeo, opaco e dai toni naturali: ideale nelle ristrutturazioni.', 'Rovere europeo'),
+    scheda('assets/img/casa/prod/flow-40-amb.webp', 'Flow', 'Flow 40', 'SPC effetto rovere, resistente all’acqua, posa a click, 5 mm con materassino incorporato.', 'SPC effetto legno'),
+    scheda('assets/img/casa/prod/flow-55-amb.webp', 'Flow', 'Flow 55', 'La versione più robusta e silenziosa, plance lunghe effetto legno ed effetto cemento.', 'SPC effetto legno'),
+    scheda('assets/img/casa/prod/flow-spina-amb.webp', 'Flow', 'Flow Spina', 'La spina di pesce classica in SPC impermeabile.', 'SPC a spina di pesce'),
+  ],
+  'faq': [
+    ('Si può posare il parquet sopra le vecchie piastrelle?', 'I pavimenti SPC Flow sì: si posano flottanti a click anche sopra il pavimento esistente. Per il parquet in legno dipende dal fondo: mandaci una foto e ne parliamo.'),
+    ('L’SPC teme l’acqua?', 'No, l’SPC Flow è resistente all’acqua e agli urti. Resta comunque un pavimento da interni.'),
+    ('Posso vedere le essenze dal vivo?', 'Sì, nello showroom di Petralia Soprana. Avvisaci su WhatsApp e ti prepariamo i campioni.'),
+    ('Quanto costa al metro quadro?', 'Non pubblichiamo prezzi: dipendono da essenza, formato e posa. Scrivici le misure e ti mandiamo il preventivo.'),
+  ],
+  'correlati': ['piastrelle-pavimenti', 'porte', 'arredo-bagno', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'porte', 'menu': 'Porte',
+  'title': 'Porte interne di design: GD Dorigo, Nusco, MR Art Design | BraccoBrand',
+  'desc': 'Nove collezioni di porte interne di GD Dorigo, Nusco e MR Art Design: filo muro, legno, vetro e alluminio. Showroom a Petralia Soprana, consegna e montaggio in Sicilia.',
+  'kick': 'Porte interne', 'h1': 'Porte, <em>da attraversare cento volte al giorno.</em>',
+  'lead': 'Nello showroom di Petralia Soprana trovi nove collezioni di porte interne firmate GD Dorigo, Nusco e MR Art Design: porte filo muro che scompaiono nella parete, porte in legno, in vetro e alluminio, pareti divisorie. Le scegli dal vivo e le consegniamo e montiamo in tutta la Sicilia.',
+  'img': ('assets/img/porte/imago-1.webp', None, 'Porta interna Imago in legno'),
+  'wa': 'Buongiorno, vorrei informazioni sulle porte interne.',
+  'sezioni': [
+    ('Come scegliere le porte di casa', '''
+<p>Le porte si scelgono tutte insieme, perché <strong>disegnano la casa</strong>: stesso stile, stesse maniglie, stessa finitura. Le domande da farsi sono tre.</p>
+<ul>
+<li><strong>Devono vedersi o sparire?</strong> Una porta filo muro come Eterea scompare nella parete e lascia continuità alle superfici.</li>
+<li><strong>Serve luce?</strong> Le porte in vetro, come Luce o SeEven, lasciano passare la luce e allargano gli spazi; Luman e Industrial sono porte e pareti divisorie in vetro e alluminio.</li>
+<li><strong>Che materia?</strong> Il legno vivo di Imago, le texture grezze di Materia, le finiture laccate.</li>
+</ul>'''),
+  ],
+  'marchi': ['GD Dorigo', 'Nusco', 'MR Art Design'],
+  'schede_titolo': 'Le collezioni in showroom',
+  'schede_intro': 'Nove porte scelte una per una.',
+  'schede': [
+    scheda('assets/img/porte/eterea-1.webp', 'GD Dorigo', 'Eterea', 'Porta filo parete. Disegnata per fondersi con l’architettura: scompare alla vista e lascia continuità alle superfici.', land=False),
+    scheda('assets/img/porte/imago-1.webp', 'GD Dorigo', 'Imago', 'Porta intarsiata in legno: l’arte dell’intarsio, la bellezza del legno.', land=False),
+    scheda('assets/img/porte/materia-1.webp', 'GD Dorigo', 'Materia', 'Il fascino di texture grezze e irregolari.', land=False),
+    scheda('assets/img/porte/luce-1.webp', 'GD Dorigo', 'Luce', 'Vetrata interna: la trasparenza del vetro con finiture laccate: lascia filtrare la luce.', land=False),
+    scheda('assets/img/porte/luman-1.webp', 'MR Art Design', 'Luman', 'Porte e pareti divisorie in vetro e alluminio, con il bordo perimetrale.', land=False),
+    scheda('assets/img/porte/industrial-1.webp', 'MR Art Design', 'Industrial', 'Alluminio e listelli sulle ante in vetro: carattere deciso.', land=False),
+    scheda('assets/img/porte/seeven-1.webp', 'MR Art Design', 'SeEven', 'Doppio pannello in vetro simmetrico e profili sottili in alluminio.', land=False),
+    scheda('assets/img/porte/artwork-1.webp', 'Nusco', 'Artwork', 'Porta laccata incisa: linee fresate nel pannello, poi la laccatura, anche in colori RAL.', land=False),
+    scheda('assets/img/porte/platinum-1.webp', 'Nusco', 'Platinum', 'Porta in vero legno massello in stile classico, rovere e nocino in molte finiture.', land=False),
+  ],
+  'faq': [
+    ('Cos’è una porta filo muro?', 'È una porta montata a filo con la parete, senza cornici a vista: chiusa, quasi scompare. Eterea è pensata per questo.'),
+    ('Fate anche il montaggio?', 'Sì, consegniamo e montiamo in tutta la Sicilia. Vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
+    ('Posso abbinare porte e pavimento?', 'Sì, ed è il modo migliore per scegliere: in showroom metti la porta accanto al <a href="/parquet/">parquet</a> o al <a href="/piastrelle-pavimenti/">pavimento</a> che ti piace.'),
+    ('Quanto costano?', 'Dipende da modello, misure e finiture: scrivici su WhatsApp e ti prepariamo il preventivo.'),
+  ],
+  'correlati': ['parquet', 'piastrelle-pavimenti', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'arredo-bagno', 'menu': 'Arredo bagno',
+  'title': 'Arredo bagno, vasche e rubinetteria a Petralia Soprana | BraccoBrand',
+  'desc': 'Sanitari, box doccia, piatti doccia, vasche freestanding Treesse e rubinetteria Gessi, Ritmonio e Vema nello showroom di Petralia Soprana. Consegna in tutta la Sicilia.',
+  'kick': 'Arredo bagno', 'h1': 'Il bagno, <em>pensato in ogni dettaglio.</em>',
+  'lead': 'Nello showroom di Petralia Soprana progetti il bagno completo: sanitari, box doccia, piatti doccia su misura, vasche freestanding Treesse e rubinetteria Gessi, Ritmonio e Vema. Undici marchi da vedere dal vivo, e un simulatore 3D sul sito per provare il bagno sulle tue misure.',
+  'img': ('assets/img/vasche/alma-amb.webp', None, 'Vasca freestanding Treesse Alma design Marc Sadler'),
+  'wa': 'Buongiorno, vorrei progettare il bagno.',
+  'sezioni': [
+    ('Vasche freestanding', '''
+<p>Le vasche <strong>Treesse</strong> sono freestanding, da centro stanza, anche bicolore: bianche dentro e in quattordici colori fuori. Tra queste Alma, un’ellisse in solid surface firmata da Marc Sadler, e Camelia, in resina trasparente effetto fumé, 180 × 85 cm, che sembra sospesa nella stanza.</p>'''),
+    ('Rubinetteria', '''
+<p>Nove collezioni, dall’acciaio di tutti i giorni alle icone del design italiano. <strong>Gessi</strong>: Rettangolo, Anello e Gessi316, in acciaio inox AISI 316L. <strong>Ritmonio</strong>: Diametro35, disegnata da Davide Vercelli, Haptic, Tip e Taormina. <strong>Vema</strong>: le linee Steel in acciaio inox e Brass in ottone cromato, prodotte a Gozzano.</p>'''),
+    ('Doccia', '''
+<p>Box doccia <strong>Samo</strong> e <strong>GME</strong>, dalla nicchia al walk-in senza porte. Piatti doccia <strong>Duplach</strong> a filo pavimento, tagliabili su misura e in diciotto colori, con pannelli coordinati che si posano anche sopra le vecchie piastrelle, senza demolire.</p>
+<p>Sanitari sospesi o a terra di Ceramica Catalano, Alice Ceramica, Ceramica Globo e RAK Ceramics completano il bagno, insieme ai lavabi Karag in acciaio e in pietra naturale lavorata a mano. Per pavimento e pareti vedi <a href="/piastrelle-pavimenti/">piastrelle e rivestimenti</a>.</p>'''),
+  ],
+  'marchi': ['Treesse', 'Gessi', 'Ritmonio', 'Vema', 'Samo', 'GME', 'Duplach', 'Ceramica Catalano', 'Alice Ceramica', 'Ceramica Globo', 'RAK Ceramics', 'Karag'],
+  'schede_titolo': 'Dallo showroom',
+  'schede_intro': 'Alcuni pezzi: in showroom trovi le collezioni complete.',
+  'schede': [
+    scheda('assets/img/vasche/alma-amb.webp', 'Treesse', 'Alma', 'Vasca freestanding in solid surface, design Marc Sadler, 175 × 80 cm.', 'Vasca freestanding'),
+    scheda('assets/img/vasche/camelia-amb.webp', 'Treesse', 'Camelia', 'Resina trasparente effetto fumé, 180 × 85 cm: la luce la attraversa.', 'Vasca freestanding'),
+    scheda('assets/img/casa/prod/ges-anello-amb.webp', 'Gessi', 'Anello', 'La manopola ad anello con zigrinatura a diamante, lavorata come un gioiello.', 'Rubinetteria'),
+    scheda('assets/img/casa/prod/glo-forty3-amb.webp', 'Ceramica Globo', 'Forty3', 'Sanitari sospesi dalle linee compatte, senza brida, anche a colori.', 'Sanitari'),
+    scheda('assets/img/casa/prod/cat-sfera-amb.webp', 'Ceramica Catalano', 'Sfera', 'Forme sferiche: lavabi, sanitari e vasca per un bagno dal sapore mediterraneo.', 'Vaso, bidet e lavabo'),
+    scheda('assets/img/casa/prod/ali-form-amb.webp', 'Alice Ceramica', 'Form', 'Vaso e bidet sospesi dalle forme morbide e avvolgenti, facili da pulire.', 'Sanitari sospesi'),
+  ],
+  'faq': [
+    ('Posso rifare la doccia senza demolire?', 'Spesso sì: i pannelli Duplach si posano anche sopra le vecchie piastrelle e i piatti doccia si tagliano su misura. Mandaci una foto della doccia che hai.'),
+    ('Avete vasche da centro stanza?', 'Sì, le vasche freestanding Treesse, come Alma, Camelia, Inka, Eos, Cross e Viva, anche bicolore.'),
+    ('Posso provare il bagno prima di comprarlo?', 'Sulla home del sito c’è il Render del bagno, un simulatore 3D sulle tue misure con i nostri prodotti. In showroom vedi tutto dal vivo.'),
+    ('Consegnate fuori provincia?', 'Sì, in tutta la Sicilia. Vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
+  ],
+  'correlati': ['piastrelle-pavimenti', 'minipiscine', 'porte', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'minipiscine', 'menu': 'Minipiscine',
+  'title': 'Minipiscine Treesse in Sicilia, design Marc Sadler | BraccoBrand',
+  'desc': 'Minipiscine Treesse firmate Marc Sadler: ICE, Phantom, Heaven, Muse GP, Shadow e Ghost Plus. Da interno o esterno, consulenza nello showroom di Petralia Soprana.',
+  'kick': 'Collezione privata', 'h1': 'Minipiscine, <em>resta solo l’acqua.</em>',
+  'lead': 'Le minipiscine Treesse firmate da Marc Sadler nascondono bocchette e componenti in una sottile fessura lungo il perimetro, dove vive anche la luce LED multicolore. Le abbiamo scelte una per una: le presentiamo nello showroom di Petralia Soprana e le portiamo in tutta la Sicilia.',
+  'img': ('assets/img/spa/ice-1.webp', None, 'Minipiscina Treesse ICE con bordo a sfioro in vetro, vista mare'),
+  'img_wide': True,
+  'wa': 'Buongiorno, vorrei informazioni sulle minipiscine Treesse.',
+  'sezioni': [
+    ('Il brevetto Treesse', '''
+<p>Il brevetto esclusivo Treesse, firmato da Marc Sadler, porta getti e componenti dentro una <strong>sottile fessura che corre lungo il perimetro</strong>. Nella stessa fessura c’è una luce LED multicolore: l’acqua si muove spinta da un fascio di luce e le pareti restano pure, senza fori.</p>
+<p>Si installano dentro casa o all’aperto. Per scegliere contano lo spazio, quante persone la useranno e come: seduti in compagnia, distesi, in due.</p>'''),
+  ],
+  'schede_titolo': 'La collezione',
+  'schede_intro': 'Prezzo, misure e tempi su richiesta.',
+  'schede': [
+    scheda('assets/img/spa/ice-1.webp', 'Treesse', 'ICE', 'Il bordo a sfioro in vetro moltiplica i riflessi e cancella il confine tra interno ed esterno.'),
+    scheda('assets/img/spa/phantom-1.webp', 'Treesse', 'Phantom', 'Linee nette, sfioro perimetrale: l’acqua sembra sospesa.'),
+    scheda('assets/img/spa/heaven-1.webp', 'Treesse', 'Heaven', 'Seduta ribassata, trenta getti e poggiatesta dedicati.'),
+    scheda('assets/img/spa/muse-1.webp', 'Treesse', 'Muse GP', 'Il salotto d’acqua: la più ampia della collezione, per stare insieme.'),
+    scheda('assets/img/spa/shadow-1.webp', 'Treesse', 'Shadow', 'Compatta ed essenziale, perfetta per due.'),
+  ],
+  'faq': [
+    ('Una minipiscina si può mettere in casa?', 'Sì, le minipiscine Treesse si installano dentro casa o all’aperto. Raccontaci lo spazio e ti diciamo quale modello è adatto.'),
+    ('Che differenza c’è tra i modelli?', 'ICE e Phantom hanno lo sfioro, Heaven ha la seduta ribassata con trenta getti, Muse GP è la più ampia, Shadow è compatta per due.'),
+    ('Le consegnate in tutta la Sicilia?', 'Sì: consegniamo in tutta la Sicilia. Per misure, accesso e tempi scrivici su WhatsApp.'),
+    ('Quanto costa una minipiscina?', 'Il prezzo dipende dal modello e dalla configurazione: lo trovi su richiesta, scrivici su WhatsApp.'),
+  ],
+  'correlati': ['arredo-bagno', 'piastrelle-pavimenti', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+ },
+ {
+  'slug': 'conto-termico', 'menu': 'Conto Termico 3.0',
+  'title': 'Conto Termico 3.0 per stufe a pellet e legna in Sicilia | BraccoBrand',
+  'desc': 'Conto Termico 3.0 del GSE per chi sostituisce una vecchia stufa o un camino: chi può chiederlo, entro quando, come arriva il bonifico. Ti aiutiamo noi.',
+  'kick': 'Incentivo GSE', 'h1': 'Conto Termico 3.0, <em>il calore che ti torna indietro.</em>',
+  'lead': 'Il Conto Termico 3.0 è l’incentivo del GSE che restituisce una parte della spesa a chi sostituisce un vecchio impianto di riscaldamento con uno ad alta efficienza, per esempio una stufa a pellet o a legna moderna. Il GSE lo paga con un bonifico; per i privati arriva in un’unica rata fino a 15.000 euro.',
+  'img': ('assets/img/angelica.webp', 'assets/img/angelica-hd.webp', 'Stufa a pellet La Nordica-Extraflame Angelica Evo'),
+  'wa': 'Buongiorno, vorrei sapere se posso avere il Conto Termico per una stufa nuova.',
+  'sezioni': [
+    ('Come funziona, in breve', '''
+<ul>
+<li><strong>Sostituisci</strong> il vecchio generatore di calore: stufa, camino o caldaia.</li>
+<li><strong>Scegli</strong> una stufa certificata ad alta efficienza che rispetti i requisiti per la biomassa.</li>
+<li><strong>Fai la domanda</strong> al GSE, per i privati entro 90 giorni dalla fine dei lavori, sul portale del GSE.</li>
+<li><strong>Ricevi</strong> l’incentivo con un bonifico: in un’unica rata per importi fino a 15.000 euro, a rate oltre questa cifra.</li>
+</ul>
+<p>Il contributo può arrivare fino al 65% delle spese ammissibili, ma è un massimo: quanto ricevi dipende dal modello, dalla potenza e dalla <strong>zona climatica</strong> del tuo comune. Petralia Soprana è in zona E; più la zona è fredda, più alto è l’incentivo.</p>'''),
+    ('Cosa facciamo noi', '''
+<p>Ti diciamo quali stufe della collezione hanno i requisiti, verifichiamo la zona climatica del tuo comune e ti diamo i documenti tecnici della stufa che servono per la pratica. Sulla <a href="/#incentivi">home</a> trovi il calcolo indicativo per la tua zona.</p>
+<p><em>L’incentivo non è uno sconto immediato sul prezzo: riconoscimento e importo dipendono dai requisiti dell’intervento e dalla valutazione del GSE. Le regole possono cambiare: le verifichiamo al momento della scelta.</em></p>'''),
+  ],
+  'schede_titolo': 'Stufe da valutare per il Conto Termico',
+  'schede_intro': 'Gli importi indicativi per zona li trovi sulla home; i requisiti li verifichiamo modello per modello.',
+  'schede': [scheda_stufa(k) for k in ['klaudia', 'margaret', 'ketty']],
+  'faq': [
+    ('Chi può chiedere il Conto Termico 3.0?', 'Anche i privati, quando sostituiscono un vecchio generatore di calore con uno ad alta efficienza che rispetti i requisiti. Ti aiutiamo a capire se il tuo caso rientra.'),
+    ('Entro quando va fatta la domanda?', 'Per i privati entro 90 giorni dalla fine dei lavori, sul portale del GSE.'),
+    ('Come arrivano i soldi?', 'Con un bonifico del GSE sul tuo conto: in un’unica rata per importi fino a 15.000 euro.'),
+    ('Quanto posso ricevere a Petralia Soprana?', 'Dipende dalla stufa e dalla zona climatica: Petralia Soprana è in zona E. Sulla home trovi il calcolo indicativo; per la stufa che scegli ti rispondiamo su WhatsApp.'),
+    ('Il Conto Termico vale anche per le stufe a legna?', 'Sì, se la stufa sostituisce un vecchio generatore e rispetta i requisiti per la biomassa. Lo verifichiamo modello per modello.'),
+  ],
+  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
+ },
+ {
+  'slug': 'consegna-montaggio-sicilia', 'menu': 'Consegna e montaggio',
+  'title': 'Consegna e montaggio in tutta la Sicilia | BraccoBrand Petralia Soprana',
+  'desc': 'Dallo showroom di Petralia Soprana consegniamo e montiamo stufe, porte e arredo bagno in tutta la Sicilia: Madonie, Palermo, Caltanissetta e oltre. Come funziona e cosa mandarci.',
+  'kick': 'Servizio', 'h1': 'Consegna e montaggio, <em>in tutta la Sicilia.</em>',
+  'lead': 'Partiamo dallo showroom di Petralia Soprana e consegniamo e montiamo in tutta la Sicilia: nelle Madonie, a Palermo e in ogni provincia dell’isola. Scegli in showroom o su WhatsApp, al resto pensiamo noi.',
+  'img': ('assets/img/stufa-poster.webp', None, 'Stufa accesa in un soggiorno'),
+  'img_wide': True,
+  'wa': 'Buongiorno, vorrei sapere come funziona la consegna e il montaggio nel mio comune.',
+  'sezioni': [
+    ('Dove arriviamo', '''
+<p>Siamo a <strong>Petralia Soprana, nel cuore delle Madonie</strong>. I paesi vicini sono la nostra zona di casa: Petralia Sottana, Gangi, Castellana Sicula, Polizzi Generosa, Alimena, Bompietro, Blufi, Geraci Siculo, Castelbuono. Da qui consegniamo e montiamo anche a Palermo e nel resto della Sicilia.</p>'''),
+    ('Cosa mandarci per iniziare', '''
+<p>Per darti tempi e preventivo senza farti venire subito in showroom, scrivici su WhatsApp con:</p>
+<ul>
+<li>il <strong>comune</strong> di consegna e il piano (c’è l’ascensore? la strada è stretta?);</li>
+<li><strong>due o tre foto</strong> della stanza e, per le stufe, della canna fumaria o del vecchio camino;</li>
+<li>le <strong>misure</strong>, anche approssimative: superficie, altezza, larghezza delle porte da attraversare;</li>
+<li>il prodotto che ti interessa, se lo hai già scelto.</li>
+</ul>
+<p>Ti rispondiamo noi, con calma, e se serve ti invitiamo in showroom a vedere i prodotti dal vivo.</p>'''),
+  ],
+  'schede_titolo': 'Cosa consegniamo e montiamo',
+  'schede_intro': 'Scegli il reparto per vedere i prodotti.',
+  'schede': [
+    scheda('assets/img/luisella.webp', '', 'Stufe a pellet', 'Ventilate, canalizzate, termostufe.', link='/stufe-a-pellet/', land=False),
+    scheda('assets/img/heidi.webp', '', 'Stufe a legna', 'A legna e combinate legna e pellet.', link='/stufe-a-legna/', land=False),
+    scheda('assets/img/porte/eterea-1.webp', '', 'Porte', 'Porte interne e pareti divisorie.', link='/porte/', land=False),
+    scheda('assets/img/vasche/camelia-amb.webp', '', 'Arredo bagno', 'Vasche, docce, sanitari, rubinetteria.', link='/arredo-bagno/', land=False),
+  ],
+  'faq': [
+    ('Consegnate anche a Palermo?', 'Sì, consegniamo e montiamo a Palermo e in tutta la Sicilia.'),
+    ('Devo venire per forza in showroom?', 'No: puoi iniziare su WhatsApp con foto e misure. Lo showroom serve a vedere e toccare i prodotti prima di decidere, e ti consigliamo di passare per le scelte importanti.'),
+    ('Quanto costa la consegna?', 'Dipende da comune, prodotto e montaggio: te lo diciamo nel preventivo.'),
+    ('Che orari ha lo showroom?', 'Dal lunedì al venerdì 8:00–13:00 e 14:30–19:00, il sabato 8:00–13:00. Domenica chiuso.'),
+  ],
+  'correlati': ['showroom-petralia-soprana', 'stufe-a-pellet', 'arredo-bagno', 'minipiscine'],
+ },
+ {
+  'slug': 'showroom-petralia-soprana', 'menu': 'Showroom e contatti',
+  'title': 'Showroom a Petralia Soprana: indirizzo, orari e contatti | BraccoBrand',
+  'desc': 'Showroom BraccoBrand – Ceramiche Bracco in Via Primo Maggio 90, Petralia Soprana (PA). Orari, telefono 0921 641957, WhatsApp 377 9620456, indicazioni stradali.',
+  'kick': 'Showroom · Contatti', 'h1': 'Lo showroom, <em>a Petralia Soprana.</em>',
+  'lead': 'BraccoBrand – Ceramiche Bracco è in Via Primo Maggio 90 a Petralia Soprana, nelle Madonie. Qui vedi dal vivo stufe a pellet e a legna, piastrelle, parquet, porte, arredo bagno e minipiscine. Avvisaci prima su WhatsApp: ti aspettiamo con quello che ti interessa.',
+  'img': ('assets/img/margaret.webp', 'assets/img/margaret-hd.webp', 'Stufa combinata La Nordica-Extraflame Margaret Petra'),
+  'wa': 'Buongiorno, vorrei passare in showroom. Quando posso venire?',
+  'showroom': True,
+  'sezioni': [],
+  'schede_titolo': 'Cosa trovi in showroom',
+  'schede_intro': '',
+  'schede': [
+    scheda('assets/img/klaudia.webp', '', 'Stufe a pellet', 'La Nordica-Extraflame e Dielle.', link='/stufe-a-pellet/', land=False),
+    scheda('assets/img/larissa.webp', '', 'Stufe a legna', 'Austroflamm e La Nordica-Extraflame.', link='/stufe-a-legna/', land=False),
+    scheda('assets/img/casa/prod/fen-touch-amb.webp', '', 'Piastrelle e pavimenti', 'Nove marchi italiani di gres e rivestimenti.', link='/piastrelle-pavimenti/', land=False),
+    scheda('assets/img/casa/prod/flow-40-amb.webp', '', 'Parquet', 'Woodco e SPC Flow.', link='/parquet/', land=False),
+    scheda('assets/img/porte/luce-1.webp', '', 'Porte', 'GD Dorigo, Nusco, MR Art Design.', link='/porte/', land=False),
+    scheda('assets/img/vasche/alma-amb.webp', '', 'Arredo bagno', 'Vasche Treesse, rubinetteria, docce, sanitari.', link='/arredo-bagno/', land=False),
+    scheda('assets/img/spa/shadow-1.webp', '', 'Minipiscine', 'La collezione Treesse.', link='/minipiscine/', land=False),
+  ],
+  'faq': [
+    ('Dove si trova lo showroom?', 'In Via Primo Maggio 90, 90026 Petralia Soprana (PA). Il pulsante «Indicazioni» apre il percorso su Google Maps.'),
+    ('Che orari fate?', 'Dal lunedì al venerdì 8:00–13:00 e 14:30–19:00, il sabato 8:00–13:00. Domenica chiuso.'),
+    ('Serve un appuntamento?', 'Non è obbligatorio, ma avvisaci prima su WhatsApp: ti prepariamo i prodotti e i campioni che ti interessano.'),
+    ('Come vi contatto?', 'Su WhatsApp al 377 9620456, al telefono dello showroom 0921 641957 o per email a ceramichebracco@gmail.com.'),
+  ],
+  'correlati': ['consegna-montaggio-sicilia', 'stufe-a-pellet', 'piastrelle-pavimenti', 'arredo-bagno'],
+ },
+]
+
+PER_SLUG = {p['slug']: p for p in PAGINE}
+
+WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>'
+
+
+def src_img(path):
+    return '/' + path
+
+
+def img_tag(path, hd, alt, eager=False, sizes='(max-width: 860px) 100vw, 560px'):
+    w = ''
+    if hd:
+        w = ' srcset="%s 960w, %s 2400w" sizes="%s"' % (src_img(path), src_img(hd), sizes)
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return '<img src="%s"%s alt="%s" %s decoding="async">' % (src_img(path), w, e(alt), load)
+
+
+def schema(p):
+    url = '%s/%s/' % (SITO, p['slug'])
+    grafo = [
+        {"@type": "WebPage", "@id": url + '#pagina', "url": url, "name": p['title'], "description": p['desc'],
+         "inLanguage": "it-IT", "isPartOf": {"@id": SITO + '/#sito'},
+         "about": {"@id": NEGOZIO_ID}, "primaryImageOfPage": SITO + src_img(p['img'][0]),
+         "breadcrumb": {"@id": url + '#briciole'}},
+        {"@type": "BreadcrumbList", "@id": url + '#briciole', "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITO + '/'},
+            {"@type": "ListItem", "position": 2, "name": p['menu'], "item": url}]},
+        {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in p['faq']]},
+    ]
+    negozio = {
+        "@type": "HomeGoodsStore", "@id": NEGOZIO_ID, "name": NAP['nome'],
+        "url": SITO + '/', "image": SITO + '/assets/img/condivisione.jpg', "telephone": NAP['tel_href'],
+        "email": NAP['email'],
+        "address": {"@type": "PostalAddress", "streetAddress": NAP['via'], "postalCode": NAP['cap'],
+                    "addressLocality": NAP['citta'], "addressRegion": NAP['prov'], "addressCountry": "IT"},
+        "openingHoursSpecification": ORARI_SCHEMA,
+        "areaServed": [{"@type": "City", "name": c} for c in MADONIE] + [{"@type": "AdministrativeArea", "name": "Sicilia"}],
+    }
+    if p.get('showroom'):
+        grafo.append(negozio)
+    else:
+        grafo.append({"@type": "Service", "@id": url + '#servizio', "name": p['menu'],
+                      "serviceType": p['menu'], "description": p['desc'], "provider": negozio,
+                      "areaServed": {"@type": "AdministrativeArea", "name": "Sicilia"}, "url": url})
+    return json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False, indent=1)
+
+
+def strip_tags(t):
+    import re
+    return re.sub(r'<[^>]+>', '', t)
+
+
+def menu(attuale):
+    voci = ['<li><a href="/">Home</a></li>']
+    for q in PAGINE:
+        cur = ' aria-current="page"' if q['slug'] == attuale else ''
+        voci.append('<li><a href="/%s/"%s>%s</a></li>' % (q['slug'], cur, e(q['menu'])))
+    return '\n'.join(voci)
+
+
+def schede_html(p):
+    out = []
+    for s in p['schede']:
+        cls = 'card__pic card__pic--land' if s.get('land') else 'card__pic'
+        specs = ''.join('<li><span>%s</span><span>%s</span></li>' % (e(a), e(b)) for a, b in s['specs'])
+        brand = '<span class="card__brand">%s</span>' % e(s['brand']) if s['brand'] else ''
+        sotto = '<p>%s</p>' % e(s['sotto']) if s['sotto'] else ''
+        interno = s['link'].startswith('/')
+        attr = '' if interno else ' target="_blank" rel="noopener"'
+        testo_link = 'Scopri' if interno else s['link_testo']
+        out.append('''<article class="card">
+  <div class="%s">%s</div>
+  <div class="card__body">%s<h3>%s</h3>%s<p>%s</p>%s
+    <a class="card__link" href="%s"%s>%s →</a>
+  </div>
+</article>''' % (cls, img_tag(s['img'], None, ('%s %s' % (s['brand'], s['nome'])).strip(), sizes='300px'), brand, e(s['nome']), sotto,
+                 e(s['testo']), ('<ul class="card__specs">%s</ul>' % specs) if specs else '', e(s['link']), attr, testo_link))
+    return '\n'.join(out)
+
+
+def showroom_html():
+    return '''<section class="sec sec--cream" aria-labelledby="dove">
+  <div class="wrap">
+    <h2 id="dove">Indirizzo, orari, <em>contatti.</em></h2>
+    <div class="nap">
+      <div><small>Indirizzo</small><p>%(nome)s<br>%(via)s<br>%(cap)s %(citta)s (%(prov)s)</p>
+        <p style="margin-top:14px"><a class="btn btn--line" href="%(maps)s" target="_blank" rel="noopener">Indicazioni</a></p></div>
+      <div><small>Telefono showroom</small><p><a href="tel:%(tel_href)s">%(tel)s</a></p>
+        <small style="margin-top:18px">WhatsApp</small><p><a href="https://wa.me/%(wa_num)s" target="_blank" rel="noopener">%(wa)s</a></p>
+        <small style="margin-top:18px">Email</small><p><a href="mailto:%(email)s">%(email)s</a></p></div>
+      <div><small>Orari</small>
+        <table class="hours"><tbody>
+          <tr><th scope="row">Lunedì–venerdì</th><td>8:00–13:00 · 14:30–19:00</td></tr>
+          <tr><th scope="row">Sabato</th><td>8:00–13:00</td></tr>
+          <tr><th scope="row">Domenica</th><td>Chiuso</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</section>''' % dict(NAP, wa_num=WA)
+
+
+def pagina(p):
+    url = '%s/%s/' % (SITO, p['slug'])
+    img, hd, alt = p['img']
+    sezioni = '\n'.join('''<section class="sec%s"><div class="wrap--text prose"><h2>%s</h2>%s</div></section>''' % (
+        ' sec--cream' if i % 2 else '', t, c) for i, (t, c) in enumerate(p['sezioni']))
+    marchi = ''
+    if p.get('marchi'):
+        marchi = '<section class="sec sec--cream"><div class="wrap--text"><h2>I marchi <em>in showroom.</em></h2><ul class="brands">%s</ul></div></section>' % ''.join('<li>%s</li>' % e(m) for m in p['marchi'])
+    passi = ''
+    if p.get('passi'):
+        passi = '<section class="sec sec--dark"><div class="wrap"><h2>%s</h2><ol class="steps">%s</ol></div></section>' % (
+            e(p['passi_titolo']), ''.join('<li><strong>%s</strong><span>%s</span></li>' % (e(a), e(b)) for a, b in p['passi']))
+    schede = '''<section class="sec" aria-labelledby="schede"><div class="wrap"><h2 id="schede">%s</h2>%s<div class="cards">%s</div></div></section>''' % (
+        e(p['schede_titolo']), ('<p class="lead" style="margin:0">%s</p>' % e(p['schede_intro'])) if p['schede_intro'] else '', schede_html(p))
+    faq = '<section class="sec sec--cream" aria-labelledby="faq"><div class="wrap--text"><h2 id="faq">Domande <em>frequenti.</em></h2><div class="faq">%s</div></div></section>' % ''.join(
+        '<details><summary>%s</summary><p>%s</p></details>' % (e(q), a) for q, a in p['faq'])
+    correlati = '<section class="sec"><div class="wrap"><h2>Continua <em>a scoprire.</em></h2><ul class="related">%s<li><a href="/">Torna alla home</a></li></ul></div></section>' % ''.join(
+        '<li><a href="/%s/">%s</a></li>' % (s, e(PER_SLUG[s]['menu'])) for s in p['correlati'])
+    walink = wa(p['wa'])
+    finale = '''<section class="sec sec--dark final"><div class="wrap">
+  <p class="kick" style="color:#9ccf5f">Risponde una persona dello showroom</p>
+  <h2>Raccontaci <em>cosa hai in mente.</em></h2>
+  <p class="lead">Scrivici su WhatsApp: ti rispondiamo con consigli, prezzo e disponibilità. Oppure chiama lo showroom.</p>
+  <div class="btns"><a class="btn btn--wa" href="%s" target="_blank" rel="noopener">%s Scrivici su WhatsApp</a><a class="btn btn--line" href="tel:%s">Chiama %s</a></div>
+</div></section>''' % (e(walink), WA_ICON, NAP['tel_href'], NAP['tel'])
+    piede = '''<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div><a href="/"><img class="foot__logo" src="/assets/img/logo-esteso-scuro.svg" width="461" height="342" alt="BraccoBrand, Calore &amp; Design" loading="lazy"></a></div>
+      <nav aria-label="Reparti"><h4>Reparti</h4><ul>%s</ul></nav>
+      <nav aria-label="Servizi"><h4>Servizi</h4><ul>%s</ul></nav>
+      <div><h4>Showroom</h4><ul>
+        <li>%s<br>%s, %s %s (%s)</li>
+        <li><a class="foot__phone" href="tel:%s">%s</a></li>
+        <li><a href="https://wa.me/%s" target="_blank" rel="noopener">WhatsApp %s</a></li>
+        <li><a href="mailto:%s">%s</a></li>
+        <li>Lun–ven 8:00–13:00 e 14:30–19:00<br>Sabato 8:00–13:00</li>
+      </ul></div>
+    </div>
+    <div class="foot__legal">
+      <span>© %s Ceramiche Bracco S.r.l. unipersonale · P.IVA 06578710821 · REA PA-400151 · PEC ceramichebraccosrl@pec.it</span>
+      <span><a href="/#privacy">Privacy</a> · <a href="/#cookie">Cookie</a> · <a href="/#note-legali">Note legali</a></span>
+    </div>
+  </div>
+</footer>''' % (
+        ''.join('<li><a href="/%s/">%s</a></li>' % (s, e(PER_SLUG[s]['menu'])) for s in ['stufe-a-pellet', 'stufe-a-legna', 'piastrelle-pavimenti', 'parquet', 'porte', 'arredo-bagno', 'minipiscine']),
+        ''.join('<li><a href="/%s/">%s</a></li>' % (s, e(PER_SLUG[s]['menu'])) for s in ['conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana']),
+        e(NAP['nome']), NAP['via'], NAP['cap'], NAP['citta'], NAP['prov'], NAP['tel_href'], NAP['tel'], WA, NAP['wa'], NAP['email'], NAP['email'],
+        datetime.date.today().year)
+    pic_cls = 'intro__pic intro__pic--wide' if p.get('img_wide') else 'intro__pic'
+    return '''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="%(url)s">
+<meta name="theme-color" content="#83be40">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="BraccoBrand">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:url" content="%(url)s">
+<meta property="og:image" content="%(ogimg)s">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bracco-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bracco-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pagine.css">
+<script type="application/ld+json">
+%(schema)s
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top__bar">
+    <details class="top__menu"><summary><i aria-hidden="true"></i><span>Menu</span><b class="sr-only">Apri il menu</b></summary>
+      <nav aria-label="Pagine del sito"><ul>%(menu)s</ul></nav>
+    </details>
+    <a class="top__brand" href="/" aria-label="BraccoBrand, vai alla home"><img src="/assets/img/logo.svg" width="56" height="56" alt=""></a>
+    <a class="top__cta" href="%(walink)s" target="_blank" rel="noopener">%(waicon)s<span>WhatsApp</span></a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sei qui"><ol><li><a href="/">Home</a></li><li aria-current="page">%(menu_nome)s</li></ol></nav>
+    <section class="intro">
+      <div>
+        <p class="kick">%(kick)s</p>
+        <h1>%(h1)s</h1>
+        <p class="lead">%(lead)s</p>
+        <div class="btns"><a class="btn btn--wa" href="%(walink)s" target="_blank" rel="noopener">%(waicon)s Scrivici su WhatsApp</a><a class="btn btn--line" href="tel:%(tel_href)s">Chiama %(tel)s</a></div>
+        <p class="note">Showroom in %(via)s, Petralia Soprana · Consegna e montaggio in tutta la Sicilia</p>
+      </div>
+      <div class="%(pic_cls)s">%(img)s</div>
+    </section>
+  </div>
+%(showroom)s
+%(sezioni)s
+%(passi)s
+%(schede)s
+%(marchi)s
+%(faq)s
+%(correlati)s
+%(finale)s
+</main>
+%(piede)s
+<div class="wa-fix"><a class="btn btn--wa" href="%(walink)s" target="_blank" rel="noopener">%(waicon)s Scrivici su WhatsApp</a></div>
+</body>
+</html>
+''' % dict(title=e(p['title']), desc=e(p['desc']), url=url, ogimg=SITO + src_img(hd or img), schema=schema(p),
+           menu=menu(p['slug']), walink=e(walink), waicon=WA_ICON, menu_nome=e(p['menu']), kick=e(p['kick']), h1=p['h1'],
+           lead=e(p['lead']), tel_href=NAP['tel_href'], tel=NAP['tel'], via=NAP['via'], pic_cls=pic_cls,
+           img=img_tag(img, hd, alt, eager=True), showroom=showroom_html() if p.get('showroom') else '',
+           sezioni=sezioni, passi=passi, schede=schede, marchi=marchi, faq=faq, correlati=correlati, finale=finale, piede=piede)
+
+
+def sitemap():
+    righe = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+             '  <url>\n    <loc>%s/</loc>\n    <lastmod>%s</lastmod>\n  </url>' % (SITO, OGGI)]
+    for p in PAGINE:
+        righe.append('  <url>\n    <loc>%s/%s/</loc>\n    <lastmod>%s</lastmod>\n  </url>' % (SITO, p['slug'], OGGI))
+    righe.append('</urlset>')
+    return '\n'.join(righe) + '\n'
+
+
+if __name__ == '__main__':
+    for p in PAGINE:
+        for s in p['schede']:
+            assert os.path.exists(os.path.join(RADICE, s['img'])), 'Foto mancante: ' + s['img']
+        assert os.path.exists(os.path.join(RADICE, p['img'][0])), 'Foto mancante: ' + p['img'][0]
+        cartella = os.path.join(RADICE, p['slug'])
+        os.makedirs(cartella, exist_ok=True)
+        with open(os.path.join(cartella, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(pagina(p))
+        print('Pagina scritta:', '/%s/' % p['slug'])
+    with open(os.path.join(RADICE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write(sitemap())
+    print('Sitemap aggiornata con', len(PAGINE) + 1, 'indirizzi')

@@ -1177,6 +1177,8 @@ a { color: inherit; }
 .footer ul a { color: var(--label-secondary); text-decoration: none; }
 .footer ul a:hover { color: var(--label); text-decoration: underline; }
 .footer__contacts li { color: var(--label-secondary); overflow-wrap: anywhere; }
+.footer__pages { padding: var(--space-24) 0 var(--space-8); }
+.footer__pages ul { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
@@ -6737,6 +6739,22 @@ html.is-gated, html.is-gated body { overflow: hidden; }
         </ul>
       </div>
     </div>
+    <!-- Pagine dedicate per reparto (generate da strumenti/genera-pagine.py) -->
+    <nav class="footer__pages" aria-label="Pagine dedicate">
+      <h4>Scopri per reparto</h4>
+      <ul>
+          <li><a href="/stufe-a-pellet/">Stufe a pellet</a></li>
+          <li><a href="/stufe-a-legna/">Stufe a legna</a></li>
+          <li><a href="/piastrelle-pavimenti/">Piastrelle e pavimenti</a></li>
+          <li><a href="/parquet/">Parquet</a></li>
+          <li><a href="/porte/">Porte</a></li>
+          <li><a href="/arredo-bagno/">Arredo bagno</a></li>
+          <li><a href="/minipiscine/">Minipiscine</a></li>
+          <li><a href="/conto-termico/">Conto Termico 3.0</a></li>
+          <li><a href="/consegna-montaggio-sicilia/">Consegna e montaggio</a></li>
+          <li><a href="/showroom-petralia-soprana/">Showroom e contatti</a></li>
+      </ul>
+    </nav>
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> Ceramiche Bracco S.r.l. unipersonale · BraccoBrand Calore &amp; Design · Sede legale Via Primo Maggio 90, 90026 Petralia Soprana (PA) · P.IVA 06578710821 · REA PA-400151 · Cap. soc. € 28.217,72 i.v. · PEC ceramichebraccosrl@pec.it</span>
       <nav aria-label="Documenti legali"><a href="#privacy">Privacy</a> · <a href="#cookie">Cookie</a> · <a href="#note-legali">Note legali</a></nav>
