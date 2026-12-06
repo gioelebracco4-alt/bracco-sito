@@ -1,0 +1,32 @@
+# Vecchi indirizzi del sito precedente -> pagine nuove (Cloudflare Pages, redirect permanenti 301).
+# Servono a non perdere le visite che Google manda ancora alle pagine vecchie.
+
+# Stufe a pellet (Nobis, Extraflame, Eva Calòr, Dielle)
+/stufe-a-pellet.html            /stufe-a-pellet/  301
+/stufe-nobis.html               /stufe-a-pellet/  301
+/stufe-extraflame*              /stufe-a-pellet/  301
+/assets/stufe-extraflame.html   /stufe-a-pellet/  301
+/stufe-evacalor*                /stufe-a-pellet/  301
+/stufe-dielle.html              /stufe-a-pellet/  301
+
+# Stufe, cucine e camini a legna (La Nordica, Austroflamm)
+/stufe-a-legna.html             /stufe-a-legna/   301
+/stufe-austroflamm.html         /stufe-a-legna/   301
+/stufe-nordica*                 /stufe-a-legna/   301
+/la-nordica.html                /stufe-a-legna/   301
+/cucine-a-legna.html            /stufe-a-legna/   301
+/cucine-nordica.html            /stufe-a-legna/   301
+/camini-termocamini-legna.html  /stufe-a-legna/   301
+
+# Reparti del vecchio negozio
+/product-category/arredo-bagno/*  /arredo-bagno/          301
+/product-category/arredo-bagno    /arredo-bagno/          301
+/product-category/piastrelle/*    /piastrelle-pavimenti/  301
+/product-category/piastrelle      /piastrelle-pavimenti/  301
+
+# Pagine generali e copie di prova del vecchio sito -> home
+/index.html                     /  301
+/home.html                      /  301
+/promo-natale.html              /  301
+/privacy-cookie.html            /  301
+/index-backup*                  /  301
