@@ -1,5 +1,7 @@
 # Coda di lavoro (in ordine di richieste WhatsApp attese per ora di lavoro)
 
+> **Modalità di pubblicazione (dal 6/12/2026, richiesta del titolare):** pull request lasciate APERTE con link all'anteprima Cloudflare; nessuna unione a main senza il via libera del titolare. Nomi di ramo brevi (max 28 caratteri).
+
 1. **Verifica dopo la pubblicazione**: controllare dal vivo che le 10 pagine rispondano 200 su www.braccobrand.com e che la sitemap sia letta (Search Console, se il titolare la collega).
 2. **Guida «Che potenza di stufa a pellet mi serve»**: articolo con i volumi riscaldabili reali dei modelli in showroom e un esempio di casa delle Madonie (serve una foto di un lavoro vero del titolare). Linkato da /stufe-a-pellet/.
 3. **Foto dei lavori fatti** (da chiedere al titolare): una sezione «Lavori nelle Madonie» con foto reali e comune, unica base onesta per eventuali pagine per comune (Gangi, Petralia Sottana, Castelbuono...). Senza foto reali le pagine per comune NON si fanno (test dello scambio).
