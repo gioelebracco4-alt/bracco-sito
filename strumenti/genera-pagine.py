@@ -97,7 +97,7 @@ PAGINE = [
   'wa': 'Buongiorno, vorrei un consiglio per scegliere una stufa a pellet.',
   'sezioni': [
     ('Quale stufa a pellet fa per te', '''
-<p>La domanda giusta non è «quanti kW», ma <strong>quanti metri cubi devi scaldare e come è fatta la casa</strong>. Ogni scheda tecnica indica il volume riscaldabile: è il dato da confrontare con le tue stanze (superficie per altezza del soffitto). In montagna, con muri spessi e inverni lunghi come nelle Madonie, conviene ragionare con margine.</p>
+<p>La domanda giusta non è «quanti kW», ma <strong>quanti metri cubi devi scaldare e come è fatta la casa</strong>. Ogni scheda tecnica indica il volume riscaldabile: è il dato da confrontare con le tue stanze (superficie per altezza del soffitto). In montagna, con muri spessi e inverni lunghi come nelle Madonie, conviene ragionare con margine. Il calcolo passo passo, con i dati di tutti i modelli, è nella guida <a href="/potenza-stufa-pellet/">che potenza di stufa a pellet ti serve</a>.</p>
 <ul>
 <li><strong>Ventilata</strong>: spinge l’aria calda nella stanza e la scalda in fretta. È la scelta più comune per soggiorno e zona giorno.</li>
 <li><strong>Canalizzata</strong>: oltre alla stanza dove si trova, manda aria calda in un altro ambiente attraverso un condotto (sulla Klaudia Plus AD Evo, una uscita fino a 8 metri).</li>
@@ -115,13 +115,13 @@ PAGINE = [
             ('Verifichiamo l’incentivo', 'Se sostituisci un vecchio generatore controlliamo con te il Conto Termico 3.0.'),
             ('Consegna e montaggio', 'Portiamo e montiamo la stufa in tutta la Sicilia, dalle Madonie a Palermo.')],
   'faq': [
-    ('Quale potenza di stufa a pellet mi serve?', 'Dipende dal volume da scaldare e dall’isolamento della casa. Le schede indicano il volume riscaldabile: per esempio 186 m³ per Ketty 5.0, 229 m³ per Angelica Evo e Klaudia Plus AD Evo. Mandaci misure e foto su WhatsApp e ti diciamo quale modello è adatto.'),
+    ('Quale potenza di stufa a pellet mi serve?', 'Dipende dal volume da scaldare e dall’isolamento della casa. Le schede indicano il volume riscaldabile: per esempio 186 m³ per Ketty 5.0, 229 m³ per Angelica Evo e Klaudia Plus AD Evo. Come fare il calcolo lo spieghiamo nella <a href="/potenza-stufa-pellet/">guida alla potenza della stufa</a>; oppure mandaci misure e foto su WhatsApp e ti diciamo quale modello è adatto.'),
     ('Posso scaldare più stanze con una stufa a pellet?', 'Sì, con una stufa canalizzata, che porta aria calda in un’altra stanza attraverso un condotto, oppure con una termostufa collegata ai termosifoni, come la Floriana Idro Crystal.'),
     ('Le stufe a pellet rientrano nel Conto Termico 3.0?', 'Il Conto Termico riguarda la sostituzione di un vecchio generatore di calore con uno ad alta efficienza. Requisiti e importi dipendono dal modello e dalla pratica: li verifichiamo con te. Trovi i dettagli nella pagina dedicata al <a href="/conto-termico/">Conto Termico 3.0</a>.'),
     ('Fate consegna e montaggio fuori dalle Madonie?', 'Sì: consegniamo e montiamo in tutta la Sicilia. Leggi come funziona nella pagina <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
     ('Quanto costa una stufa a pellet?', 'Sul sito non pubblichiamo prezzi perché dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità della stufa che ti interessa.'),
   ],
-  'correlati': ['stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+  'correlati': ['potenza-stufa-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'stufe-a-legna', 'menu': 'Stufe a legna',
@@ -156,7 +156,7 @@ PAGINE = [
     ('Una stufa a legna rientra nel Conto Termico 3.0?', 'Può rientrare se sostituisce un vecchio generatore e se il modello rispetta i requisiti richiesti per la biomassa. Lo verifichiamo modello per modello: vedi la pagina <a href="/conto-termico/">Conto Termico 3.0</a>.'),
     ('Quanto costa?', 'Non pubblichiamo prezzi online: dipendono da modello e installazione. Scrivici su WhatsApp e ti rispondiamo con prezzo e disponibilità.'),
   ],
-  'correlati': ['stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'piastrelle-pavimenti', 'menu': 'Piastrelle e pavimenti',
@@ -371,7 +371,70 @@ PAGINE = [
     ('Quanto posso ricevere a Petralia Soprana?', 'Dipende dalla stufa e dalla zona climatica: Petralia Soprana è in zona E. Sulla home trovi il calcolo indicativo; per la stufa che scegli ti rispondiamo su WhatsApp.'),
     ('Il Conto Termico vale anche per le stufe a legna?', 'Sì, se la stufa sostituisce un vecchio generatore e rispetta i requisiti per la biomassa. Lo verifichiamo modello per modello.'),
   ],
-  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
+  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
+ },
+ {
+  'slug': 'potenza-stufa-pellet', 'menu': 'Che potenza di stufa', 'articolo': True, 'pubblicata': '2026-12-07',
+  'title': 'Che potenza di stufa a pellet mi serve? | BraccoBrand',
+  'desc': 'Come scegliere i kW giusti: metri cubi da scaldare, volume riscaldabile delle schede ufficiali, consumi e serbatoio dei modelli in showroom a Petralia Soprana.',
+  'kick': 'Guida · Stufe a pellet', 'h1': 'Che potenza di stufa <em>ti serve davvero.</em>',
+  'lead': 'Moltiplica i metri quadri da scaldare per l’altezza del soffitto: ottieni i metri cubi. Poi cerca una stufa il cui «volume riscaldabile», scritto nella scheda ufficiale, sia uguale o un po’ più alto. Qui sotto trovi il calcolo passo passo e i dati dei modelli che puoi vedere nel nostro showroom di Petralia Soprana.',
+  'img': ('assets/img/angelica.webp', 'assets/img/angelica-hd.webp', 'Stufa a pellet La Nordica-Extraflame Angelica Evo accesa in un soggiorno'),
+  'wa': 'Buongiorno, vorrei sapere che potenza di stufa a pellet mi serve. Vi mando misure e foto della casa.',
+  'sezioni': [
+    ('Il calcolo in tre passi', '''
+<ol>
+<li><strong>Misura gli ambienti da scaldare</strong>: solo le stanze dove arriverà davvero il calore della stufa, di solito soggiorno e cucina aperta. Per esempio 35 m².</li>
+<li><strong>Moltiplica per l’altezza del soffitto</strong>: 35 m² × 2,70 m = circa 95 m³. Nelle case di paese con soffitti a 3 metri o più, i metri cubi crescono in fretta: 35 m² × 3,20 m fanno 112 m³.</li>
+<li><strong>Confronta con il volume riscaldabile</strong> della scheda tecnica. I produttori lo calcolano con un fabbisogno di riferimento (La Nordica-Extraflame indica 30 kcal/h per m³): è un valore medio, non una promessa per ogni casa.</li>
+</ol>
+<p>Il numero di kW da solo dice poco: due stufe da 8 kW possono avere resa, ventilazione e consumi diversi. Il dato da confrontare con la tua casa è il volume riscaldabile.</p>'''),
+    ('Perché in montagna conviene stare larghi', '''
+<p>Il valore della scheda è pensato per una casa «media». Nelle Madonie molte case hanno <strong>muri in pietra, infissi vecchi, scale aperte verso il piano di sopra</strong> e inverni lunghi: in questi casi la stessa stufa scalda meno metri cubi di quelli scritti in scheda. Al contrario, in una casa ristrutturata con cappotto e infissi nuovi il calore basta per più spazio.</p>
+<p>Attenzione però a non esagerare: una stufa troppo grande per la stanza lavora quasi sempre al minimo e si spegne e riaccende spesso. La scelta giusta è quella che copre i tuoi metri cubi con un margine, non la più potente.</p>
+<p>Per questo prima di consigliarti un modello ti chiediamo <strong>com’è fatta la casa</strong>, non solo quanto è grande.</p>'''),
+    ('I dati dei modelli in showroom', '''
+<p>Valori dalle schede ufficiali dei produttori. I metri quadri sono indicativi e calcolati con soffitti alti 2,70 m.</p>
+<div class="tab-scroll"><table class="tab">
+<thead><tr><th scope="col">Modello</th><th scope="col">Potenza</th><th scope="col">Volume riscaldabile</th><th scope="col">Circa</th><th scope="col">Consumo pellet</th><th scope="col">Serbatoio</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ketty 5.0</th><td>2,5–6,5 kW</td><td>186 m³</td><td>70 m²</td><td>0,6–1,4 kg/h</td><td>15 kg</td></tr>
+<tr><th scope="row">Luisella 5.0 Maxi</th><td>2,5–7,0 kW</td><td>201 m³</td><td>75 m²</td><td>0,6–1,6 kg/h</td><td>10 kg</td></tr>
+<tr><th scope="row">Angelica Evo</th><td>3,0–8,0 kW</td><td>229 m³</td><td>85 m²</td><td>0,7–1,8 kg/h</td><td>15 kg</td></tr>
+<tr><th scope="row">Klaudia Plus AD Evo (canalizzata)</th><td>3,0–8,0 kW</td><td>229 m³</td><td>85 m²</td><td>0,7–1,8 kg/h</td><td>15 kg</td></tr>
+<tr><th scope="row">Margaret Petra (pellet e legna)</th><td>3,0–10,0 kW (pellet)</td><td>287 m³</td><td>105 m²</td><td>0,8–2,3 kg/h</td><td>30 kg</td></tr>
+<tr><th scope="row">Floriana Idro Crystal (termostufa)</th><td>5,7–19,4 kW</td><td>556 m³</td><td>205 m²</td><td>1,3–4,3 kg/h</td><td>27 kg</td></tr>
+</tbody></table></div>
+<p>Il consumo è indicato dal minimo al massimo della potenza: più la stufa lavora piano, meno pellet brucia. Per la stufa combinata <a href="/stufe-a-legna/">Dielle Borea Hybrid</a> (10 kW) ti diamo i dati in showroom.</p>'''),
+    ('Una stanza, più stanze o tutta la casa', '''
+<ul>
+<li><strong>Una zona giorno</strong>: basta una stufa ventilata, come Ketty 5.0 o Angelica Evo. Se lo spazio è stretto, la Luisella 5.0 Maxi è profonda 29 cm.</li>
+<li><strong>Anche una stanza accanto</strong>: una stufa canalizzata come la Klaudia Plus AD Evo manda aria calda in un altro ambiente con un condotto fino a 8 metri.</li>
+<li><strong>Tutta la casa con i termosifoni</strong>: serve una termostufa, che scalda l’acqua dell’impianto. La Floriana Idro Crystal cede all’acqua da 4,3 a 16,8 kW. Qui il calcolo va fatto sull’impianto intero: lo facciamo insieme.</li>
+</ul>
+<p>Se sostituisci un vecchio camino, stufa o caldaia, controlla anche il <a href="/conto-termico/">Conto Termico 3.0</a>. E quando hai scelto, pensiamo noi a <a href="/consegna-montaggio-sicilia/">consegna e montaggio in tutta la Sicilia</a>.</p>'''),
+    ('Cosa mandarci su WhatsApp', '''
+<p>Per consigliarti il modello giusto ci bastano poche cose, anche scritte a mano:</p>
+<ul>
+<li>metri quadri e altezza delle stanze da scaldare;</li>
+<li>in che comune e a che piano si trova la casa;</li>
+<li>com’è fatta: muri in pietra o in mattoni, infissi vecchi o nuovi, scala aperta;</li>
+<li>due foto del punto dove andrebbe la stufa e di dove può passare la canna fumaria;</li>
+<li>cosa usi oggi per scaldare.</li>
+</ul>
+<p>Ti rispondiamo con il modello adatto, prezzo e disponibilità. Oppure passa in showroom a <a href="/showroom-petralia-soprana/">Petralia Soprana</a> e porta le misure: le stufe sono lì da vedere.</p>'''),
+  ],
+  'schede_titolo': 'Le stufe a pellet da vedere in showroom',
+  'schede_intro': 'Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
+  'schede': [scheda_stufa(k) for k in ['ketty', 'luisella', 'angelica', 'klaudia', 'margaret', 'floriana']],
+  'faq': [
+    ('Quanti kW servono per 100 m²?', 'Dipende dall’altezza dei soffitti e da come è isolata la casa. Con soffitti a 2,70 m, 100 m² sono circa 270 m³: tra i modelli in showroom la Margaret Petra indica 287 m³ di volume riscaldabile. Per scaldare più stanze con i termosifoni serve invece una termostufa. Mandaci misure e foto e ti diciamo quale modello è adatto.'),
+    ('Meglio una stufa più grande, per sicurezza?', 'Un po’ di margine sì, troppo no: una stufa sovradimensionata lavora quasi sempre al minimo e si accende e spegne spesso. Conviene scegliere il modello che copre i tuoi metri cubi con un margine ragionevole.'),
+    ('Quanto pellet consuma una stufa?', 'Lo dice la scheda tecnica, dal minimo al massimo della potenza: per esempio 0,6–1,4 kg all’ora per la Ketty 5.0 e 0,7–1,8 kg all’ora per Angelica Evo e Klaudia Plus AD Evo. Il consumo reale dipende da quanto la tieni accesa e a che potenza.'),
+    ('Una stufa a pellet può scaldare tutta la casa?', 'Una stufa ventilata scalda bene la stanza dove si trova e quelle aperte vicino. Per portare il calore in un’altra stanza serve una stufa canalizzata; per tutta la casa con i termosifoni una termostufa, come la Floriana Idro Crystal.'),
+    ('Venite a vedere la casa prima di consigliare la stufa?', 'Scrivici su WhatsApp con misure e foto: ti diciamo subito se servono altre verifiche e come procedere. Consegniamo e montiamo in tutta la Sicilia.'),
+  ],
+  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
  },
  {
   'slug': 'consegna-montaggio-sicilia', 'menu': 'Consegna e montaggio',
@@ -483,6 +546,11 @@ def schema(p):
     }
     if p.get('showroom'):
         grafo.append(negozio)
+    elif p.get('articolo'):
+        grafo.append({"@type": "Article", "@id": url + '#guida', "headline": strip_tags(p['h1']), "description": p['desc'],
+                      "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url + '#pagina'},
+                      "image": SITO + src_img(p['img'][1] or p['img'][0]), "datePublished": p.get('pubblicata', OGGI),
+                      "dateModified": OGGI, "author": {"@id": NEGOZIO_ID}, "publisher": negozio})
     else:
         grafo.append({"@type": "Service", "@id": url + '#servizio', "name": p['menu'],
                       "serviceType": p['menu'], "description": p['desc'], "provider": negozio,
