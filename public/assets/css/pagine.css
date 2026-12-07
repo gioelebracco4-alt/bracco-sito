@@ -212,6 +212,11 @@ h3 { font-size: 26px; margin-bottom: 8px; }
 /* Pulsante WhatsApp fisso su telefono */
 .wa-fix { display: none; }
 
+.esempio { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+.esempio figure { margin: 0; }
+.esempio img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; }
+.esempio figcaption { font-size: .85rem; opacity: .75; margin-top: 8px; }
+
 @media (max-width: 860px) {
   body { font-size: 16px; }
   .top__bar { height: 64px; }
@@ -229,6 +234,7 @@ h3 { font-size: 26px; margin-bottom: 8px; }
   .wa-fix .btn { width: 100%; }
 }
 @media (max-width: 520px) {
+  .esempio { grid-template-columns: 1fr; }
   .foot__cols { grid-template-columns: 1fr; }
   .btns .btn { width: 100%; }
 }
