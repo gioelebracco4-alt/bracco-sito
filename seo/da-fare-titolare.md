@@ -59,6 +59,7 @@ Serve per sapere quante persone trovano il sito su Google e con quali ricerche. 
 - **Concorrenti**: scrivimi i 3-5 negozi che consideri concorrenti (stufe, ceramiche, bagno) tra Madonie, Palermo e Caltanissetta.
 - **Foto di lavori fatti** nelle case dei clienti, con il comune (es. «bagno a Gangi», «stufa a Castelbuono»): servono per pagine vere sui comuni delle Madonie. Senza foto vere non le faccio, perché Google penalizza le pagine copia-incolla.
 - **Link a Facebook e Instagram**, se esistono: li collego al sito.
+- **Una stufa installata da voi** (dal 7/12): comune, metri quadri scaldati, modello e una foto. La aggiungo come esempio vero nella guida «Che potenza di stufa ti serve».
 
 ---
 
