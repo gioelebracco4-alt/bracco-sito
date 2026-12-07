@@ -1,10 +1,10 @@
 # Note legali e condizioni d'uso del sito
-Versione 1.1 del 01/12/2026
+Versione 1.2 del 07/12/2026
 
 ## 1. Chi gestisce il sito
 
 Il sito www.braccobrand.com è gestito da Ceramiche Bracco S.r.l. unipersonale, con sede in Via Primo Maggio 90, 90026 Petralia Soprana (PA), Partita IVA 06578710821, iscritta al Registro delle Imprese di Palermo ed Enna con n. REA PA-400151, capitale sociale € 28.217,72 i.v., email ceramichebracco@gmail.com, PEC ceramichebraccosrl@pec.it, telefono 0921 641957 (di seguito «BraccoBrand»).
-Il sito è ospitato da Netlify, Inc. (San Francisco, USA), che lo distribuisce tramite una rete di server in più Paesi. Il dominio braccobrand.com è registrato presso Aruba S.p.A., Italia.
+Il sito è ospitato da Cloudflare, Inc. (San Francisco, USA), che lo distribuisce tramite una rete di server in più Paesi, compresa l'Unione europea. Il dominio braccobrand.com è registrato tramite Aruba S.p.A., Italia.
 
 ## 2. A cosa serve il sito
 

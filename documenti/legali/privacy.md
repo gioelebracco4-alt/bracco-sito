@@ -1,7 +1,7 @@
 # Informativa sul trattamento dei dati personali
 **ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 («GDPR») — sito www.braccobrand.com**
 
-Versione 1.3 del 01/12/2026
+Versione 1.4 del 07/12/2026
 
 ## 1. Chi tratta i tuoi dati (titolare)
 
@@ -20,7 +20,7 @@ Non abbiamo nominato un Responsabile della protezione dei dati (DPO) perché non
 | **Navigazione** | Indirizzo IP, tipo di browser, data e ora, pagine richieste (registro tecnico del server) | Raccolti automaticamente per far funzionare il sito |
 | **Statistiche dei clic su WhatsApp** | Sezione del sito da cui parte il clic, pagina, data e ora | Automatico, senza dati identificativi |
 
-**Dati salvati solo sul tuo dispositivo.** Il profilo e i progetti inviati sono conservati anche nella memoria del tuo browser (`localStorage`), per mostrarteli quando torni. Puoi cancellarli in ogni momento con «Esci dal profilo» o svuotando i dati del sito dal browser. La scelta «Continua senza registrarti» è ricordata per 30 giorni (`localStorage`), così la finestra di registrazione non ti viene riproposta. Non usiamo cookie di profilazione né strumenti di statistica di terze parti: vedi la Cookie policy.
+**Dati salvati solo sul tuo dispositivo.** Il profilo e i progetti inviati sono conservati anche nella memoria del tuo browser (`localStorage`), per mostrarteli quando torni. Puoi cancellarli in ogni momento con «Esci dal profilo» o svuotando i dati del sito dal browser. La scelta «Continua senza registrarti» è ricordata per 30 giorni (`localStorage`), così la finestra di registrazione non ti viene riproposta. Non usiamo cookie né strumenti di profilazione. Contiamo le visite in forma anonima e aggregata con Cloudflare Web Analytics, senza cookie: vedi la Cookie policy.
 
 Non chiediamo e ti preghiamo di non inserire nei campi liberi dati particolari (salute, convinzioni religiose ecc.).
 
@@ -32,7 +32,7 @@ Non chiediamo e ti preghiamo di non inserire nei campi liberi dati particolari (
 | **b) Gestire il tuo profilo** sul sito (registrazione, accesso, modifica, storico dei progetti) | Esecuzione del servizio da te richiesto (art. 6.1.b GDPR) | Puoi usare il sito senza profilo |
 | **c) Inviarti offerte e promozioni dello showroom via WhatsApp** | Consenso (art. 6.1.a GDPR), facoltativo e revocabile in qualsiasi momento | Nessuna conseguenza: ricevi solo le risposte alle tue richieste |
 | **d) Sicurezza e funzionamento del sito** (registri tecnici del server) | Legittimo interesse a proteggere il sito (art. 6.1.f GDPR) | — |
-| **e) Statistiche aggregate su quali sezioni generano contatti WhatsApp** | Legittimo interesse a migliorare il sito (art. 6.1.f GDPR), senza dati che ti identifichino | Puoi opporti scrivendoci |
+| **e) Statistiche aggregate** su quante persone visitano il sito, quali pagine leggono e quali sezioni generano contatti WhatsApp | Legittimo interesse a migliorare il sito (art. 6.1.f GDPR), senza dati che ti identifichino | Puoi opporti scrivendoci |
 | **f) Adempiere a obblighi di legge** e difendere i nostri diritti | Obbligo legale (art. 6.1.c) e legittimo interesse (art. 6.1.f) | — |
 
 Non prendiamo decisioni basate unicamente su trattamenti automatizzati e non facciamo profilazione.
@@ -47,8 +47,8 @@ I dati sono trattati dal personale di BraccoBrand autorizzato e istruito. Li com
 
 | Fornitore | Servizio | Sede / trasferimenti |
 |---|---|---|
-| **Netlify, Inc.** | Hosting e distribuzione del sito, registri tecnici del server | USA e rete di server in più Paesi. Trasferimento basato su EU-US Data Privacy Framework e Clausole contrattuali standard (accordo sul trattamento dei dati di Netlify) |
-| **Aruba S.p.A.** | Registrazione del dominio braccobrand.com e servizio DNS | Italia (UE) |
+| **Cloudflare, Inc.** | Hosting e distribuzione del sito, servizio DNS, protezione, registri tecnici del server e statistiche anonime delle visite (Web Analytics, senza cookie) | USA e rete di server in più Paesi, compresa l'UE. Trasferimento basato su EU-US Data Privacy Framework e Clausole contrattuali standard (accordo sul trattamento dei dati di Cloudflare) |
+| **Aruba S.p.A.** | Registrazione del dominio braccobrand.com e caselle email del negozio | Italia (UE) |
 | **Google Ireland Ltd** (Google Workspace) | Foglio di calcolo dove salviamo le richieste e invio delle email di notifica al negozio | UE; eventuali trasferimenti verso gli USA basati su EU-US Data Privacy Framework e Clausole contrattuali standard, nell'ambito del Cloud Data Processing Addendum di Google |
 | **WhatsApp Ireland Ltd / Meta** | Ricezione e invio dei messaggi WhatsApp, liste per le offerte (solo se hai dato il consenso) | Irlanda; trasferimenti verso gli USA basati su Data Privacy Framework e Clausole contrattuali standard |
 | **Consulente fiscale del negozio** | Solo se diventi cliente, per gli obblighi fiscali | Italia |
@@ -65,7 +65,8 @@ I dati non vengono diffusi.
 | **Consenso alle offerte** su WhatsApp | Fino alla revoca, e comunque non oltre 24 mesi dall'ultimo contatto con te; poi ti chiediamo se vuoi continuare |
 | **Profilo sul sito** | Fino a quando non lo elimini; i dati inviati a noi seguono le regole sopra |
 | Profilo e progetti salvati **sul tuo dispositivo** | Finché non li cancelli tu (Esci dal profilo o dati del browser) |
-| **Registri tecnici del server** | Secondo le impostazioni del fornitore di hosting (Netlify, Inc.) |
+| **Registri tecnici del server** | Secondo le impostazioni del fornitore di hosting (Cloudflare, Inc.) |
+| **Statistiche anonime delle visite** (Cloudflare Web Analytics) | Solo dati aggregati, senza identificarti; consultabili per un massimo di 6 mesi |
 | **Statistiche dei clic** | 6 mesi |
 | **Richieste di esercizio dei diritti** e prova del consenso | Per il tempo necessario a dimostrarli, fino a 5 anni |
 
