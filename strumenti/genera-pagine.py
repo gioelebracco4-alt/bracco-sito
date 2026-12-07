@@ -393,6 +393,13 @@ PAGINE = [
 <p>Il valore della scheda è pensato per una casa «media». Nelle Madonie molte case hanno <strong>muri in pietra, infissi vecchi, scale aperte verso il piano di sopra</strong> e inverni lunghi: in questi casi la stessa stufa scalda meno metri cubi di quelli scritti in scheda. Al contrario, in una casa ristrutturata con cappotto e infissi nuovi il calore basta per più spazio.</p>
 <p>Attenzione però a non esagerare: una stufa troppo grande per la stanza lavora quasi sempre al minimo e si spegne e riaccende spesso. La scelta giusta è quella che copre i tuoi metri cubi con un margine, non la più potente.</p>
 <p>Per questo prima di consigliarti un modello ti chiediamo <strong>com’è fatta la casa</strong>, non solo quanto è grande.</p>'''),
+    ('Un esempio vero: una casa a Geraci Siculo', '''
+<p>Una stufa a pellet <strong>Castelmonte</strong> rivestita in ceramica decorata a mano, che abbiamo consegnato e montato in una casa di paese a <strong>Geraci Siculo</strong>, nelle Madonie. È proprio il caso di cui parliamo sopra: una stanza molto grande, con <strong>soffitti alti 3 metri</strong>, e il calore che deve arrivare anche nell’<strong>ambiente accanto</strong>.</p>
+<div class="esempio">
+<figure><a href="/assets/img/geraci-stufa-pellet-fronte-hd.webp"><img src="/assets/img/geraci-stufa-pellet-fronte.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Stufa a pellet Castelmonte in ceramica color avorio con decori floreali, accesa, montata da BraccoBrand a Geraci Siculo"></a><figcaption>La stufa accesa, con lo sportello in ghisa lavorata.</figcaption></figure>
+<figure><a href="/assets/img/geraci-stufa-pellet-stanza-hd.webp"><img src="/assets/img/geraci-stufa-pellet-stanza.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Soggiorno con soffitto alto 3 metri a Geraci Siculo con la stufa a pellet Castelmonte e la canna fumaria a vista"></a><figcaption>La stanza: soffitti di 3 metri e canna fumaria a vista.</figcaption></figure>
+</div>
+<p>Con soffitti così alti ogni metro quadro vale più metri cubi: in casi come questo la stufa va scelta guardando com’è fatta la stanza e quanti ambienti deve scaldare, non solo i metri quadri. Il modello non è più in produzione: se cerchi una stufa con lo stesso stile classico in ceramica, <a href="https://wa.me/393779620456" target="_blank" rel="noopener">scrivici su WhatsApp</a> e ti mostriamo i modelli di oggi.</p>'''),
     ('I dati dei modelli in showroom', '''
 <p>Valori dalle schede ufficiali dei produttori. I metri quadri sono indicativi e calcolati con soffitti alti 2,70 m.</p>
 <div class="tab-scroll"><table class="tab">
