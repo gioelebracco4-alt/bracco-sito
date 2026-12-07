@@ -92,6 +92,11 @@ jobs:
         if: steps.chiave.outputs.ok == 'si'
         run: python3 strumenti/cloudflare.py domini
 
+      - name: Attiva Web Analytics (statistiche senza cookie)
+        if: steps.chiave.outputs.ok == 'si'
+        continue-on-error: true
+        run: python3 strumenti/cloudflare.py analytics
+
       - name: Controlla che il sito risponda
         if: steps.chiave.outputs.ok == 'si'
         run: |
