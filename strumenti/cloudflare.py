@@ -175,9 +175,28 @@ def domini():
         print('   verifica', c.get('hostname'), c.get('certificate_status'), c.get('verification_status'))
 
 
+def statistiche():
+    # Visite al sito dal giorno in cui il dominio è passato su Cloudflare (dati per giorno, gratuiti)
+    z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
+    q = '''query($z:String!,$d:Date!){viewer{zones(filter:{zoneTag:$z}){httpRequests1dGroups(limit:60,filter:{date_geq:$d},orderBy:[date_ASC]){
+      dimensions{date} sum{requests pageViews threats} uniq{uniques}}}}}'''
+    r = cf('POST', '/graphql', {'query': q, 'variables': {'z': z, 'd': '2026-12-05'}})
+    righe = (((r.get('data') or {}).get('viewer') or {}).get('zones') or [{}])[0].get('httpRequests1dGroups', [])
+    if not righe:
+        print('Nessun dato:', r.get('errors'))
+        return
+    print('GIORNO       VISITATORI  PAGINE VISTE  RICHIESTE')
+    tv = tp = 0
+    for g in righe:
+        v, p = g['uniq']['uniques'], g['sum']['pageViews']
+        tv += v; tp += p
+        print(f"{g['dimensions']['date']}  {v:>10}  {p:>12}  {g['sum']['requests']:>9}")
+    print(f'TOTALE       {tv:>10}  {tp:>12}   (visitatori sommati giorno per giorno)')
+
+
 def solo_account():
     output('account', account())
 
 
 if __name__ == '__main__':
-    {'prepara': prepara, 'domini': domini, 'account': solo_account}[sys.argv[1]]()
+    {'prepara': prepara, 'domini': domini, 'account': solo_account, 'statistiche': statistiche}[sys.argv[1]]()

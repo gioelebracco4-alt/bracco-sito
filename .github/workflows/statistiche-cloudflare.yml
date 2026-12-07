@@ -1,0 +1,14 @@
+# Stampa le visite al sito registrate da Cloudflare (si lancia a mano da Actions).
+name: Statistiche visite
+on:
+  workflow_dispatch:
+jobs:
+  visite:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: python3 strumenti/cloudflare.py statistiche
