@@ -175,10 +175,14 @@ def domini():
         print('   verifica', c.get('hostname'), c.get('certificate_status'), c.get('verification_status'))
 
 
-def sito_analytics(acc):
-    r = cf('GET', f'/accounts/{acc}/rum/site_info/list?per_page=50')
+def sito_analytics(acc, z=None):
+    r = cf('GET', f'/accounts/{acc}/rum/site_info/list')
+    if not r.get('success'):
+        print('Elenco Web Analytics non leggibile:', errori(r))
     for s in r.get('result') or []:
-        if (s.get('host') or '').endswith(DOMINIO):
+        rs = s.get('ruleset') or {}
+        print('Trovato sito statistiche:', s.get('host'), rs.get('zone_name'), 'auto_install =', s.get('auto_install'))
+        if (s.get('host') or '').endswith(DOMINIO) or rs.get('zone_name') == DOMINIO or (z and rs.get('zone_tag') == z):
             return s
     return None
 
@@ -188,7 +192,7 @@ def analytics():
     # aggiunge da solo il piccolo script alle pagine servite dal dominio (nessuna modifica all'HTML).
     acc = account()
     z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
-    s = sito_analytics(acc)
+    s = sito_analytics(acc, z)
     if s is None:
         r = cf('POST', f'/accounts/{acc}/rum/site_info', {'host': DOMINIO, 'zone_tag': z, 'auto_install': True})
         if not r.get('success'):
