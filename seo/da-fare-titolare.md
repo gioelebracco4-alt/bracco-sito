@@ -54,11 +54,39 @@ Serve per sapere quante persone trovano il sito su Google e con quali ricerche. 
 
 ---
 
+## Novità del 14 dicembre
+
+### Post della settimana per la scheda Google (Post 5 — da usare dopo il «pubblica» della PR #11)
+```
+Stufa a pellet o a legna? Il pellet è comodo e programmabile ma senza corrente si ferma; la legna brucia sempre ma va fatta seccare. Per chi vuole tutte e due le cose ci sono le stufe combinate. Vieni a vederle accese nello showroom di Petralia Soprana o leggi la guida.
+```
+Pulsante: «Scopri di più» → https://www.braccobrand.com/pellet-o-legna/ (foto: la Margaret Petra accesa)
+
+### Farti trovare nei «trova rivenditore» dei marchi (10 minuti, una mail per marchio)
+Quando qualcuno cerca un rivenditore sul sito di La Nordica-Extraflame, Treesse, Gessi o Woodco, deve comparire BraccoBrand. Chiedi al tuo agente o all'ufficio commerciale di ogni marchio di controllare la scheda del negozio nel loro «trova rivenditore» con questi dati (identici ovunque):
+```
+BraccoBrand – Ceramiche Bracco
+Via Primo Maggio 90, 90026 Petralia Soprana (PA)
+0921 641957 · WhatsApp 377 9620456
+https://www.braccobrand.com/
+```
+
+### stufepellet.com (5 minuti)
+Nella pagina dei rivenditori di stufe a pellet della provincia di Palermo ci sono solo negozi di Palermo città, nessuno delle Madonie. Si chiede l'inserimento dal modulo contatti del sito (stufepellet.com → Contatti). Testo da incollare:
+```
+Buongiorno, siamo uno showroom di stufe a pellet e a legna a Petralia Soprana (PA), nelle Madonie: La Nordica-Extraflame, Dielle, Austroflamm. Vi chiediamo di inserirci tra i rivenditori della provincia di Palermo.
+BraccoBrand – Ceramiche Bracco, Via Primo Maggio 90, 90026 Petralia Soprana (PA), tel. 0921 641957, https://www.braccobrand.com/stufe-a-pellet/
+Grazie, buona giornata.
+```
+
+---
+
 ## Altre cose (quando hai tempo)
 
 - **Concorrenti**: scrivimi i 3-5 negozi che consideri concorrenti (stufe, ceramiche, bagno) tra Madonie, Palermo e Caltanissetta.
 - **Foto di lavori fatti** nelle case dei clienti, con il comune (es. «bagno a Gangi», «stufa a Castelbuono»): servono per pagine vere sui comuni delle Madonie. Senza foto vere non le faccio, perché Google penalizza le pagine copia-incolla.
 - **Link a Facebook e Instagram**, se esistono: li collego al sito.
+- **Una stufa installata da voi** (dal 7/12): comune, metri quadri scaldati, modello e una foto. La aggiungo come esempio vero nella guida «Che potenza di stufa ti serve».
 
 ---
 
