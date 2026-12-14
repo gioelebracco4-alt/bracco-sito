@@ -22,3 +22,5 @@ Non ancora verificati: la ricerca web disponibile in questi giri non restituisce
 Nei risultati organici per «stufe a pellet Palermo» e simili compaiono soprattutto portali (pgcasa.it, Leroy Merlin, Subito, assistenzastufeapellet.com),
 non negozi delle Madonie. «Ceramiche Bracco Petralia Soprana» non restituisce il sito: il marchio non è ancora indicizzato bene.
 Da fare: chiedere al titolare i 3-5 negozi che considera concorrenti (vedi `da-fare-titolare.md`).
+
+Aggiornamento 14/12/2026: primo concorrente diretto trovato, **Edera Ceramiche (Caltanissetta)**: stesso assortimento (bagno, piastrelle, parquet, stufe a pellet). Dettagli in `seo/competitors/2026-12-14.md`. Ancora da confermare con il titolare chi considera concorrente.
