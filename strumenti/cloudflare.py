@@ -175,9 +175,78 @@ def domini():
         print('   verifica', c.get('hostname'), c.get('certificate_status'), c.get('verification_status'))
 
 
+def sito_analytics(acc, z=None):
+    r = cf('GET', f'/accounts/{acc}/rum/site_info/list')
+    if not r.get('success'):
+        print('Elenco Web Analytics non leggibile:', errori(r))
+    for s in r.get('result') or []:
+        rs = s.get('ruleset') or {}
+        print('Trovato sito statistiche:', s.get('host'), rs.get('zone_name'), 'auto_install =', s.get('auto_install'))
+        if (s.get('host') or '').endswith(DOMINIO) or rs.get('zone_name') == DOMINIO or (z and rs.get('zone_tag') == z):
+            return s
+    return None
+
+
+def analytics():
+    # Cloudflare Web Analytics: conta le persone vere, senza cookie. Con auto_install Cloudflare
+    # aggiunge da solo il piccolo script alle pagine servite dal dominio (nessuna modifica all'HTML).
+    acc = account()
+    z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
+    s = sito_analytics(acc, z)
+    if s is None:
+        r = cf('POST', f'/accounts/{acc}/rum/site_info', {'host': DOMINIO, 'zone_tag': z, 'auto_install': True})
+        if not r.get('success'):
+            sys.exit('::error::Web Analytics non attivato: ' + errori(r))
+        s = r['result']
+        print('Web Analytics attivato per', DOMINIO)
+    elif not s.get('auto_install'):
+        r = cf('PUT', f"/accounts/{acc}/rum/site_info/{s['site_tag']}", {'zone_tag': z, 'auto_install': True})
+        print('Web Analytics: installazione automatica', 'accesa' if r.get('success') else 'NON accesa: ' + errori(r))
+    else:
+        print('Web Analytics già attivo per', s.get('host'))
+    output('site_tag', s.get('site_tag', ''))
+
+
+def statistiche():
+    # Visite al sito dal giorno in cui il dominio è passato su Cloudflare (dati per giorno, gratuiti)
+    z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
+    q = '''query($z:String!,$d:Date!){viewer{zones(filter:{zoneTag:$z}){httpRequests1dGroups(limit:60,filter:{date_geq:$d},orderBy:[date_ASC]){
+      dimensions{date} sum{requests pageViews threats} uniq{uniques}}}}}'''
+    r = cf('POST', '/graphql', {'query': q, 'variables': {'z': z, 'd': '2026-12-05'}})
+    righe = (((r.get('data') or {}).get('viewer') or {}).get('zones') or [{}])[0].get('httpRequests1dGroups', [])
+    if not righe:
+        print('Nessun dato:', r.get('errors'))
+        return
+    print('GIORNO       VISITATORI  PAGINE VISTE  RICHIESTE')
+    tv = tp = 0
+    for g in righe:
+        v, p = g['uniq']['uniques'], g['sum']['pageViews']
+        tv += v; tp += p
+        print(f"{g['dimensions']['date']}  {v:>10}  {p:>12}  {g['sum']['requests']:>9}")
+    print(f'TOTALE       {tv:>10}  {tp:>12}   (visitatori sommati giorno per giorno)')
+
+    # Web Analytics (solo persone vere, senza bot): disponibile dal giorno dell'attivazione
+    acc = account()
+    s = sito_analytics(acc)
+    if not s:
+        print('\nWeb Analytics non ancora attivo.')
+        return
+    q = '''query($a:String!,$s:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){
+      rumPageloadEventsAdaptiveGroups(limit:100,filter:{siteTag:$s,date_geq:$d},orderBy:[date_ASC]){
+      count sum{visits} dimensions{date}}}}}'''
+    r = cf('POST', '/graphql', {'query': q, 'variables': {'a': acc, 's': s['site_tag'], 'd': '2026-12-05'}})
+    righe = (((r.get('data') or {}).get('viewer') or {}).get('accounts') or [{}])[0].get('rumPageloadEventsAdaptiveGroups', [])
+    print('\nWEB ANALYTICS (solo persone vere)')
+    print('GIORNO          VISITE  PAGINE VISTE')
+    for g in righe or []:
+        print(f"{g['dimensions']['date']}  {g['sum']['visits']:>10}  {g['count']:>12}")
+    if not righe:
+        print('Ancora nessun dato', r.get('errors') or '')
+
+
 def solo_account():
     output('account', account())
 
 
 if __name__ == '__main__':
-    {'prepara': prepara, 'domini': domini, 'account': solo_account}[sys.argv[1]]()
+    {'prepara': prepara, 'domini': domini, 'account': solo_account, 'statistiche': statistiche, 'analytics': analytics}[sys.argv[1]]()
