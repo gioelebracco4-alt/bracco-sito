@@ -104,7 +104,7 @@ PAGINE = [
 <li><strong>Termostufa (idro)</strong>: scalda l’acqua dell’impianto e quindi i termosifoni, come una caldaia. La Floriana Idro Crystal arriva a 556 m³ riscaldabili.</li>
 <li><strong>Slim</strong>: profondità ridotta per corridoi e ingressi. La Luisella 5.0 Maxi è profonda 29 cm.</li>
 </ul>
-<p>Se ti piace anche la fiamma della legna, guarda le stufe <a href="/stufe-a-legna/">combinate legna e pellet</a>: Margaret Petra e Borea Hybrid.</p>'''),
+<p>Se ti piace anche la fiamma della legna, guarda le stufe <a href="/stufe-a-legna/">combinate legna e pellet</a>: Margaret Petra e Borea Hybrid. Ancora indeciso? Leggi <a href="/pellet-o-legna/">pellet o legna: cosa conviene in montagna</a>.</p>'''),
   ],
   'schede_titolo': 'Le stufe a pellet in showroom',
   'schede_intro': 'Dati dalle schede ufficiali dei produttori. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
@@ -121,7 +121,7 @@ PAGINE = [
     ('Fate consegna e montaggio fuori dalle Madonie?', 'Sì: consegniamo e montiamo in tutta la Sicilia. Leggi come funziona nella pagina <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
     ('Quanto costa una stufa a pellet?', 'Sul sito non pubblichiamo prezzi perché dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità della stufa che ti interessa.'),
   ],
-  'correlati': ['potenza-stufa-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+  'correlati': ['potenza-stufa-pellet', 'pellet-o-legna', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'stufe-a-legna', 'menu': 'Stufe a legna',
@@ -150,13 +150,13 @@ PAGINE = [
             ('Verifichiamo l’incentivo', 'Se sostituisci un vecchio camino o una vecchia stufa controlliamo il Conto Termico 3.0.'),
             ('Consegna e montaggio', 'In tutta la Sicilia, dalle Madonie a Palermo.')],
   'faq': [
-    ('Meglio una stufa a legna o a pellet?', 'La legna dà la fiamma vera e sfrutta un combustibile che in montagna spesso hai già; il pellet si programma e si accende da solo. Se non vuoi scegliere, una stufa combinata come Margaret Petra o Borea Hybrid funziona con entrambi.'),
+    ('Meglio una stufa a legna o a pellet?', 'La legna dà la fiamma vera e sfrutta un combustibile che in montagna spesso hai già; il pellet si programma e si accende da solo. Se non vuoi scegliere, una stufa combinata come Margaret Petra o Borea Hybrid funziona con entrambi. Il confronto completo è nella guida <a href="/pellet-o-legna/">pellet o legna: cosa conviene in montagna</a>.'),
     ('Che legna posso usare?', 'Legna ben stagionata e della lunghezza giusta per il focolare: su Larissa e Margaret Petra la lunghezza massima è 33 cm. La legna umida scalda meno e sporca il vetro.'),
     ('Posso cucinare con la stufa a legna?', 'Con la Austroflamm Heidi Back 2.0 sì: ha uno scomparto di cottura sopra il focolare e un piano in Ceran che tiene in caldo.'),
     ('Una stufa a legna rientra nel Conto Termico 3.0?', 'Può rientrare se sostituisce un vecchio generatore e se il modello rispetta i requisiti richiesti per la biomassa. Lo verifichiamo modello per modello: vedi la pagina <a href="/conto-termico/">Conto Termico 3.0</a>.'),
     ('Quanto costa?', 'Non pubblichiamo prezzi online: dipendono da modello e installazione. Scrivici su WhatsApp e ti rispondiamo con prezzo e disponibilità.'),
   ],
-  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+  'correlati': ['pellet-o-legna', 'potenza-stufa-pellet', 'stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'piastrelle-pavimenti', 'menu': 'Piastrelle e pavimenti',
@@ -371,7 +371,7 @@ PAGINE = [
     ('Quanto posso ricevere a Petralia Soprana?', 'Dipende dalla stufa e dalla zona climatica: Petralia Soprana è in zona E. Sulla home trovi il calcolo indicativo; per la stufa che scegli ti rispondiamo su WhatsApp.'),
     ('Il Conto Termico vale anche per le stufe a legna?', 'Sì, se la stufa sostituisce un vecchio generatore e rispetta i requisiti per la biomassa. Lo verifichiamo modello per modello.'),
   ],
-  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
+  'correlati': ['potenza-stufa-pellet', 'pellet-o-legna', 'stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
  },
  {
   'slug': 'potenza-stufa-pellet', 'menu': 'Che potenza di stufa', 'articolo': True, 'pubblicata': '2026-12-07',
@@ -441,7 +441,89 @@ PAGINE = [
     ('Una stufa a pellet può scaldare tutta la casa?', 'Una stufa ventilata scalda bene la stanza dove si trova e quelle aperte vicino. Per portare il calore in un’altra stanza serve una stufa canalizzata; per tutta la casa con i termosifoni una termostufa, come la Floriana Idro Crystal.'),
     ('Venite a vedere la casa prima di consigliare la stufa?', 'Scrivici su WhatsApp con misure e foto: ti diciamo subito se servono altre verifiche e come procedere. Consegniamo e montiamo in tutta la Sicilia.'),
   ],
-  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
+  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'pellet-o-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
+ },
+ {
+  'slug': 'pellet-o-legna', 'menu': 'Pellet o legna?', 'articolo': True, 'pubblicata': '2026-12-14',
+  'title': 'Stufa a pellet o a legna: cosa conviene in montagna | BraccoBrand',
+  'desc': 'Pellet, legna o stufa combinata? Corrente, autonomia, scorte, canna fumaria e Conto Termico spiegati per le case delle Madonie, con i dati dei modelli in showroom.',
+  'kick': 'Guida · Stufe', 'h1': 'Pellet o legna: <em>cosa conviene in montagna.</em>',
+  'lead': 'Il pellet conviene se vuoi una casa calda senza pensarci: si programma, si accende da solo e va caricato ogni uno o due giorni. La legna conviene se ce l’hai già, hai spazio per farla seccare e vuoi un fuoco che bruci anche quando manca la corrente. Se ti servono tutte e due le cose, c’è la stufa combinata. Qui sotto ti spieghiamo come scegliere, con i dati dei modelli che puoi vedere accesi nel nostro showroom di Petralia Soprana.',
+  'img': ('assets/img/margaret.webp', 'assets/img/margaret-hd.webp', 'Stufa combinata pellet e legna La Nordica-Extraflame Margaret Petra in acciaio e pietra naturale'),
+  'wa': 'Buongiorno, sto decidendo tra una stufa a pellet e una a legna. Vi racconto la mia casa.',
+  'sezioni': [
+    ('Le cinque domande che decidono', '''
+<p>Prima del modello, rispondi a queste domande. Spesso la scelta si fa da sola.</p>
+<ol>
+<li><strong>Hai la legna?</strong> Se hai un terreno, un bosco o un fornitore di fiducia in paese, la legna è il combustibile più vicino a casa. Se la dovresti comprare un po’ alla volta e non hai dove tenerla, il pellet è più semplice.</li>
+<li><strong>Chi accende e chi carica?</strong> La stufa a pellet si programma: la trovi accesa quando torni o quando ti svegli. Quella a legna va accesa e caricata a mano, più volte al giorno.</li>
+<li><strong>D’inverno salta la corrente?</strong> La stufa a pellet ha bisogno dell’elettricità per accendersi, portare il pellet nel braciere e far girare il ventilatore: senza corrente si ferma. La legna brucia anche al buio.</li>
+<li><strong>Quanto spazio hai per le scorte?</strong> Il pellet si tiene in sacchi chiusi in un locale asciutto. La legna chiede una legnaia coperta e arieggiata, e va tagliata prima di un anno o due.</li>
+<li><strong>Cosa vuoi scaldare?</strong> Una zona giorno, anche una stanza accanto o tutta la casa con i termosifoni: per le ultime due il pellet offre più soluzioni (stufe canalizzate e termostufe).</li>
+</ol>'''),
+    ('Pellet e legna a confronto', '''
+<div class="tab-scroll"><table class="tab tab--testo">
+<thead><tr><th scope="col"></th><th scope="col">Pellet</th><th scope="col">Legna</th></tr></thead>
+<tbody>
+<tr><th scope="row">Accensione</th><td>Automatica, anche a orario o dal telefono sui modelli con WiFi</td><td>A mano</td></tr>
+<tr><th scope="row">Carico</th><td>Un serbatoio per molte ore</td><td>Qualche ciocco alla volta</td></tr>
+<tr><th scope="row">Senza corrente</th><td>Si ferma</td><td>Continua a bruciare</td></tr>
+<tr><th scope="row">Scorte</th><td>Sacchi in un locale asciutto</td><td>Legnaia coperta, legna da stagionare</td></tr>
+<tr><th scope="row">Calore</th><td>Costante e regolabile al grado</td><td>Fiamma viva; ghisa e pietra lo restituiscono a lungo</td></tr>
+<tr><th scope="row">Più stanze</th><td>Sì, con stufe canalizzate o termostufe</td><td>Soprattutto la stanza dove si trova e quelle aperte vicino</td></tr>
+<tr><th scope="row">Pulizia</th><td>Braciere da svuotare spesso, poca cenere</td><td>Più cenere da togliere</td></tr>
+</tbody></table></div>
+<p>In entrambi i casi la canna fumaria e la stufa vanno pulite e controllate ogni anno da un tecnico.</p>'''),
+    ('Quanto dura un pieno di pellet', '''
+<p>È la domanda di chi passa dalla legna al pellet. Basta dividere il serbatoio per il consumo orario della scheda ufficiale: al minimo la stufa consuma poco e il pieno dura di più, al massimo dura meno.</p>
+<div class="tab-scroll"><table class="tab">
+<thead><tr><th scope="col">Modello</th><th scope="col">Serbatoio</th><th scope="col">Consumo</th><th scope="col">Un pieno dura circa</th></tr></thead>
+<tbody>
+<tr><th scope="row">Luisella 5.0 Maxi</th><td>10 kg</td><td>0,6–1,6 kg/h</td><td>da 6 a 16 ore</td></tr>
+<tr><th scope="row">Ketty 5.0</th><td>15 kg</td><td>0,6–1,4 kg/h</td><td>da 10 a 25 ore</td></tr>
+<tr><th scope="row">Angelica Evo · Klaudia Plus AD Evo</th><td>15 kg</td><td>0,7–1,8 kg/h</td><td>da 8 a 21 ore</td></tr>
+<tr><th scope="row">Margaret Petra (pellet e legna)</th><td>30 kg</td><td>0,8–2,3 kg/h</td><td>da 13 a 37 ore</td></tr>
+<tr><th scope="row">Floriana Idro Crystal (termostufa)</th><td>27 kg</td><td>1,3–4,3 kg/h</td><td>da 6 a 20 ore</td></tr>
+</tbody></table></div>
+<p>Serbatoio e consumi dalle schede ufficiali; le ore sono il nostro calcolo, arrotondato. Per capire che potenza ti serve leggi la guida <a href="/potenza-stufa-pellet/">che potenza di stufa a pellet ti serve</a>.</p>'''),
+    ('Se scegli la legna', '''
+<p>Una stufa a legna moderna non è il camino di una volta: <strong>brucia anche i gas del legno</strong>, quindi fa più calore con meno legna, meno fumo e meno cenere. Ma rende bene solo con la legna giusta:</p>
+<ul>
+<li><strong>Secca</strong>: tagliata, spaccata e lasciata seccare al riparo, di solito almeno un anno o due. La legna umida scalda poco, sporca il vetro e la canna fumaria.</li>
+<li><strong>Della misura giusta</strong>: sulla Larissa e sulla Margaret Petra i ciocchi entrano fino a 33 cm.</li>
+<li><strong>A portata di mano</strong>: tieni vicino alla stufa la scorta di un giorno o due, il resto in legnaia.</li>
+</ul>
+<p>Ghisa, pietra e refrattari accumulano calore e lo restituiscono anche quando la fiamma si abbassa. Con la Austroflamm Heidi Back 2.0, sopra il fuoco c’è anche uno scomparto per cucinare. Tutti i modelli sono nella pagina <a href="/stufe-a-legna/">stufe a legna</a>.</p>'''),
+    ('Se scegli il pellet', '''
+<ul>
+<li><strong>Usa pellet certificato</strong>, asciutto e sempre dello stesso tipo: il pellet scadente fa più cenere e sporca il braciere.</li>
+<li><strong>Pensa alla corrente</strong>: serve una presa vicino alla stufa. Se nella tua zona d’inverno la luce salta spesso, parliamone prima: ti diciamo cosa succede alla stufa e quali soluzioni ci sono.</li>
+<li><strong>Scegli come portare il calore</strong>: ventilata per una zona giorno, canalizzata come la Klaudia Plus AD Evo per una stanza in più (condotto fino a 8 metri), termostufa come la Floriana Idro Crystal per i termosifoni.</li>
+</ul>
+<p>Tutti i modelli e i dati sono nella pagina <a href="/stufe-a-pellet/">stufe a pellet</a>.</p>'''),
+    ('Non vuoi scegliere? La stufa combinata', '''
+<p>Le stufe combinate bruciano <strong>sia pellet sia legna</strong>. Le scelgono spesso le famiglie di montagna: pellet quando sei fuori casa o di notte, legna quando ce l’hai e vuoi la fiamma vera, e un fuoco possibile anche quando manca la corrente.</p>
+<ul>
+<li><strong>La Nordica-Extraflame Margaret Petra</strong>: acciaio e pietra naturale, a pellet 3,0–10,0 kW, a legna 6,0–10,1 kW, 287 m³ di volume riscaldabile, serbatoio da 30 kg.</li>
+<li><strong>Dielle Borea Hybrid 10 kW</strong>: legna e pellet, ventilazione forzata escludibile.</li>
+</ul>
+<p>Le trovi tutte e due in showroom a <a href="/showroom-petralia-soprana/">Petralia Soprana</a>.</p>'''),
+    ('Canna fumaria e Conto Termico', '''
+<p><strong>Canna fumaria.</strong> Se passi dalla legna al pellet, o il contrario, la canna che hai già non va sempre bene così com’è: diametro, tiraggio e stato vanno controllati. Mandaci due foto di dove passa e del tetto: ti diciamo se si può usare. Consegna e montaggio li facciamo noi in tutta la Sicilia: vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.</p>
+<p><strong>Conto Termico 3.0.</strong> L’incentivo del GSE riguarda le stufe a biomassa, quindi sia pellet sia legna, quando sostituiscono un vecchio camino, stufa o caldaia e il modello ha i requisiti richiesti. Lo verifichiamo modello per modello: leggi la pagina <a href="/conto-termico/">Conto Termico 3.0</a>.</p>'''),
+  ],
+  'schede_titolo': 'Pellet, legna o tutte e due: i modelli in showroom',
+  'schede_intro': 'Dati dalle schede ufficiali dei produttori. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
+  'schede': [scheda_stufa(k) for k in ['margaret', 'borea', 'larissa', 'heidi', 'angelica', 'klaudia']],
+  'faq': [
+    ('La stufa a pellet funziona senza corrente?', 'No: per accendersi, caricare il pellet nel braciere e far girare il ventilatore ha bisogno dell’elettricità, e se la luce salta si ferma. Se nella tua zona capita spesso, valuta una stufa a legna o una combinata pellet e legna, oppure parlane con noi prima di scegliere.'),
+    ('Ogni quanto si carica una stufa a pellet?', 'Dipende dal serbatoio e da quanto la tieni alta. Con i dati delle schede ufficiali, un pieno della Ketty 5.0 (15 kg) dura da circa 10 a 25 ore; quello della Margaret Petra (30 kg) da circa 13 a 37 ore.'),
+    ('Posso usare la canna fumaria della vecchia stufa a legna per una a pellet?', 'A volte sì, a volte va adattata o rifatta: dipende da diametro, tiraggio e stato della canna. Mandaci due foto su WhatsApp e ti diciamo come procedere.'),
+    ('Che legna serve per una stufa a legna moderna?', 'Legna ben secca, stagionata al riparo, e della lunghezza giusta per il focolare: sulla Larissa e sulla Margaret Petra fino a 33 cm. La legna umida scalda meno e sporca vetro e canna fumaria.'),
+    ('Il Conto Termico vale sia per il pellet sia per la legna?', 'Sì, riguarda le stufe a biomassa, se sostituiscono un vecchio generatore e se il modello ha i requisiti richiesti. Lo verifichiamo con te per il modello che scegli.'),
+    ('Quanto costa una stufa a pellet o a legna?', 'Non pubblichiamo prezzi online: dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità.'),
+  ],
+  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
  },
  {
   'slug': 'consegna-montaggio-sicilia', 'menu': 'Consegna e montaggio',
