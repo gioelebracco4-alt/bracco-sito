@@ -6419,7 +6419,7 @@ html.is-gated, html.is-gated body { overflow: hidden; }
   .how--seguito .how__thread { margin: clamp(24px, 5svh, 64px) auto 0; }
 
   /* ---------- Collezione (1/2): titolo, filtri e modelli in una fila ---------- */
-  #stufe { --head-h: clamp(170px, 26svh, 250px); }
+  #stufe { --head-h: clamp(186px, 28.8svh, 300px); }
   #stufe > .wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "intro side side" "filters filters nav" "tiles tiles tiles"; column-gap: clamp(24px, 3vw, 64px); row-gap: clamp(10px, 1.6svh, 20px); align-items: end; }
   #stufe .collection__head { display: contents; }
   #stufe .collection__intro { grid-area: intro; align-self: end; }
@@ -6442,9 +6442,10 @@ html.is-gated, html.is-gated body { overflow: hidden; }
     scroll-snap-type: x mandatory; scroll-padding-inline: 0;
     padding: 8px 0 12px; scrollbar-width: thin; scrollbar-color: rgba(131, 190, 64, 0.6) transparent;
   }
-  #stufe .tiles > .product { flex: 0 0 calc((var(--tiles-h) - var(--info-h)) * 0.8); height: var(--tiles-h); scroll-snap-align: start; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(8px, 1.4svh, 16px); padding: 8px 8px clamp(10px, 1.8svh, 20px); min-width: 0; }
+  #stufe .tiles > .product { flex: 0 0 clamp(212px, calc((var(--tiles-h) - var(--info-h)) * 0.82), 380px); height: var(--tiles-h); scroll-snap-align: start; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(8px, 1.4svh, 16px); padding: 8px 8px clamp(10px, 1.8svh, 20px); min-width: 0; }
   #stufe .tiles > .product.is-in:hover { transform: translateY(-4px); }
-  #stufe .tile { height: 100%; aspect-ratio: auto; min-height: 0; }
+  #stufe .tile { width: 100%; height: 100%; margin: 0; aspect-ratio: auto; min-height: 0; }
+  #stufe .product__heat { font-size: clamp(10.5px, 1.5svh, 13px); line-height: 1.3; padding: 4px 10px; white-space: nowrap; }
   #stufe .product__info { gap: clamp(4px, 0.8svh, 8px); align-content: start; }
   #stufe .product__name { font-size: clamp(20px, 3.2svh, 30px); line-height: 1.1; }
   #stufe .product__tagline { font-size: clamp(14px, 1.8svh, 17px); line-height: 1.35; }
@@ -6462,56 +6463,62 @@ html.is-gated, html.is-gated body { overflow: hidden; }
   #incentivi .ct__steps li > span:last-child { font-size: var(--t-lead); line-height: 1.45; }
 
   /* ---------- Conto Termico (2/2): calcolatore e mappa, in quattro colonne ---------- */
-  #incentivi-calcolo { --zone-pad: clamp(18px, 3svh, 40px); }
+  #incentivi-calcolo { --zone-pad: clamp(16px, 2.6svh, 36px); padding-block: clamp(20px, 4svh, 96px); }
   #incentivi-calcolo .ct__zone {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.95fr);
-    grid-template-rows: auto auto auto 1fr auto;
-    column-gap: clamp(16px, 1.8vw, 40px); row-gap: clamp(8px, 1.6svh, 16px);
-    align-items: start; padding: var(--zone-pad);
-    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.95fr);
+    grid-template-rows: auto auto auto auto auto;
+    column-gap: clamp(16px, 1.8vw, 40px); row-gap: clamp(6px, 1.2svh, 14px);
+    align-items: start; padding: var(--zone-pad); box-sizing: border-box;
   }
   #incentivi-calcolo .ct__panel, #incentivi-calcolo #ct-cards { display: contents; }
+  /* colonna 1: dove si trova la casa */
   #incentivi-calcolo .ct__ask { grid-column: 1; grid-row: 1; gap: 4px; }
-  #incentivi-calcolo .ct__q { font-size: clamp(22px, 3.6svh, 36px); line-height: 1.1; }
-  #incentivi-calcolo .ct__hint { font-size: clamp(14px, 1.8svh, 17px); line-height: 1.4; }
+  #incentivi-calcolo .ct__q { font-size: clamp(22px, 3.4svh, 36px); line-height: 1.1; }
+  #incentivi-calcolo .ct__hint { font-size: clamp(13px, 1.8svh, 17px); line-height: 1.4; }
   #incentivi-calcolo .ct__find { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  #incentivi-calcolo .ct__locate { justify-content: center; min-height: clamp(40px, 5.6svh, 52px); }
-  #incentivi-calcolo .ct__search input { min-height: clamp(40px, 5.6svh, 52px); font-size: clamp(15px, 2svh, 18px); }
-  #incentivi-calcolo .ct__privacy { grid-column: 1; grid-row: 3; margin: 0; font-size: 12px; line-height: 16px; }
-  #incentivi-calcolo .ct__result { grid-column: 1; grid-row: 4; padding: clamp(8px, 1.4svh, 14px) clamp(12px, 1.2vw, 20px); gap: 12px; }
-  #incentivi-calcolo .ct__badge { width: clamp(40px, 5.6svh, 56px); height: clamp(40px, 5.6svh, 56px); font-size: clamp(22px, 3svh, 30px); }
-  #incentivi-calcolo .ct__place { font-size: clamp(20px, 3svh, 28px); line-height: 1.1; }
-  #incentivi-calcolo .ct__scale { grid-column: 2; grid-row: 5; align-self: end; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  #incentivi-calcolo .ct__z { min-height: clamp(44px, 6.4svh, 68px); }
-  #incentivi-calcolo .ct__z strong { font-size: clamp(20px, 3svh, 30px); margin-top: 4px; }
-  #incentivi-calcolo .ct__z span, #incentivi-calcolo .ct__z em { font-size: 10px; line-height: 12px; }
-
-  #incentivi-calcolo .ct__hero { grid-column: 2; grid-row: 1 / 5; align-self: stretch; margin: 0; padding: clamp(14px, 2.4svh, 28px); }
-  #incentivi-calcolo .ct__savetop { gap: 8px; flex-wrap: wrap; }
-  #incentivi-calcolo .ct__saveq { margin-top: clamp(6px, 1.4svh, 16px); }
-  #incentivi-calcolo .ct__q1, #incentivi-calcolo .ct__q2 { font-size: clamp(26px, min(2.3vw, 4.6svh), 48px); line-height: 1.05; }
-  #incentivi-calcolo .ct__big { margin-top: clamp(4px, 1svh, 12px); }
-  #incentivi-calcolo .ct__bigv { font-size: clamp(56px, min(5.4vw, 11svh), 120px); line-height: 1; }
-  #incentivi-calcolo .ct__bigc { font-size: clamp(40px, min(3.8vw, 8svh), 96px); line-height: 1; }
-  #incentivi-calcolo .ct__savesub { font-size: clamp(13px, 1.7svh, 16px); line-height: 1.4; margin-top: clamp(6px, 1.2svh, 14px); }
-  #incentivi-calcolo .ct__facts { grid-column: 1; grid-row: 5; align-self: end; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #incentivi-calcolo .ct__locate { justify-content: center; min-height: clamp(38px, 5.4svh, 52px); }
+  #incentivi-calcolo .ct__search input { min-height: clamp(38px, 5.4svh, 52px); font-size: clamp(15px, 2svh, 18px); }
+  #incentivi-calcolo .ct__privacy { grid-column: 1; grid-row: 3; margin: 0; font-size: 11.5px; line-height: 15px; }
+  #incentivi-calcolo .ct__result { grid-column: 1; grid-row: 4; align-self: end; flex-wrap: nowrap; margin: 0; padding: clamp(8px, 1.4svh, 14px) clamp(12px, 1.2vw, 20px); gap: 12px; border-radius: var(--radius-lg); }
+  #incentivi-calcolo .ct__badge { width: clamp(38px, 5.4svh, 56px); height: clamp(38px, 5.4svh, 56px); font-size: clamp(20px, 2.8svh, 30px); }
+  #incentivi-calcolo .ct__place { font-size: clamp(18px, 2.8svh, 28px); line-height: 1.1; }
+  #incentivi-calcolo .ct__meta { font-size: 12px; line-height: 16px; }
+  /* colonna 2: la cifra */
+  #incentivi-calcolo .ct__hero { grid-column: 2; grid-row: 1 / 5; align-self: stretch; align-content: center; margin: 0; padding: clamp(12px, 2.2svh, 28px) clamp(12px, 1.2vw, 24px); }
+  #incentivi-calcolo .ct__savetop { gap: 4px 10px; flex-wrap: wrap; justify-content: center; padding-bottom: clamp(6px, 1.2svh, 14px); }
+  #incentivi-calcolo .ct__savek { margin: 0; }
+  #incentivi-calcolo .ct__saveq { gap: clamp(6px, 1.2svh, 14px); margin-top: clamp(8px, 1.8svh, 20px); }
+  #incentivi-calcolo .ct__q1, #incentivi-calcolo .ct__q2 { font-size: clamp(22px, min(2vw, 4.2svh), 46px); }
+  #incentivi-calcolo .ct__big { margin: clamp(2px, 0.8svh, 10px) 0 clamp(6px, 1.2svh, 14px); }
+  #incentivi-calcolo .ct__bigv { font-size: clamp(52px, min(5vw, 10svh), 120px); line-height: 1; }
+  #incentivi-calcolo .ct__bigc { font-size: clamp(36px, min(3.4vw, 7svh), 90px); line-height: 1; }
+  #incentivi-calcolo .ct__savesub { font-size: clamp(13px, 1.7svh, 16px); line-height: 1.4; padding-top: clamp(6px, 1.2svh, 14px); }
+  /* zone climatiche: una riga sotto le prime due colonne */
+  #incentivi-calcolo .ct__scale { grid-column: 1 / 3; grid-row: 5; align-self: end; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; }
+  #incentivi-calcolo .ct__z { min-height: clamp(50px, 7.6svh, 76px); padding-inline: 2px; }
+  #incentivi-calcolo .ct__z strong { font-size: clamp(18px, 2.8svh, 30px); margin-top: 4px; }
+  #incentivi-calcolo .ct__z span, #incentivi-calcolo .ct__z em { font-size: 9.5px; line-height: 12px; letter-spacing: 0.06em; }
+  /* colonna 3: per tipo di stufa, tre certezze e il pulsante */
+  #incentivi-calcolo .ct__tiersk { grid-column: 3; grid-row: 1; align-self: start; margin: 0; }
+  #incentivi-calcolo .ct__tiers { grid-column: 3; grid-row: 1 / 4; align-self: start; margin: 26px 0 0; display: grid; gap: 0; }
+  #incentivi-calcolo .ct__tiers .ct__card { min-height: 0; padding-block: clamp(4px, 1svh, 14px); }
+  #incentivi-calcolo .ct__tiers .ct__type { font-size: clamp(15px, 2.2svh, 22px); line-height: 1.15; }
+  #incentivi-calcolo .ct__tiers .ct__name { font-size: 12px; line-height: 16px; }
+  #incentivi-calcolo .ct__tiers .ct__amount { font-size: clamp(17px, 2.5svh, 26px); }
+  #incentivi-calcolo .ct__facts { grid-column: 3; grid-row: 4; align-self: end; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
   #incentivi-calcolo .ct__facts li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 0; border: 0; }
-  #incentivi-calcolo .ct__facts b { font-size: clamp(14px, 2svh, 18px); line-height: 1.3; white-space: nowrap; }
-  #incentivi-calcolo .ct__facts span { font-size: 12px; line-height: 1.3; }
-  #incentivi-calcolo .ct__tiersk { grid-column: 3; grid-row: 1; margin: 0; }
-  #incentivi-calcolo .ct__tiers { grid-column: 3; grid-row: 2 / 5; margin: 0; gap: clamp(6px, 1svh, 10px); align-self: start; display: grid; }
-  #incentivi-calcolo .ct__tiers .ct__card { min-height: 0; padding-block: clamp(8px, 1.6svh, 16px); }
-  #incentivi-calcolo .ct__tiers .ct__type { font-size: clamp(16px, 2.4svh, 22px); line-height: 1.15; }
-  #incentivi-calcolo .ct__tiers .ct__amount { font-size: clamp(18px, 2.6svh, 26px); }
-  #incentivi-calcolo .ct__cta { grid-column: 3; grid-row: 5; align-self: end; margin: 0 0 22px; min-height: clamp(44px, 6svh, 60px); }
+  #incentivi-calcolo .ct__facts b { font-size: clamp(13px, 1.9svh, 18px); line-height: 1.3; white-space: nowrap; }
+  #incentivi-calcolo .ct__facts span { font-size: 11.5px; line-height: 1.3; }
+  #incentivi-calcolo .ct__cta { grid-column: 3; grid-row: 5; align-self: end; margin: 0 0 34px; min-height: clamp(42px, 6svh, 60px); }
   #incentivi-calcolo .ct__asknote2 { grid-column: 3; grid-row: 5; align-self: end; margin: 0; font-size: 11px; line-height: 14px; }
-
-  #incentivi-calcolo .ct__map { grid-column: 4; grid-row: 1 / 6; align-self: stretch; height: 100%; min-height: 0; margin: 0; max-width: none; gap: 8px; }
+  /* colonna 4: la mappa, alta quanto il riquadro */
+  #incentivi-calcolo .ct__map { grid-column: 4; grid-row: 1 / 6; align-self: stretch; height: 100%; min-height: 0; margin: 0; max-width: none; gap: 6px; }
   #incentivi-calcolo .ct__leaflet { min-height: 0; height: 100%; }
   #incentivi-calcolo .ct__note { max-width: none; }
-  #incentivi-calcolo .ct__foot { margin-top: clamp(12px, 2svh, 24px); padding-top: clamp(10px, 1.6svh, 20px); gap: clamp(24px, 3vw, 48px); }
+  #incentivi-calcolo .ct__foot { margin-top: clamp(10px, 1.8svh, 24px); padding-top: clamp(8px, 1.4svh, 20px); gap: clamp(24px, 3vw, 48px); }
 
   /* ---------- Contatti (1/2): titolo e biglietto da visita orizzontale ---------- */
+  #contatti { padding-block: clamp(24px, 6svh, 112px); }
   #contatti .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 6%; row-gap: 6px; align-items: end; justify-items: start; text-align: left; max-width: none; margin: 0 0 var(--gap-v); }
   #contatti .head .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
   #contatti .head .title { grid-column: 1; grid-row: 2; margin: 0; max-width: none; }
@@ -6524,18 +6531,20 @@ html.is-gated, html.is-gated body { overflow: hidden; }
   #contatti .cx-row { padding-block: clamp(8px, 1.6svh, 20px); }
   #contatti .cx-card__foot { grid-column: 2; grid-row: 2; margin: 0; }
 
-  /* ---------- Contatti (2/2): modulo WhatsApp su due colonne ---------- */
+  /* ---------- Contatti (2/2): modulo WhatsApp su due colonne, invio sotto all'anteprima ---------- */
+  #contatti-scrivi { --wa-pad: clamp(20px, 2.4vw, 40px); }
   #contatti-scrivi .cx { grid-template-columns: minmax(0, 1fr); max-width: 1400px; margin: 0 auto; }
-  #contatti-scrivi .cx-wa__body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(24px, 3vw, 64px); row-gap: clamp(12px, 2svh, 24px); }
-  #contatti-scrivi .cx-wa__body > :nth-child(1) { grid-column: 1; grid-row: 1; }
-  #contatti-scrivi .cx-wa__body > :nth-child(2) { grid-column: 1; grid-row: 2; }
-  #contatti-scrivi .cx-wa__body > :nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+  #contatti-scrivi .cx-wa { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(24px, 3vw, 64px); }
+  #contatti-scrivi .cx-wa__head { grid-column: 1 / -1; grid-row: 1; padding-block: clamp(10px, 2svh, 20px); }
+  #contatti-scrivi .cx-wa__body { display: contents; }
   #contatti-scrivi .cx-wa__body > * { margin: 0; }
-  #contatti-scrivi textarea { min-height: 0; height: clamp(56px, 10svh, 120px); }
-  #contatti-scrivi .cx-wa__head { padding-block: clamp(10px, 2svh, 20px); }
-  #contatti-scrivi .cx-wa__body { padding-block: clamp(14px, 3svh, 32px); }
-  #contatti-scrivi .cx-wa__foot { display: flex; align-items: center; gap: clamp(16px, 2vw, 40px); padding-block: clamp(12px, 2.4svh, 28px); }
+  #contatti-scrivi .cx-wa__body > :nth-child(1) { grid-column: 1; grid-row: 2; padding: clamp(14px, 2.6svh, 32px) 0 0 var(--wa-pad); }
+  #contatti-scrivi .cx-wa__body > :nth-child(2) { grid-column: 1; grid-row: 3; padding: clamp(10px, 2svh, 24px) 0 clamp(16px, 3svh, 32px) var(--wa-pad); }
+  #contatti-scrivi .cx-wa__body > :nth-child(3) { grid-column: 2; grid-row: 2 / 4; align-self: start; padding: clamp(14px, 2.6svh, 32px) var(--wa-pad) 0 0; }
+  #contatti-scrivi .cx-chat { min-height: clamp(90px, 16svh, 200px); }
+  #contatti-scrivi .cx-wa__foot { grid-column: 2; grid-row: 3; align-self: end; display: grid; justify-items: start; gap: 10px; padding: 0 var(--wa-pad) clamp(16px, 3svh, 32px) 0; border: 0; background: none; }
   #contatti-scrivi .cx-wa__foot .composer__note { margin: 0; }
+  #contatti-scrivi textarea { min-height: 0; height: clamp(52px, 9svh, 120px); }
 }
 
 /* testata e spazi un passo più grandi sugli schermi alti e larghi */
@@ -6548,11 +6557,39 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 @media (min-width: 2200px) {
   :root { --t-lead: clamp(17px, 2.4svh, 24px); --t-body: clamp(15px, 2.1svh, 20px); --t-title: clamp(32px, min(2.9vw, 5.6svh), 68px); --t-sub: clamp(24px, min(2vw, 4svh), 50px); }
 }
+/* desktop stretti (1001–1199 px, per esempio tablet in orizzontale): colonne e testi più compatti */
+@media (min-width: 1001px) and (max-width: 1199px) {
+  #sorgiva .how__body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+  #sorgiva .how__step-text { font-size: 14px; }
+  #incentivi-calcolo { padding-block: clamp(16px, 3svh, 40px); }
+  #incentivi-calcolo .ct__zone { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1.05fr) minmax(0, 0.9fr); column-gap: 14px; }
+  #incentivi-calcolo .ct__q { font-size: 22px; }
+  #incentivi-calcolo .ct__hint { font-size: 13px; line-height: 1.35; }
+  #incentivi-calcolo .ct__privacy { font-size: 10.5px; line-height: 13px; }
+  #incentivi-calcolo .ct__locate { padding-inline: 12px; letter-spacing: 0.08em; }
+  #incentivi-calcolo .ct__place { font-size: 17px; }
+  #incentivi-calcolo .ct__meta { font-size: 11px; line-height: 14px; }
+  #incentivi-calcolo .ct__badge { width: 36px; height: 36px; font-size: 19px; }
+  #incentivi-calcolo .ct__q1, #incentivi-calcolo .ct__q2 { font-size: 19px; }
+  #incentivi-calcolo .ct__bigv { font-size: 46px; }
+  #incentivi-calcolo .ct__bigc { font-size: 32px; }
+  #incentivi-calcolo .ct__savesub { font-size: 12.5px; line-height: 1.35; }
+  #incentivi-calcolo .ct__tiers .ct__type { font-size: 14px; }
+  #incentivi-calcolo .ct__tiers { margin-top: 40px; }
+  #incentivi-calcolo .ct__tiers .ct__name { font-size: 11px; line-height: 14px; }
+  #incentivi-calcolo .ct__tiers .ct__amount { font-size: 16px; }
+  #incentivi-calcolo .ct__facts li { grid-template-columns: minmax(0, 1fr); }
+  #incentivi-calcolo .ct__facts span { font-size: 11px; }
+  #incentivi-calcolo .ct__cta { font-size: 11px; letter-spacing: 0.08em; padding-left: 14px; }
+}
 /* schermi bassi (portatili 1366×768 e simili): spazi e titoli più piccoli, testata più bassa */
 @media (min-width: 1001px) and (max-height: 700px) {
   :root { --testata: 72px; --pad: clamp(24px, 5svh, 40px); --gap-v: clamp(10px, 2svh, 20px); }
   #sorgiva { --head-h: clamp(84px, 14svh, 110px); }
-  #stufe { --head-h: clamp(150px, 25svh, 170px); }
+  #stufe { --head-h: 202px; }
+  #incentivi-calcolo { padding-block: 14px; --zone-pad: 14px; }
+  #incentivi-calcolo .ct__hint { font-size: 13px; line-height: 1.35; }
+  #contatti { padding-block: 22px; }
 }
 
 /* ---------- Telefono e tablet: le sezioni divise in due restano attaccate come prima ---------- */
@@ -6565,8 +6602,8 @@ html.is-gated, html.is-gated body { overflow: hidden; }
   #incentivi { padding-bottom: 0; }
   .ct--calcolo { padding-top: 0; }
   #contatti { padding-bottom: 0; }
-  #contatti-scrivi { padding-top: 0; }
-  #contatti-scrivi .cx--wa { margin-top: var(--space-24); }
+  #contatti-scrivi { padding-top: var(--space-24); }
+  #contatti-scrivi .cx--wa { margin-top: 0; }
 }
 </style>
 </head>
