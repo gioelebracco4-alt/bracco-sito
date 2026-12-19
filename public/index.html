@@ -6347,6 +6347,228 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 @media (min-width: 861px) { #gate.gate--v2 .g2__form { padding-block: clamp(28px, 4.2vh, 52px); } }
 @media (max-width: 734px) and (max-height: 620px) { #gate.gate--v2 .g2__kick { display: none; } #gate.gate--v2 .g2__title { font-size: 32px; } #gate.gate--v2 .g2__title em { font-size: 0.55em; } #gate.gate--v2 .g2__f input { height: 54px; } }
 </style>
+<style id="desktop-schermo-intero">
+/* ==========================================================================
+   Desktop a schermo intero (dai 1001 px)
+   - ogni sezione sta in una schermata: altezza utile = schermo meno testata (--vis)
+   - spazi verticali calcolati sull'altezza dello schermo (svh), titoli con clamp
+   - sugli schermi larghi la colonna del contenuto cresce fino a min(2000px, 90%)
+   Le sezioni bloccate (apertura e promozione) non sono toccate.
+   Su telefono e tablet (fino a 1000 px) le sezioni restano libere in altezza:
+   le regole in fondo servono solo a far combaciare le sezioni divise in due.
+   ========================================================================== */
+@media (min-width: 1001px) {
+  :root {
+    --testata: 88px;
+    --vis: calc(100svh - var(--testata));
+    --pad: clamp(40px, 8svh, 128px);
+    --gap-v: clamp(14px, 2.6svh, 40px);
+    --t-title: clamp(32px, min(2.9vw, 5.4svh), 56px);
+    --t-sub: clamp(24px, min(2vw, 3.8svh), 40px);
+    --t-lead: clamp(17px, 2.3svh, 20px);
+    --t-body: clamp(15px, 2svh, 18px);
+  }
+  html { scroll-padding-top: var(--testata); }
+  .header .header__bar { height: var(--testata); }
+  .header .header__brand img { width: calc(var(--testata) - 24px); height: calc(var(--testata) - 24px); }
+
+  /* colonna del contenuto: margini in percentuale invece del blocco fisso */
+  main .wide { max-width: min(2000px, 92%); padding-left: 0; padding-right: 0; }
+
+  /* --- sezione tipo: una schermata, contenuto centrato in verticale --- */
+  #sorgiva, .how--seguito, #stufe, .collection--seguito, #incentivi, #incentivi-calcolo, #contatti, #contatti-scrivi {
+    box-sizing: border-box;
+    min-height: var(--vis);
+    padding-block: var(--pad);
+    display: grid;
+    align-content: center;
+  }
+  #sorgiva > .wide, .how--seguito > .wide, #stufe > .wide, .collection--seguito > .wide,
+  #incentivi > .wide, #incentivi-calcolo > .wide, #contatti > .wide, #contatti-scrivi > .wide { width: 100%; min-width: 0; }
+
+  /* titoli e testi: misure legate allo schermo */
+  #sorgiva .how__title, #stufe .collection__title, #incentivi .ct__title, #contatti .title { font-size: var(--t-title); line-height: 1.04; }
+  .how--seguito .how__why-head, .collection--seguito .concierge__title { font-size: var(--t-sub); line-height: 1.1; }
+  #sorgiva .how__lead, #stufe .collection__lead, #incentivi .ct__lead, #contatti .lead,
+  .how--seguito .how__why-text, .collection--seguito .concierge__text { font-size: var(--t-lead); line-height: 1.5; }
+
+  /* ---------- Stufe a legna (1/2): titolo, video e quattro passi ---------- */
+  #sorgiva { --head-h: clamp(96px, 15svh, 150px); }
+  #sorgiva .how__inner { display: grid; gap: var(--gap-v); }
+  #sorgiva .how__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 6%; row-gap: 6px; align-items: end; justify-items: start; text-align: left; max-width: none; margin: 0; }
+  #sorgiva .how__head .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  #sorgiva .how__title { grid-column: 1; grid-row: 2; max-width: none; margin: 0; }
+  #sorgiva .how__lead { grid-column: 2; grid-row: 1 / 3; max-width: 52ch; margin: 0; }
+  #sorgiva .how__body {
+    --media-h: calc(var(--vis) - 2 * var(--pad) - var(--head-h) - var(--gap-v));
+    display: grid; grid-template-columns: minmax(0, calc(var(--media-h) * 16 / 9)) minmax(300px, 1fr);
+    gap: clamp(24px, 2.6vw, 64px); align-items: stretch; margin: 0;
+  }
+  #sorgiva .how__stage { width: auto; max-width: 100%; margin: 0; }
+  #sorgiva .how__frame { width: 100%; height: auto; max-height: var(--media-h); aspect-ratio: 16 / 9; margin: 0; }
+  #sorgiva .how__side { margin: 0; min-width: 0; display: grid; align-items: stretch; }
+  #sorgiva .how__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 40px); row-gap: 0; align-content: stretch; margin: 0; }
+  #sorgiva .how__steps button, #sorgiva .how__steps button[aria-current="step"] { padding: clamp(12px, 2svh, 24px) 0 clamp(8px, 1.4svh, 16px); }
+  #sorgiva .how__step-title, #sorgiva .how__steps button[aria-current="step"] .how__step-title { font-size: clamp(20px, 3svh, 30px); line-height: 1.15; margin-top: clamp(4px, 1svh, 10px); }
+  #sorgiva .how__num { font-size: clamp(30px, 6svh, 76px); line-height: 1; }
+  #sorgiva .how__step-text { font-size: var(--t-body); line-height: 1.45; margin-top: clamp(6px, 1.2svh, 14px) !important; max-width: 34ch; }
+
+  /* ---------- Stufe a legna (2/2): perché sceglierla bene ---------- */
+  .how--seguito { background: var(--scene-1); padding-top: var(--pad); }
+  .how--seguito .how__why { margin: 0; padding: clamp(32px, 6svh, 72px) clamp(32px, 4vw, 80px); column-gap: 6%; }
+  .how--seguito .how__thread { margin: clamp(24px, 5svh, 64px) auto 0; }
+
+  /* ---------- Collezione (1/2): titolo, filtri e modelli in una fila ---------- */
+  #stufe { --head-h: clamp(170px, 26svh, 250px); }
+  #stufe > .wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "intro side side" "filters filters nav" "tiles tiles tiles"; column-gap: clamp(24px, 3vw, 64px); row-gap: clamp(10px, 1.6svh, 20px); align-items: end; }
+  #stufe .collection__head { display: contents; }
+  #stufe .collection__intro { grid-area: intro; align-self: end; }
+  #stufe .collection__side { grid-area: side; align-self: end; }
+  #stufe .collection__side::before, #stufe .collection__side::after { display: none; }
+  #stufe .collection__lead { max-width: 56ch; }
+  #stufe .filters-bar { grid-area: filters; margin: 0; }
+  #stufe .filters { gap: clamp(8px, 0.8vw, 16px); }
+  #stufe .filters .chip { min-height: clamp(44px, 6.4svh, 64px); padding-block: clamp(4px, 0.8svh, 10px); }
+  #stufe .filters .chip__label { font-size: clamp(16px, 2.6svh, 22px); line-height: 1.15; }
+  #stufe .tiles-nav { grid-area: nav; display: flex; gap: 8px; align-self: center; }
+  #stufe .tiles-nav__btn { border-color: rgba(255, 255, 255, 0.24); color: var(--scene-text); }
+  #stufe .tiles-nav__btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+  #stufe .tiles {
+    --tiles-h: calc(var(--vis) - 2 * var(--pad) - var(--head-h) - var(--gap-v) - 14px);
+    --info-h: clamp(118px, 19svh, 176px);
+    grid-area: tiles; display: flex; flex-wrap: nowrap; justify-content: flex-start;
+    gap: clamp(16px, 1.4vw, 32px); margin-top: calc(var(--gap-v) - clamp(10px, 1.6svh, 20px));
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+    padding: 8px 0 12px; scrollbar-width: thin; scrollbar-color: rgba(131, 190, 64, 0.6) transparent;
+  }
+  #stufe .tiles > .product { flex: 0 0 calc((var(--tiles-h) - var(--info-h)) * 0.8); height: var(--tiles-h); scroll-snap-align: start; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(8px, 1.4svh, 16px); padding: 8px 8px clamp(10px, 1.8svh, 20px); min-width: 0; }
+  #stufe .tiles > .product.is-in:hover { transform: translateY(-4px); }
+  #stufe .tile { height: 100%; aspect-ratio: auto; min-height: 0; }
+  #stufe .product__info { gap: clamp(4px, 0.8svh, 8px); align-content: start; }
+  #stufe .product__name { font-size: clamp(20px, 3.2svh, 30px); line-height: 1.1; }
+  #stufe .product__tagline { font-size: clamp(14px, 1.8svh, 17px); line-height: 1.35; }
+
+  /* ---------- Collezione (2/2): consulenza su misura ---------- */
+  .collection--seguito { padding-top: var(--pad); }
+  .collection--seguito .concierge { margin: 0 auto; padding-top: 0; max-width: 760px; }
+
+  /* ---------- Conto Termico (1/2): cos'è e i tre passi ---------- */
+  #incentivi .ct__head { max-width: 72ch; margin: 0 auto clamp(28px, 6svh, 72px); gap: clamp(10px, 2svh, 24px); }
+  #incentivi .ct__lead { max-width: 64ch; }
+  #incentivi .ct__steps { margin: 0; }
+  #incentivi .ct__steps li { padding-top: clamp(20px, 3.4svh, 40px); }
+  #incentivi .ct__steps strong { font-size: clamp(26px, 4svh, 40px); line-height: 1.1; }
+  #incentivi .ct__steps li > span:last-child { font-size: var(--t-lead); line-height: 1.45; }
+
+  /* ---------- Conto Termico (2/2): calcolatore e mappa, in quattro colonne ---------- */
+  #incentivi-calcolo { --zone-pad: clamp(18px, 3svh, 40px); }
+  #incentivi-calcolo .ct__zone {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.95fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: clamp(16px, 1.8vw, 40px); row-gap: clamp(8px, 1.6svh, 16px);
+    align-items: start; padding: var(--zone-pad);
+    box-sizing: border-box;
+  }
+  #incentivi-calcolo .ct__panel, #incentivi-calcolo #ct-cards { display: contents; }
+  #incentivi-calcolo .ct__ask { grid-column: 1; grid-row: 1; gap: 4px; }
+  #incentivi-calcolo .ct__q { font-size: clamp(22px, 3.6svh, 36px); line-height: 1.1; }
+  #incentivi-calcolo .ct__hint { font-size: clamp(14px, 1.8svh, 17px); line-height: 1.4; }
+  #incentivi-calcolo .ct__find { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #incentivi-calcolo .ct__locate { justify-content: center; min-height: clamp(40px, 5.6svh, 52px); }
+  #incentivi-calcolo .ct__search input { min-height: clamp(40px, 5.6svh, 52px); font-size: clamp(15px, 2svh, 18px); }
+  #incentivi-calcolo .ct__privacy { grid-column: 1; grid-row: 3; margin: 0; font-size: 12px; line-height: 16px; }
+  #incentivi-calcolo .ct__result { grid-column: 1; grid-row: 4; padding: clamp(8px, 1.4svh, 14px) clamp(12px, 1.2vw, 20px); gap: 12px; }
+  #incentivi-calcolo .ct__badge { width: clamp(40px, 5.6svh, 56px); height: clamp(40px, 5.6svh, 56px); font-size: clamp(22px, 3svh, 30px); }
+  #incentivi-calcolo .ct__place { font-size: clamp(20px, 3svh, 28px); line-height: 1.1; }
+  #incentivi-calcolo .ct__scale { grid-column: 2; grid-row: 5; align-self: end; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #incentivi-calcolo .ct__z { min-height: clamp(44px, 6.4svh, 68px); }
+  #incentivi-calcolo .ct__z strong { font-size: clamp(20px, 3svh, 30px); margin-top: 4px; }
+  #incentivi-calcolo .ct__z span, #incentivi-calcolo .ct__z em { font-size: 10px; line-height: 12px; }
+
+  #incentivi-calcolo .ct__hero { grid-column: 2; grid-row: 1 / 5; align-self: stretch; margin: 0; padding: clamp(14px, 2.4svh, 28px); }
+  #incentivi-calcolo .ct__savetop { gap: 8px; flex-wrap: wrap; }
+  #incentivi-calcolo .ct__saveq { margin-top: clamp(6px, 1.4svh, 16px); }
+  #incentivi-calcolo .ct__q1, #incentivi-calcolo .ct__q2 { font-size: clamp(26px, min(2.3vw, 4.6svh), 48px); line-height: 1.05; }
+  #incentivi-calcolo .ct__big { margin-top: clamp(4px, 1svh, 12px); }
+  #incentivi-calcolo .ct__bigv { font-size: clamp(56px, min(5.4vw, 11svh), 120px); line-height: 1; }
+  #incentivi-calcolo .ct__bigc { font-size: clamp(40px, min(3.8vw, 8svh), 96px); line-height: 1; }
+  #incentivi-calcolo .ct__savesub { font-size: clamp(13px, 1.7svh, 16px); line-height: 1.4; margin-top: clamp(6px, 1.2svh, 14px); }
+  #incentivi-calcolo .ct__facts { grid-column: 1; grid-row: 5; align-self: end; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #incentivi-calcolo .ct__facts li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 0; border: 0; }
+  #incentivi-calcolo .ct__facts b { font-size: clamp(14px, 2svh, 18px); line-height: 1.3; white-space: nowrap; }
+  #incentivi-calcolo .ct__facts span { font-size: 12px; line-height: 1.3; }
+  #incentivi-calcolo .ct__tiersk { grid-column: 3; grid-row: 1; margin: 0; }
+  #incentivi-calcolo .ct__tiers { grid-column: 3; grid-row: 2 / 5; margin: 0; gap: clamp(6px, 1svh, 10px); align-self: start; display: grid; }
+  #incentivi-calcolo .ct__tiers .ct__card { min-height: 0; padding-block: clamp(8px, 1.6svh, 16px); }
+  #incentivi-calcolo .ct__tiers .ct__type { font-size: clamp(16px, 2.4svh, 22px); line-height: 1.15; }
+  #incentivi-calcolo .ct__tiers .ct__amount { font-size: clamp(18px, 2.6svh, 26px); }
+  #incentivi-calcolo .ct__cta { grid-column: 3; grid-row: 5; align-self: end; margin: 0 0 22px; min-height: clamp(44px, 6svh, 60px); }
+  #incentivi-calcolo .ct__asknote2 { grid-column: 3; grid-row: 5; align-self: end; margin: 0; font-size: 11px; line-height: 14px; }
+
+  #incentivi-calcolo .ct__map { grid-column: 4; grid-row: 1 / 6; align-self: stretch; height: 100%; min-height: 0; margin: 0; max-width: none; gap: 8px; }
+  #incentivi-calcolo .ct__leaflet { min-height: 0; height: 100%; }
+  #incentivi-calcolo .ct__note { max-width: none; }
+  #incentivi-calcolo .ct__foot { margin-top: clamp(12px, 2svh, 24px); padding-top: clamp(10px, 1.6svh, 20px); gap: clamp(24px, 3vw, 48px); }
+
+  /* ---------- Contatti (1/2): titolo e biglietto da visita orizzontale ---------- */
+  #contatti .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 6%; row-gap: 6px; align-items: end; justify-items: start; text-align: left; max-width: none; margin: 0 0 var(--gap-v); }
+  #contatti .head .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  #contatti .head .title { grid-column: 1; grid-row: 2; margin: 0; max-width: none; }
+  #contatti .head .lead { grid-column: 2; grid-row: 1 / 3; margin: 0; max-width: 56ch; }
+  #contatti .cx { grid-template-columns: minmax(0, 1fr); max-width: none; margin: 0; }
+  #contatti .cx-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); grid-template-rows: 1fr auto; column-gap: clamp(28px, 3.4vw, 72px); row-gap: clamp(12px, 2svh, 24px); padding: clamp(20px, 4svh, 48px) clamp(24px, 3vw, 56px); align-items: center; }
+  #contatti .cx-card__brand { grid-column: 1; grid-row: 1 / 3; margin: 0; padding: 0; border: 0; }
+  #contatti .cx-card__brand img { width: clamp(120px, 22svh, 220px); height: auto; }
+  #contatti .cx-list { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 48px); row-gap: 0; margin: 0; }
+  #contatti .cx-row { padding-block: clamp(8px, 1.6svh, 20px); }
+  #contatti .cx-card__foot { grid-column: 2; grid-row: 2; margin: 0; }
+
+  /* ---------- Contatti (2/2): modulo WhatsApp su due colonne ---------- */
+  #contatti-scrivi .cx { grid-template-columns: minmax(0, 1fr); max-width: 1400px; margin: 0 auto; }
+  #contatti-scrivi .cx-wa__body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(24px, 3vw, 64px); row-gap: clamp(12px, 2svh, 24px); }
+  #contatti-scrivi .cx-wa__body > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  #contatti-scrivi .cx-wa__body > :nth-child(2) { grid-column: 1; grid-row: 2; }
+  #contatti-scrivi .cx-wa__body > :nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+  #contatti-scrivi .cx-wa__body > * { margin: 0; }
+  #contatti-scrivi textarea { min-height: 0; height: clamp(56px, 10svh, 120px); }
+  #contatti-scrivi .cx-wa__head { padding-block: clamp(10px, 2svh, 20px); }
+  #contatti-scrivi .cx-wa__body { padding-block: clamp(14px, 3svh, 32px); }
+  #contatti-scrivi .cx-wa__foot { display: flex; align-items: center; gap: clamp(16px, 2vw, 40px); padding-block: clamp(12px, 2.4svh, 28px); }
+  #contatti-scrivi .cx-wa__foot .composer__note { margin: 0; }
+}
+
+/* testata e spazi un passo più grandi sugli schermi alti e larghi */
+@media (min-width: 1440px) {
+  main .wide { max-width: min(2000px, 90%); }
+}
+@media (min-width: 1600px) {
+  :root { --testata: 96px; --t-lead: clamp(17px, 2.4svh, 22px); --t-body: clamp(15px, 2.1svh, 19px); --t-title: clamp(32px, min(2.9vw, 5.4svh), 60px); --t-sub: clamp(24px, min(2vw, 3.8svh), 44px); }
+}
+@media (min-width: 2200px) {
+  :root { --t-lead: clamp(17px, 2.4svh, 24px); --t-body: clamp(15px, 2.1svh, 20px); --t-title: clamp(32px, min(2.9vw, 5.6svh), 68px); --t-sub: clamp(24px, min(2vw, 4svh), 50px); }
+}
+/* schermi bassi (portatili 1366×768 e simili): spazi e titoli più piccoli, testata più bassa */
+@media (min-width: 1001px) and (max-height: 700px) {
+  :root { --testata: 72px; --pad: clamp(24px, 5svh, 40px); --gap-v: clamp(10px, 2svh, 20px); }
+  #sorgiva { --head-h: clamp(84px, 14svh, 110px); }
+  #stufe { --head-h: clamp(150px, 25svh, 170px); }
+}
+
+/* ---------- Telefono e tablet: le sezioni divise in due restano attaccate come prima ---------- */
+@media (max-width: 1000px) {
+  .tiles-nav { display: none !important; }
+  #sorgiva { padding-bottom: 0; }
+  .how--seguito { padding-top: 0; background: var(--scene-1); }
+  #stufe { padding-bottom: 0; }
+  .collection--seguito { padding-top: 0; }
+  #incentivi { padding-bottom: 0; }
+  .ct--calcolo { padding-top: 0; }
+  #contatti { padding-bottom: 0; }
+  #contatti-scrivi { padding-top: 0; }
+  #contatti-scrivi .cx--wa { margin-top: var(--space-24); }
+}
+</style>
 </head>
 <body>
 
@@ -6507,7 +6729,12 @@ html.is-gated, html.is-gated body { overflow: hidden; }
           </ol>
         </div>
       </div>
+    </div>
+  </section>
 
+  <section class="how how--seguito" aria-label="Perché sceglierla bene">
+    <div class="how__grid-bg" aria-hidden="true"></div>
+    <div class="wide how__inner">
       <div class="how__why">
         <p class="how__why-title">Perché sceglierla bene</p>
         <h3 class="how__why-head">Design ed efficienza, <em>nella stessa fiamma.</em></h3>
@@ -6543,10 +6770,19 @@ html.is-gated, html.is-gated body { overflow: hidden; }
         </div>
       </header>
       <div class="filters-bar"><div class="filters" id="filters" role="group" aria-label="Filtra per combustibile"></div></div>
+      <div class="tiles-nav" id="tiles-nav" hidden>
+        <button class="round-btn tiles-nav__btn" type="button" data-dir="-1" aria-label="Modelli precedenti" aria-controls="tiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="round-btn tiles-nav__btn" type="button" data-dir="1" aria-label="Modelli successivi" aria-controls="tiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
       <div class="tiles" id="tiles" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="collection collection--seguito" aria-labelledby="concierge-title">
+    <div class="wide">
       <div class="concierge">
         <p class="eyebrow">Consulenza su misura</p>
-        <h3 class="concierge__title">Ogni casa ha <em>il suo fuoco.</em></h3>
+        <h3 class="concierge__title" id="concierge-title">Ogni casa ha <em>il suo fuoco.</em></h3>
         <p class="concierge__text">Raccontaci i tuoi spazi: ti aiutiamo a scegliere la stufa giusta e ti inviamo prezzo, disponibilità e incentivi.</p>
         <div class="concierge__ctas">
           <a class="cta-link" href="https://wa.me/393779620456?text=Buongiorno%2C%20vorrei%20una%20consulenza%20per%20scegliere%20una%20stufa." target="_blank" rel="noopener"><span>Richiedi una consulenza</span><i data-arrow></i></a>
@@ -6571,7 +6807,12 @@ html.is-gated, html.is-gated body { overflow: hidden; }
         <li><span class="ct__n">02</span><strong>Scegli</strong><span>una stufa certificata ad alta efficienza, come quelle della nostra collezione.</span></li>
         <li><span class="ct__n">03</span><strong>Ricevi</strong><span>l'incentivo dal GSE direttamente sul conto corrente.</span></li>
       </ol>
+    </div>
+  </section>
 
+  <section class="ct ct--calcolo" id="incentivi-calcolo" aria-label="Calcola il tuo incentivo">
+    <div class="ct__glow" aria-hidden="true"></div>
+    <div class="wide">
       <div class="ct__zone">
         <div class="ct__panel">
           <div class="ct__ask">
@@ -6655,7 +6896,13 @@ html.is-gated, html.is-gated body { overflow: hidden; }
           </ul>
           <p class="cx-card__foot">Orari showroom: lunedì–venerdì 8:00–13:00 e 14:30–19:00, sabato 8:00–13:00. Consegna e montaggio in tutta la Sicilia. Vuoi passare in showroom? Avvisaci prima: ti aspettiamo con quello che ti interessa.</p>
         </aside>
+      </div>
+    </div>
+  </section>
 
+  <section class="section contacts-dark contacts-wa" id="contatti-scrivi" data-theme="dark" aria-label="Scrivici su WhatsApp">
+    <div class="wide">
+      <div class="cx cx--wa">
         <!-- Scrivici su WhatsApp: scegli l'argomento con un tocco, vedi l'anteprima del messaggio e invialo -->
         <form class="cx-wa" id="composer" novalidate>
           <header class="cx-wa__head">
@@ -12294,6 +12541,21 @@ window.BRACCO_LEGAL = { privacy: {"title": "Informativa sul trattamento dei dati
     open(k === 'note-legali' ? 'note' : k);
   });
   route();
+})();
+</script>
+<script>
+/* Frecce per scorrere i modelli della collezione sul desktop */
+(function () {
+  var t = document.getElementById('tiles'), n = document.getElementById('tiles-nav');
+  if (!t || !n) return;
+  var b = n.querySelectorAll('button');
+  n.hidden = false;
+  function upd() { var max = t.scrollWidth - t.clientWidth - 2; b[0].disabled = t.scrollLeft <= 2; b[1].disabled = t.scrollLeft >= max; }
+  b.forEach(function (x) { x.addEventListener('click', function () { t.scrollBy({ left: (+x.getAttribute('data-dir')) * t.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  t.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  new MutationObserver(function () { t.scrollLeft = 0; upd(); }).observe(t, { childList: true });
+  upd();
 })();
 </script>
 </body>
