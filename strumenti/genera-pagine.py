@@ -104,7 +104,7 @@ PAGINE = [
 <li><strong>Termostufa (idro)</strong>: scalda l’acqua dell’impianto e quindi i termosifoni, come una caldaia. La Floriana Idro Crystal arriva a 556 m³ riscaldabili.</li>
 <li><strong>Slim</strong>: profondità ridotta per corridoi e ingressi. La Luisella 5.0 Maxi è profonda 29 cm.</li>
 </ul>
-<p>Se ti piace anche la fiamma della legna, guarda le stufe <a href="/stufe-a-legna/">combinate legna e pellet</a>: Margaret Petra e Borea Hybrid.</p>'''),
+<p>Se ti piace anche la fiamma della legna, guarda le stufe <a href="/stufe-a-legna/">combinate legna e pellet</a>: Margaret Petra e Borea Hybrid. Ancora indeciso? Leggi <a href="/pellet-o-legna/">pellet o legna: cosa conviene in montagna</a>.</p>'''),
   ],
   'schede_titolo': 'Le stufe a pellet in showroom',
   'schede_intro': 'Dati dalle schede ufficiali dei produttori. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
@@ -121,7 +121,7 @@ PAGINE = [
     ('Fate consegna e montaggio fuori dalle Madonie?', 'Sì: consegniamo e montiamo in tutta la Sicilia. Leggi come funziona nella pagina <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
     ('Quanto costa una stufa a pellet?', 'Sul sito non pubblichiamo prezzi perché dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità della stufa che ti interessa.'),
   ],
-  'correlati': ['potenza-stufa-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+  'correlati': ['potenza-stufa-pellet', 'pellet-o-legna', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'stufe-a-legna', 'menu': 'Stufe a legna',
@@ -150,13 +150,13 @@ PAGINE = [
             ('Verifichiamo l’incentivo', 'Se sostituisci un vecchio camino o una vecchia stufa controlliamo il Conto Termico 3.0.'),
             ('Consegna e montaggio', 'In tutta la Sicilia, dalle Madonie a Palermo.')],
   'faq': [
-    ('Meglio una stufa a legna o a pellet?', 'La legna dà la fiamma vera e sfrutta un combustibile che in montagna spesso hai già; il pellet si programma e si accende da solo. Se non vuoi scegliere, una stufa combinata come Margaret Petra o Borea Hybrid funziona con entrambi.'),
+    ('Meglio una stufa a legna o a pellet?', 'La legna dà la fiamma vera e sfrutta un combustibile che in montagna spesso hai già; il pellet si programma e si accende da solo. Se non vuoi scegliere, una stufa combinata come Margaret Petra o Borea Hybrid funziona con entrambi. Il confronto completo è nella guida <a href="/pellet-o-legna/">pellet o legna: cosa conviene in montagna</a>.'),
     ('Che legna posso usare?', 'Legna ben stagionata e della lunghezza giusta per il focolare: su Larissa e Margaret Petra la lunghezza massima è 33 cm. La legna umida scalda meno e sporca il vetro.'),
     ('Posso cucinare con la stufa a legna?', 'Con la Austroflamm Heidi Back 2.0 sì: ha uno scomparto di cottura sopra il focolare e un piano in Ceran che tiene in caldo.'),
     ('Una stufa a legna rientra nel Conto Termico 3.0?', 'Può rientrare se sostituisce un vecchio generatore e se il modello rispetta i requisiti richiesti per la biomassa. Lo verifichiamo modello per modello: vedi la pagina <a href="/conto-termico/">Conto Termico 3.0</a>.'),
     ('Quanto costa?', 'Non pubblichiamo prezzi online: dipendono da modello e installazione. Scrivici su WhatsApp e ti rispondiamo con prezzo e disponibilità.'),
   ],
-  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
+  'correlati': ['pellet-o-legna', 'potenza-stufa-pellet', 'stufe-a-pellet', 'conto-termico', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'piastrelle-pavimenti', 'menu': 'Piastrelle e pavimenti',
@@ -175,7 +175,7 @@ PAGINE = [
 <li><strong>La finitura</strong>: per terrazze e scale esterne serve una superficie antiscivolo.</li>
 <li><strong>Pavimento e parete insieme</strong>: molte collezioni hanno rivestimenti e decori coordinati, come i decori Foliage, Motive e Cube di La Fenice Touch.</li>
 </ul>
-<p>Se cerchi il calore del legno guarda anche il <a href="/parquet/">parquet</a>; per il bagno completo vai su <a href="/arredo-bagno/">arredo bagno</a>.</p>'''),
+<p>Se cerchi il calore del legno guarda anche il <a href="/parquet/">parquet</a>; per il bagno completo vai su <a href="/arredo-bagno/">arredo bagno</a>. Vuoi solo rinnovare la doccia senza togliere le piastrelle? Leggi <a href="/doccia-senza-demolire/">rifare la doccia senza demolire</a>.</p>'''),
   ],
   'marchi': ['Florim', 'ABK', 'Flaviker', 'Gardenia Orchidea', 'Impronta', 'Sintesi', 'Tuscania', 'La Fenice', 'Marca Corona'],
   'schede_titolo': 'Alcune collezioni in showroom',
@@ -199,7 +199,7 @@ PAGINE = [
     ('Posso vedere i campioni prima di decidere?', 'Sì, nello showroom di Petralia Soprana. Avvisaci prima su WhatsApp e ti prepariamo le collezioni che ti interessano.'),
     ('Quanto materiale devo ordinare?', 'Lo calcoliamo noi sulle tue misure, tenendo conto di formato e posa. Mandaci le misure delle stanze.'),
   ],
-  'correlati': ['parquet', 'arredo-bagno', 'porte', 'showroom-petralia-soprana'],
+  'correlati': ['parquet', 'arredo-bagno', 'doccia-senza-demolire', 'porte', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'parquet', 'menu': 'Parquet',
@@ -214,14 +214,19 @@ PAGINE = [
 <p><strong>Il parquet</strong> è legno vero: rovere, noce, teak, con la sua venatura e il suo calore. Si sceglie per essenza, formato (plancia o spina) e finitura.</p>
 <p><strong>L’SPC Flow</strong> ha l’aspetto del legno ma è resistente all’acqua e agli urti. Si posa flottante con incastro a click, anche sopra il pavimento che hai già: è la strada più rapida per rinnovare casa senza demolire. Flow 40 ha spessore 5 mm con materassino incorporato; Flow 55 è la versione più robusta e silenziosa, anche in effetto cemento.</p>
 <p>Per bagni e zone molto umide valuta anche il <a href="/piastrelle-pavimenti/">gres effetto legno</a>.</p>'''),
+    ('Plancia o spina?', '''
+<p><strong>La plancia</strong> è la tavola lunga posata in fila: allunga la stanza e fa risaltare la venatura, dal rovere grezzo di Woodco Ground al piallato a mano di Kalika. <strong>La spina</strong> dà un disegno e un ritmo al pavimento: Woodco Her è la spina italiana in rovere europeo, Woodco Star la spina a 45°, quella dei palazzi storici. Se ami la spina ma ti serve un pavimento resistente all’acqua, c’è Flow Spina in SPC.</p>'''),
   ],
   'marchi': ['Woodco', 'Flow'],
   'schede_titolo': 'Collezioni in showroom',
-  'schede_intro': 'Una selezione delle collezioni Woodco e Flow.',
+  'schede_intro': 'Le collezioni Woodco e Flow che trovi in showroom.',
   'schede': [
     scheda('assets/img/casa/prod/wc-dream-amb.webp', 'Woodco', 'Dream', 'La collezione più ampia: rovere, noce, teak e olmo in tante tonalità.', 'Rovere, noce, teak'),
     scheda('assets/img/casa/prod/wc-kalika-amb.webp', 'Woodco', 'Kalika', 'Rovere piallato a mano e spazzolato, finitura oliata: caldo e vellutato al tatto.', 'Rovere piallato a mano'),
     scheda('assets/img/casa/prod/wc-sense-amb.webp', 'Woodco', 'Sense', 'Parquet sottile in rovere europeo, opaco e dai toni naturali: ideale nelle ristrutturazioni.', 'Rovere europeo'),
+    scheda('assets/img/casa/prod/wc-ground-amb.webp', 'Woodco', 'Ground', 'Rovere naturale dall’effetto grezzo, con nodi e spaccature in vista: materico e autentico.', 'Rovere effetto grezzo'),
+    scheda('assets/img/casa/prod/wc-her-amb.webp', 'Woodco', 'Her', 'La spina italiana in rovere europeo, in più colori: un disegno classico che dà ritmo alla stanza.', 'Spina italiana'),
+    scheda('assets/img/casa/prod/wc-star-amb.webp', 'Woodco', 'Star', 'Rovere a spina 45° con nodi autentici e finitura opaca: il parquet dei palazzi storici, in chiave contemporanea.', 'Spina ungherese'),
     scheda('assets/img/casa/prod/flow-40-amb.webp', 'Flow', 'Flow 40', 'SPC effetto rovere, resistente all’acqua, posa a click, 5 mm con materassino incorporato.', 'SPC effetto legno'),
     scheda('assets/img/casa/prod/flow-55-amb.webp', 'Flow', 'Flow 55', 'La versione più robusta e silenziosa, plance lunghe effetto legno ed effetto cemento.', 'SPC effetto legno'),
     scheda('assets/img/casa/prod/flow-spina-amb.webp', 'Flow', 'Flow Spina', 'La spina di pesce classica in SPC impermeabile.', 'SPC a spina di pesce'),
@@ -229,6 +234,7 @@ PAGINE = [
   'faq': [
     ('Si può posare il parquet sopra le vecchie piastrelle?', 'I pavimenti SPC Flow sì: si posano flottanti a click anche sopra il pavimento esistente. Per il parquet in legno dipende dal fondo: mandaci una foto e ne parliamo.'),
     ('L’SPC teme l’acqua?', 'No, l’SPC Flow è resistente all’acqua e agli urti. Resta comunque un pavimento da interni.'),
+    ('Che differenza c’è tra spina italiana e spina ungherese?', 'Nella spina italiana, come Woodco Her, i listelli hanno le teste dritte e si incastrano ad angolo retto. Nella spina ungherese, come Woodco Star, le teste sono tagliate a 45° e formano una punta continua. In showroom le vedi una accanto all’altra.'),
     ('Posso vedere le essenze dal vivo?', 'Sì, nello showroom di Petralia Soprana. Avvisaci su WhatsApp e ti prepariamo i campioni.'),
     ('Quanto costa al metro quadro?', 'Non pubblichiamo prezzi: dipendono da essenza, formato e posa. Scrivici le misure e ti mandiamo il preventivo.'),
   ],
@@ -287,7 +293,7 @@ PAGINE = [
     ('Rubinetteria', '''
 <p>Nove collezioni, dall’acciaio di tutti i giorni alle icone del design italiano. <strong>Gessi</strong>: Rettangolo, Anello e Gessi316, in acciaio inox AISI 316L. <strong>Ritmonio</strong>: Diametro35, disegnata da Davide Vercelli, Haptic, Tip e Taormina. <strong>Vema</strong>: le linee Steel in acciaio inox e Brass in ottone cromato, prodotte a Gozzano.</p>'''),
     ('Doccia', '''
-<p>Box doccia <strong>Samo</strong> e <strong>GME</strong>, dalla nicchia al walk-in senza porte. Piatti doccia <strong>Duplach</strong> a filo pavimento, tagliabili su misura e in diciotto colori, con pannelli coordinati che si posano anche sopra le vecchie piastrelle, senza demolire.</p>
+<p>Box doccia <strong>Samo</strong> e <strong>GME</strong>, dalla nicchia al walk-in senza porte. Piatti doccia <strong>Duplach</strong> a filo pavimento, tagliabili su misura e in diciotto colori, con pannelli coordinati che si posano anche sopra le vecchie piastrelle, senza demolire. Come capire se si può fare nel tuo bagno lo spieghiamo nella guida <a href="/doccia-senza-demolire/">rifare la doccia senza demolire</a>.</p>
 <p>Sanitari sospesi o a terra di Ceramica Catalano, Alice Ceramica, Ceramica Globo e RAK Ceramics completano il bagno, insieme ai lavabi Karag in acciaio e in pietra naturale lavorata a mano. Per pavimento e pareti vedi <a href="/piastrelle-pavimenti/">piastrelle e rivestimenti</a>.</p>'''),
   ],
   'marchi': ['Treesse', 'Gessi', 'Ritmonio', 'Vema', 'Samo', 'GME', 'Duplach', 'Ceramica Catalano', 'Alice Ceramica', 'Ceramica Globo', 'RAK Ceramics', 'Karag'],
@@ -302,12 +308,12 @@ PAGINE = [
     scheda('assets/img/casa/prod/ali-form-amb.webp', 'Alice Ceramica', 'Form', 'Vaso e bidet sospesi dalle forme morbide e avvolgenti, facili da pulire.', 'Sanitari sospesi'),
   ],
   'faq': [
-    ('Posso rifare la doccia senza demolire?', 'Spesso sì: i pannelli Duplach si posano anche sopra le vecchie piastrelle e i piatti doccia si tagliano su misura. Mandaci una foto della doccia che hai.'),
+    ('Posso rifare la doccia senza demolire?', 'Spesso sì: i pannelli Duplach si posano anche sopra le vecchie piastrelle e i piatti doccia si tagliano su misura. Leggi la guida <a href="/doccia-senza-demolire/">rifare la doccia senza demolire</a> o mandaci una foto della doccia che hai.'),
     ('Avete vasche da centro stanza?', 'Sì, le vasche freestanding Treesse, come Alma, Camelia, Inka, Eos, Cross e Viva, anche bicolore.'),
     ('Posso provare il bagno prima di comprarlo?', 'Sulla home del sito c’è il Render del bagno, un simulatore 3D sulle tue misure con i nostri prodotti. In showroom vedi tutto dal vivo.'),
     ('Consegnate fuori provincia?', 'Sì, in tutta la Sicilia. Vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
   ],
-  'correlati': ['piastrelle-pavimenti', 'minipiscine', 'porte', 'showroom-petralia-soprana'],
+  'correlati': ['doccia-senza-demolire', 'piastrelle-pavimenti', 'minipiscine', 'porte', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'minipiscine', 'menu': 'Minipiscine',
@@ -371,7 +377,7 @@ PAGINE = [
     ('Quanto posso ricevere a Petralia Soprana?', 'Dipende dalla stufa e dalla zona climatica: Petralia Soprana è in zona E. Sulla home trovi il calcolo indicativo; per la stufa che scegli ti rispondiamo su WhatsApp.'),
     ('Il Conto Termico vale anche per le stufe a legna?', 'Sì, se la stufa sostituisce un vecchio generatore e rispetta i requisiti per la biomassa. Lo verifichiamo modello per modello.'),
   ],
-  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
+  'correlati': ['potenza-stufa-pellet', 'pellet-o-legna', 'stufe-a-pellet', 'stufe-a-legna', 'showroom-petralia-soprana', 'consegna-montaggio-sicilia'],
  },
  {
   'slug': 'potenza-stufa-pellet', 'menu': 'Che potenza di stufa', 'articolo': True, 'pubblicata': '2026-12-07',
@@ -441,7 +447,159 @@ PAGINE = [
     ('Una stufa a pellet può scaldare tutta la casa?', 'Una stufa ventilata scalda bene la stanza dove si trova e quelle aperte vicino. Per portare il calore in un’altra stanza serve una stufa canalizzata; per tutta la casa con i termosifoni una termostufa, come la Floriana Idro Crystal.'),
     ('Venite a vedere la casa prima di consigliare la stufa?', 'Scrivici su WhatsApp con misure e foto: ti diciamo subito se servono altre verifiche e come procedere. Consegniamo e montiamo in tutta la Sicilia.'),
   ],
-  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
+  'correlati': ['stufe-a-pellet', 'stufe-a-legna', 'pellet-o-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
+ },
+ {
+  'slug': 'pellet-o-legna', 'menu': 'Pellet o legna?', 'articolo': True, 'pubblicata': '2026-12-14',
+  'title': 'Stufa a pellet o a legna: cosa conviene in montagna | BraccoBrand',
+  'desc': 'Pellet, legna o stufa combinata? Corrente, autonomia, scorte, canna fumaria e Conto Termico spiegati per le case delle Madonie, con i dati dei modelli in showroom.',
+  'kick': 'Guida · Stufe', 'h1': 'Pellet o legna: <em>cosa conviene in montagna.</em>',
+  'lead': 'Il pellet conviene se vuoi una casa calda senza pensarci: si programma, si accende da solo e va caricato ogni uno o due giorni. La legna conviene se ce l’hai già, hai spazio per farla seccare e vuoi un fuoco che bruci anche quando manca la corrente. Se ti servono tutte e due le cose, c’è la stufa combinata. Qui sotto ti spieghiamo come scegliere, con i dati dei modelli che puoi vedere accesi nel nostro showroom di Petralia Soprana.',
+  'img': ('assets/img/margaret.webp', 'assets/img/margaret-hd.webp', 'Stufa combinata pellet e legna La Nordica-Extraflame Margaret Petra in acciaio e pietra naturale'),
+  'wa': 'Buongiorno, sto decidendo tra una stufa a pellet e una a legna. Vi racconto la mia casa.',
+  'sezioni': [
+    ('Le cinque domande che decidono', '''
+<p>Prima del modello, rispondi a queste domande. Spesso la scelta si fa da sola.</p>
+<ol>
+<li><strong>Hai la legna?</strong> Se hai un terreno, un bosco o un fornitore di fiducia in paese, la legna è il combustibile più vicino a casa. Se la dovresti comprare un po’ alla volta e non hai dove tenerla, il pellet è più semplice.</li>
+<li><strong>Chi accende e chi carica?</strong> La stufa a pellet si programma: la trovi accesa quando torni o quando ti svegli. Quella a legna va accesa e caricata a mano, più volte al giorno.</li>
+<li><strong>D’inverno salta la corrente?</strong> La stufa a pellet ha bisogno dell’elettricità per accendersi, portare il pellet nel braciere e far girare il ventilatore: senza corrente si ferma. La legna brucia anche al buio.</li>
+<li><strong>Quanto spazio hai per le scorte?</strong> Il pellet si tiene in sacchi chiusi in un locale asciutto. La legna chiede una legnaia coperta e arieggiata, e va tagliata prima di un anno o due.</li>
+<li><strong>Cosa vuoi scaldare?</strong> Una zona giorno, anche una stanza accanto o tutta la casa con i termosifoni: per le ultime due il pellet offre più soluzioni (stufe canalizzate e termostufe).</li>
+</ol>'''),
+    ('Pellet e legna a confronto', '''
+<div class="tab-scroll"><table class="tab tab--testo">
+<thead><tr><th scope="col"></th><th scope="col">Pellet</th><th scope="col">Legna</th></tr></thead>
+<tbody>
+<tr><th scope="row">Accensione</th><td>Automatica, anche a orario o dal telefono sui modelli con WiFi</td><td>A mano</td></tr>
+<tr><th scope="row">Carico</th><td>Un serbatoio per molte ore</td><td>Qualche ciocco alla volta</td></tr>
+<tr><th scope="row">Senza corrente</th><td>Si ferma</td><td>Continua a bruciare</td></tr>
+<tr><th scope="row">Scorte</th><td>Sacchi in un locale asciutto</td><td>Legnaia coperta, legna da stagionare</td></tr>
+<tr><th scope="row">Calore</th><td>Costante e regolabile al grado</td><td>Fiamma viva; ghisa e pietra lo restituiscono a lungo</td></tr>
+<tr><th scope="row">Più stanze</th><td>Sì, con stufe canalizzate o termostufe</td><td>Soprattutto la stanza dove si trova e quelle aperte vicino</td></tr>
+<tr><th scope="row">Pulizia</th><td>Braciere da svuotare spesso, poca cenere</td><td>Più cenere da togliere</td></tr>
+</tbody></table></div>
+<p>In entrambi i casi la canna fumaria e la stufa vanno pulite e controllate ogni anno da un tecnico.</p>'''),
+    ('Quanto dura un pieno di pellet', '''
+<p>È la domanda di chi passa dalla legna al pellet. Basta dividere il serbatoio per il consumo orario della scheda ufficiale: al minimo la stufa consuma poco e il pieno dura di più, al massimo dura meno.</p>
+<div class="tab-scroll"><table class="tab">
+<thead><tr><th scope="col">Modello</th><th scope="col">Serbatoio</th><th scope="col">Consumo</th><th scope="col">Un pieno dura circa</th></tr></thead>
+<tbody>
+<tr><th scope="row">Luisella 5.0 Maxi</th><td>10 kg</td><td>0,6–1,6 kg/h</td><td>da 6 a 16 ore</td></tr>
+<tr><th scope="row">Ketty 5.0</th><td>15 kg</td><td>0,6–1,4 kg/h</td><td>da 10 a 25 ore</td></tr>
+<tr><th scope="row">Angelica Evo · Klaudia Plus AD Evo</th><td>15 kg</td><td>0,7–1,8 kg/h</td><td>da 8 a 21 ore</td></tr>
+<tr><th scope="row">Margaret Petra (pellet e legna)</th><td>30 kg</td><td>0,8–2,3 kg/h</td><td>da 13 a 37 ore</td></tr>
+<tr><th scope="row">Floriana Idro Crystal (termostufa)</th><td>27 kg</td><td>1,3–4,3 kg/h</td><td>da 6 a 20 ore</td></tr>
+</tbody></table></div>
+<p>Serbatoio e consumi dalle schede ufficiali; le ore sono il nostro calcolo, arrotondato. Per capire che potenza ti serve leggi la guida <a href="/potenza-stufa-pellet/">che potenza di stufa a pellet ti serve</a>.</p>'''),
+    ('Se scegli la legna', '''
+<p>Una stufa a legna moderna non è il camino di una volta: <strong>brucia anche i gas del legno</strong>, quindi fa più calore con meno legna, meno fumo e meno cenere. Ma rende bene solo con la legna giusta:</p>
+<ul>
+<li><strong>Secca</strong>: tagliata, spaccata e lasciata seccare al riparo, di solito almeno un anno o due. La legna umida scalda poco, sporca il vetro e la canna fumaria.</li>
+<li><strong>Della misura giusta</strong>: sulla Larissa e sulla Margaret Petra i ciocchi entrano fino a 33 cm.</li>
+<li><strong>A portata di mano</strong>: tieni vicino alla stufa la scorta di un giorno o due, il resto in legnaia.</li>
+</ul>
+<p>Ghisa, pietra e refrattari accumulano calore e lo restituiscono anche quando la fiamma si abbassa. Con la Austroflamm Heidi Back 2.0, sopra il fuoco c’è anche uno scomparto per cucinare. Tutti i modelli sono nella pagina <a href="/stufe-a-legna/">stufe a legna</a>.</p>'''),
+    ('Se scegli il pellet', '''
+<ul>
+<li><strong>Usa pellet certificato</strong>, asciutto e sempre dello stesso tipo: il pellet scadente fa più cenere e sporca il braciere.</li>
+<li><strong>Pensa alla corrente</strong>: serve una presa vicino alla stufa. Se nella tua zona d’inverno la luce salta spesso, parliamone prima: ti diciamo cosa succede alla stufa e quali soluzioni ci sono.</li>
+<li><strong>Scegli come portare il calore</strong>: ventilata per una zona giorno, canalizzata come la Klaudia Plus AD Evo per una stanza in più (condotto fino a 8 metri), termostufa come la Floriana Idro Crystal per i termosifoni.</li>
+</ul>
+<p>Tutti i modelli e i dati sono nella pagina <a href="/stufe-a-pellet/">stufe a pellet</a>.</p>'''),
+    ('Non vuoi scegliere? La stufa combinata', '''
+<p>Le stufe combinate bruciano <strong>sia pellet sia legna</strong>. Le scelgono spesso le famiglie di montagna: pellet quando sei fuori casa o di notte, legna quando ce l’hai e vuoi la fiamma vera, e un fuoco possibile anche quando manca la corrente.</p>
+<ul>
+<li><strong>La Nordica-Extraflame Margaret Petra</strong>: acciaio e pietra naturale, a pellet 3,0–10,0 kW, a legna 6,0–10,1 kW, 287 m³ di volume riscaldabile, serbatoio da 30 kg.</li>
+<li><strong>Dielle Borea Hybrid 10 kW</strong>: legna e pellet, ventilazione forzata escludibile.</li>
+</ul>
+<p>Le trovi tutte e due in showroom a <a href="/showroom-petralia-soprana/">Petralia Soprana</a>.</p>'''),
+    ('Canna fumaria e Conto Termico', '''
+<p><strong>Canna fumaria.</strong> Se passi dalla legna al pellet, o il contrario, la canna che hai già non va sempre bene così com’è: diametro, tiraggio e stato vanno controllati. Mandaci due foto di dove passa e del tetto: ti diciamo se si può usare. Consegna e montaggio li facciamo noi in tutta la Sicilia: vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.</p>
+<p><strong>Conto Termico 3.0.</strong> L’incentivo del GSE riguarda le stufe a biomassa, quindi sia pellet sia legna, quando sostituiscono un vecchio camino, stufa o caldaia e il modello ha i requisiti richiesti. Lo verifichiamo modello per modello: leggi la pagina <a href="/conto-termico/">Conto Termico 3.0</a>.</p>'''),
+  ],
+  'schede_titolo': 'Pellet, legna o tutte e due: i modelli in showroom',
+  'schede_intro': 'Dati dalle schede ufficiali dei produttori. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
+  'schede': [scheda_stufa(k) for k in ['margaret', 'borea', 'larissa', 'heidi', 'angelica', 'klaudia']],
+  'faq': [
+    ('La stufa a pellet funziona senza corrente?', 'No: per accendersi, caricare il pellet nel braciere e far girare il ventilatore ha bisogno dell’elettricità, e se la luce salta si ferma. Se nella tua zona capita spesso, valuta una stufa a legna o una combinata pellet e legna, oppure parlane con noi prima di scegliere.'),
+    ('Ogni quanto si carica una stufa a pellet?', 'Dipende dal serbatoio e da quanto la tieni alta. Con i dati delle schede ufficiali, un pieno della Ketty 5.0 (15 kg) dura da circa 10 a 25 ore; quello della Margaret Petra (30 kg) da circa 13 a 37 ore.'),
+    ('Posso usare la canna fumaria della vecchia stufa a legna per una a pellet?', 'A volte sì, a volte va adattata o rifatta: dipende da diametro, tiraggio e stato della canna. Mandaci due foto su WhatsApp e ti diciamo come procedere.'),
+    ('Che legna serve per una stufa a legna moderna?', 'Legna ben secca, stagionata al riparo, e della lunghezza giusta per il focolare: sulla Larissa e sulla Margaret Petra fino a 33 cm. La legna umida scalda meno e sporca vetro e canna fumaria.'),
+    ('Il Conto Termico vale sia per il pellet sia per la legna?', 'Sì, riguarda le stufe a biomassa, se sostituiscono un vecchio generatore e se il modello ha i requisiti richiesti. Lo verifichiamo con te per il modello che scegli.'),
+    ('Quanto costa una stufa a pellet o a legna?', 'Non pubblichiamo prezzi online: dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità.'),
+  ],
+  'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
+ },
+ {
+  'slug': 'doccia-senza-demolire', 'menu': 'Doccia senza demolire', 'articolo': True, 'pubblicata': '2026-12-21',
+  'title': 'Rifare la doccia senza demolire: pannelli e piatti su misura | BraccoBrand',
+  'desc': 'Pannelli Duplach sopra le vecchie piastrelle, piatto doccia tagliato su misura e box nuovo: quando si può rifare la doccia senza demolire e quando no. Showroom a Petralia Soprana.',
+  'kick': 'Guida · Bagno', 'h1': 'Rifare la doccia <em>senza demolire.</em>',
+  'lead': 'Spesso si può: le pareti si rivestono con pannelli Duplach posati sopra le vecchie piastrelle, il piatto si cambia con uno tagliato sulla misura esatta del tuo spazio e il box si sceglie su misura. Non si può, o non subito, quando c’è acqua che passa dove non dovrebbe. Qui ti spieghiamo come capirlo e come scegliere, con i prodotti che trovi nel nostro showroom di Petralia Soprana.',
+  'img': ('assets/img/casa/prod/dup-pan-pietra-amb.webp', 'assets/img/casa/prod/dup-pan-pietra-amb4k.webp', 'Doccia con pannelli Duplach effetto pietra grigio e piatto doccia coordinato nello stesso colore'),
+  'wa': 'Buongiorno, vorrei rifare la doccia senza demolire. Vi mando foto e misure.',
+  'sezioni': [
+    ('Si può fare nel tuo bagno? Le quattro verifiche', '''
+<p>Prima di scegliere colori e finiture, guarda la doccia che hai. Se tutte e quattro le risposte sono «sì», rifarla senza demolire è quasi sempre la strada giusta.</p>
+<ol>
+<li><strong>Le piastrelle sono ben attaccate?</strong> Battile piano con le nocche: se qualcuna suona vuota, si muove o è crepata, va sistemata prima. I pannelli si posano sopra le piastrelle, ma il fondo deve essere solido e piano.</li>
+<li><strong>Non ci sono infiltrazioni?</strong> Macchie di umidità sulla parete dietro la doccia, sul soffitto del piano di sotto o sul pavimento accanto al piatto vogliono dire che l’acqua passa. Prima si trova e si ripara la perdita, poi si riveste.</li>
+<li><strong>Lo scarico resta dov’è?</strong> Se va bene la posizione attuale dello scarico, scegli un piatto che la rispetti (vedi sotto). Spostarlo vuol dire quasi sempre aprire il pavimento.</li>
+<li><strong>Rubinetti e tubi funzionano?</strong> Se il miscelatore a incasso va cambiato o i tubi sono vecchi, conviene farlo adesso, prima di chiudere le pareti con i pannelli.</li>
+</ol>
+<p>Non sei sicuro? Mandaci su WhatsApp due foto della doccia, una da lontano e una da vicino sulle fughe e sul piatto: ti diciamo noi come procedere.</p>'''),
+    ('Le pareti: pannelli al posto delle piastrelle', '''
+<p>I pannelli <strong>Duplach</strong> rivestono le pareti della doccia <strong>senza fughe</strong>: niente righe nere da pulire, una superficie continua dal piatto in su. Si posano anche <strong>sopra le vecchie piastrelle</strong>, quindi niente martello, niente calcinacci, niente polvere in casa.</p>
+<ul>
+<li><strong>Tinta unita</strong>: lisci, negli stessi diciotto colori dei piatti doccia, dal bianco all’antracite, dal terracotta all’oliva.</li>
+<li><strong>Effetto pietra e ardesia</strong>: la stessa superficie materica del piatto, anche in parete, per una doccia uniforme dal pavimento al soffitto.</li>
+<li><strong>3D Designs</strong>: stampati con marmi venati, legni, terrazzo, cemento e decori, per una parete che diventa il punto forte del bagno.</li>
+</ul>
+<p>I pannelli lisci, pietra e ardesia arrivano fino a <strong>120 × 240 cm</strong> con uno spessore di <strong>4 mm</strong>: in una doccia normale bastano poche lastre, con pochissime giunzioni.</p>'''),
+    ('Il piatto: sceglilo partendo dallo scarico', '''
+<p>Il vecchio piatto va tolto, ma il nuovo piatto Duplach <strong>si taglia su misura</strong>: si adatta allo spazio che hai, invece di costringerti ad allargarlo o a riempire i buchi. Il modo più semplice per scegliere è partire da dove si trova oggi lo scarico.</p>
+<div class="tab-scroll"><table class="tab tab--testo">
+<thead><tr><th scope="col">Il tuo scarico è…</th><th scope="col">Guarda</th><th scope="col">Com’è</th></tr></thead>
+<tbody>
+<tr><th scope="row">In un angolo</th><td>Stone Mio</td><td>Piatto a filo pavimento con lo scarico decentrato in un angolo</td></tr>
+<tr><th scope="row">Al centro</th><td>Stone Sorty</td><td>Il più essenziale, scarico centrale, antiscivolo</td></tr>
+<tr><th scope="row">Su un lato</th><td>Stone Smart · Stone Zeus</td><td>Canalina lineare sul lato; nella Zeus è coperta, nella stessa finitura del piatto</td></tr>
+<tr><th scope="row">Non conta, conta l’effetto</th><td>Stone Plus · Stone 3D</td><td>Plus: superficie ardesia, 3 cm di spessore. 3D: stampa effetto legno, marmo o cemento, oltre 100 decori</td></tr>
+</tbody></table></div>
+<p>I piatti Duplach si fanno in diciotto colori, gli stessi dei pannelli: puoi averli <strong>nello stesso colore delle pareti</strong>, per una doccia tutta coordinata. Quale modello va bene per il tuo scarico te lo confermiamo noi dalle foto.</p>'''),
+    ('Il box: nuovo, anche su misura', '''
+<p>Con pareti e piatto nuovi, il vecchio box di solito stona. In showroom trovi i box doccia <strong>Samo</strong> e <strong>GME</strong>:</p>
+<ul>
+<li><strong>Doccia in nicchia</strong>: porta scorrevole come la GME Temple, cristallo temperato da 6 mm su binario in acciaio.</li>
+<li><strong>Doccia ad angolo</strong>: Samo Europa, a nicchia, ad angolo o semicircolare, con porte scorrevoli, a battente o a soffietto.</li>
+<li><strong>Misure particolari</strong>: Samo Polaris Super, cristallo da 8 mm e cerniere a scomparsa, realizzabile anche su misura.</li>
+<li><strong>Senza porte</strong>: le pareti walk-in Samo Open o GME Screen Black Chess, con la griglia nera in stile industriale.</li>
+</ul>
+<p>Rubinetteria e soffioni sono nella pagina <a href="/arredo-bagno/">arredo bagno</a>.</p>'''),
+    ('Come lavoriamo', '''
+<p>Si parte da WhatsApp: ci mandi foto e misure della doccia, ti diciamo se si può fare senza demolire e cosa serve. Poi scegli in showroom, dal vivo, colori, superfici e box, mettendo uno accanto all’altro i campioni di pannello e piatto. Consegna e montaggio li facciamo noi, nelle Madonie e in tutta la Sicilia: vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.</p>
+<p>Se invece il bagno va rifatto da capo, partiamo dal pavimento: guarda <a href="/piastrelle-pavimenti/">piastrelle e pavimenti</a>.</p>'''),
+  ],
+  'schede_titolo': 'Pannelli e piatti Duplach in showroom',
+  'schede_intro': 'Foto ufficiali Duplach. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
+  'schede': [
+    scheda('assets/img/casa/prod/dup-pan-liso-amb.webp', 'Duplach', 'Pannelli tinta unita', 'Da posare anche sopra le vecchie piastrelle: niente fughe, colori coordinati al piatto.', 'Rivestimento doccia', specs=[('Formato', 'fino a 120 × 240 cm'), ('Spessore', '4 mm')], land=False),
+    scheda('assets/img/casa/prod/dup-pan-pietra-amb.webp', 'Duplach', 'Pannelli pietra', 'La texture ardesia o pietra del piatto, anche in parete.', 'Effetto ardesia e pietra', specs=[('Formato', 'fino a 120 × 240 cm'), ('Spessore', '4 mm')], land=False),
+    scheda('assets/img/casa/prod/dup-pan-3d-amb.webp', 'Duplach', 'Pannelli 3D Designs', 'Marmi venati, legni e decori stampati: una parete scenografica, senza demolire.', 'Effetto marmo e decori', land=False),
+    scheda('assets/img/casa/prod/dup-mio-amb.webp', 'Duplach', 'Stone Mio', 'Piatto a filo pavimento con lo scarico decentrato in un angolo.', 'Scarico in angolo', specs=[('Taglio', 'su misura'), ('Colori', '18')], land=False),
+    scheda('assets/img/casa/prod/dup-plus-amb.webp', 'Duplach', 'Stone Plus', 'Superficie ardesia, antiscivolo e antibatterica, anche in colori intensi.', 'Effetto ardesia', specs=[('Spessore', '3 cm'), ('Colori', '18')], land=False),
+    scheda('assets/img/casa/prod/dup-smart-amb.webp', 'Duplach', 'Stone Smart', 'Lo scarico diventa una canalina lineare sul lato, facile da pulire.', 'Canalina laterale', specs=[('Spessore', '3 cm'), ('Colori', '18')], land=False),
+  ],
+  'faq': [
+    ('Si possono mettere i pannelli sopra le vecchie piastrelle?', 'Sì, i pannelli Duplach si posano anche sopra le piastrelle esistenti, purché siano ben attaccate e la parete non abbia infiltrazioni. Mandaci una foto e lo verifichiamo.'),
+    ('Devo cambiare anche il piatto doccia?', 'Non sempre, ma se il piatto è rovinato, ingiallito o perde conviene farlo insieme alle pareti: il piatto Duplach si taglia su misura e si abbina nello stesso colore dei pannelli.'),
+    ('Il piatto nuovo deve avere le stesse misure del vecchio?', 'No: i piatti Duplach si tagliano su misura, quindi si adattano allo spazio che hai. Conviene invece rispettare la posizione dello scarico: per questo ci sono modelli con scarico in angolo, al centro o con canalina sul lato.'),
+    ('I pannelli hanno le fughe?', 'No, sono lastre fino a 120 × 240 cm: in una doccia normale ne bastano poche, con pochissime giunzioni e niente fughe da pulire.'),
+    ('Fate anche il montaggio?', 'Sì, consegniamo e montiamo nelle Madonie e in tutta la Sicilia, partendo dallo showroom di Petralia Soprana.'),
+    ('Quanto costa rifare la doccia senza demolire?', 'Non pubblichiamo prezzi online: dipendono da misure, modelli e lavoro da fare. Mandaci foto e misure su WhatsApp e ti prepariamo il preventivo.'),
+  ],
+  'correlati': ['arredo-bagno', 'piastrelle-pavimenti', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'consegna-montaggio-sicilia', 'menu': 'Consegna e montaggio',
