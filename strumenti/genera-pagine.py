@@ -175,7 +175,7 @@ PAGINE = [
 <li><strong>La finitura</strong>: per terrazze e scale esterne serve una superficie antiscivolo.</li>
 <li><strong>Pavimento e parete insieme</strong>: molte collezioni hanno rivestimenti e decori coordinati, come i decori Foliage, Motive e Cube di La Fenice Touch.</li>
 </ul>
-<p>Se cerchi il calore del legno guarda anche il <a href="/parquet/">parquet</a>; per il bagno completo vai su <a href="/arredo-bagno/">arredo bagno</a>.</p>'''),
+<p>Se cerchi il calore del legno guarda anche il <a href="/parquet/">parquet</a>; per il bagno completo vai su <a href="/arredo-bagno/">arredo bagno</a>. Vuoi solo rinnovare la doccia senza togliere le piastrelle? Leggi <a href="/doccia-senza-demolire/">rifare la doccia senza demolire</a>.</p>'''),
   ],
   'marchi': ['Florim', 'ABK', 'Flaviker', 'Gardenia Orchidea', 'Impronta', 'Sintesi', 'Tuscania', 'La Fenice', 'Marca Corona'],
   'schede_titolo': 'Alcune collezioni in showroom',
@@ -199,7 +199,7 @@ PAGINE = [
     ('Posso vedere i campioni prima di decidere?', 'Sì, nello showroom di Petralia Soprana. Avvisaci prima su WhatsApp e ti prepariamo le collezioni che ti interessano.'),
     ('Quanto materiale devo ordinare?', 'Lo calcoliamo noi sulle tue misure, tenendo conto di formato e posa. Mandaci le misure delle stanze.'),
   ],
-  'correlati': ['parquet', 'arredo-bagno', 'porte', 'showroom-petralia-soprana'],
+  'correlati': ['parquet', 'arredo-bagno', 'doccia-senza-demolire', 'porte', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'parquet', 'menu': 'Parquet',
@@ -214,14 +214,19 @@ PAGINE = [
 <p><strong>Il parquet</strong> è legno vero: rovere, noce, teak, con la sua venatura e il suo calore. Si sceglie per essenza, formato (plancia o spina) e finitura.</p>
 <p><strong>L’SPC Flow</strong> ha l’aspetto del legno ma è resistente all’acqua e agli urti. Si posa flottante con incastro a click, anche sopra il pavimento che hai già: è la strada più rapida per rinnovare casa senza demolire. Flow 40 ha spessore 5 mm con materassino incorporato; Flow 55 è la versione più robusta e silenziosa, anche in effetto cemento.</p>
 <p>Per bagni e zone molto umide valuta anche il <a href="/piastrelle-pavimenti/">gres effetto legno</a>.</p>'''),
+    ('Plancia o spina?', '''
+<p><strong>La plancia</strong> è la tavola lunga posata in fila: allunga la stanza e fa risaltare la venatura, dal rovere grezzo di Woodco Ground al piallato a mano di Kalika. <strong>La spina</strong> dà un disegno e un ritmo al pavimento: Woodco Her è la spina italiana in rovere europeo, Woodco Star la spina a 45°, quella dei palazzi storici. Se ami la spina ma ti serve un pavimento resistente all’acqua, c’è Flow Spina in SPC.</p>'''),
   ],
   'marchi': ['Woodco', 'Flow'],
   'schede_titolo': 'Collezioni in showroom',
-  'schede_intro': 'Una selezione delle collezioni Woodco e Flow.',
+  'schede_intro': 'Le collezioni Woodco e Flow che trovi in showroom.',
   'schede': [
     scheda('assets/img/casa/prod/wc-dream-amb.webp', 'Woodco', 'Dream', 'La collezione più ampia: rovere, noce, teak e olmo in tante tonalità.', 'Rovere, noce, teak'),
     scheda('assets/img/casa/prod/wc-kalika-amb.webp', 'Woodco', 'Kalika', 'Rovere piallato a mano e spazzolato, finitura oliata: caldo e vellutato al tatto.', 'Rovere piallato a mano'),
     scheda('assets/img/casa/prod/wc-sense-amb.webp', 'Woodco', 'Sense', 'Parquet sottile in rovere europeo, opaco e dai toni naturali: ideale nelle ristrutturazioni.', 'Rovere europeo'),
+    scheda('assets/img/casa/prod/wc-ground-amb.webp', 'Woodco', 'Ground', 'Rovere naturale dall’effetto grezzo, con nodi e spaccature in vista: materico e autentico.', 'Rovere effetto grezzo'),
+    scheda('assets/img/casa/prod/wc-her-amb.webp', 'Woodco', 'Her', 'La spina italiana in rovere europeo, in più colori: un disegno classico che dà ritmo alla stanza.', 'Spina italiana'),
+    scheda('assets/img/casa/prod/wc-star-amb.webp', 'Woodco', 'Star', 'Rovere a spina 45° con nodi autentici e finitura opaca: il parquet dei palazzi storici, in chiave contemporanea.', 'Spina ungherese'),
     scheda('assets/img/casa/prod/flow-40-amb.webp', 'Flow', 'Flow 40', 'SPC effetto rovere, resistente all’acqua, posa a click, 5 mm con materassino incorporato.', 'SPC effetto legno'),
     scheda('assets/img/casa/prod/flow-55-amb.webp', 'Flow', 'Flow 55', 'La versione più robusta e silenziosa, plance lunghe effetto legno ed effetto cemento.', 'SPC effetto legno'),
     scheda('assets/img/casa/prod/flow-spina-amb.webp', 'Flow', 'Flow Spina', 'La spina di pesce classica in SPC impermeabile.', 'SPC a spina di pesce'),
@@ -229,6 +234,7 @@ PAGINE = [
   'faq': [
     ('Si può posare il parquet sopra le vecchie piastrelle?', 'I pavimenti SPC Flow sì: si posano flottanti a click anche sopra il pavimento esistente. Per il parquet in legno dipende dal fondo: mandaci una foto e ne parliamo.'),
     ('L’SPC teme l’acqua?', 'No, l’SPC Flow è resistente all’acqua e agli urti. Resta comunque un pavimento da interni.'),
+    ('Che differenza c’è tra spina italiana e spina ungherese?', 'Nella spina italiana, come Woodco Her, i listelli hanno le teste dritte e si incastrano ad angolo retto. Nella spina ungherese, come Woodco Star, le teste sono tagliate a 45° e formano una punta continua. In showroom le vedi una accanto all’altra.'),
     ('Posso vedere le essenze dal vivo?', 'Sì, nello showroom di Petralia Soprana. Avvisaci su WhatsApp e ti prepariamo i campioni.'),
     ('Quanto costa al metro quadro?', 'Non pubblichiamo prezzi: dipendono da essenza, formato e posa. Scrivici le misure e ti mandiamo il preventivo.'),
   ],
@@ -287,7 +293,7 @@ PAGINE = [
     ('Rubinetteria', '''
 <p>Nove collezioni, dall’acciaio di tutti i giorni alle icone del design italiano. <strong>Gessi</strong>: Rettangolo, Anello e Gessi316, in acciaio inox AISI 316L. <strong>Ritmonio</strong>: Diametro35, disegnata da Davide Vercelli, Haptic, Tip e Taormina. <strong>Vema</strong>: le linee Steel in acciaio inox e Brass in ottone cromato, prodotte a Gozzano.</p>'''),
     ('Doccia', '''
-<p>Box doccia <strong>Samo</strong> e <strong>GME</strong>, dalla nicchia al walk-in senza porte. Piatti doccia <strong>Duplach</strong> a filo pavimento, tagliabili su misura e in diciotto colori, con pannelli coordinati che si posano anche sopra le vecchie piastrelle, senza demolire.</p>
+<p>Box doccia <strong>Samo</strong> e <strong>GME</strong>, dalla nicchia al walk-in senza porte. Piatti doccia <strong>Duplach</strong> a filo pavimento, tagliabili su misura e in diciotto colori, con pannelli coordinati che si posano anche sopra le vecchie piastrelle, senza demolire. Come capire se si può fare nel tuo bagno lo spieghiamo nella guida <a href="/doccia-senza-demolire/">rifare la doccia senza demolire</a>.</p>
 <p>Sanitari sospesi o a terra di Ceramica Catalano, Alice Ceramica, Ceramica Globo e RAK Ceramics completano il bagno, insieme ai lavabi Karag in acciaio e in pietra naturale lavorata a mano. Per pavimento e pareti vedi <a href="/piastrelle-pavimenti/">piastrelle e rivestimenti</a>.</p>'''),
   ],
   'marchi': ['Treesse', 'Gessi', 'Ritmonio', 'Vema', 'Samo', 'GME', 'Duplach', 'Ceramica Catalano', 'Alice Ceramica', 'Ceramica Globo', 'RAK Ceramics', 'Karag'],
@@ -302,12 +308,12 @@ PAGINE = [
     scheda('assets/img/casa/prod/ali-form-amb.webp', 'Alice Ceramica', 'Form', 'Vaso e bidet sospesi dalle forme morbide e avvolgenti, facili da pulire.', 'Sanitari sospesi'),
   ],
   'faq': [
-    ('Posso rifare la doccia senza demolire?', 'Spesso sì: i pannelli Duplach si posano anche sopra le vecchie piastrelle e i piatti doccia si tagliano su misura. Mandaci una foto della doccia che hai.'),
+    ('Posso rifare la doccia senza demolire?', 'Spesso sì: i pannelli Duplach si posano anche sopra le vecchie piastrelle e i piatti doccia si tagliano su misura. Leggi la guida <a href="/doccia-senza-demolire/">rifare la doccia senza demolire</a> o mandaci una foto della doccia che hai.'),
     ('Avete vasche da centro stanza?', 'Sì, le vasche freestanding Treesse, come Alma, Camelia, Inka, Eos, Cross e Viva, anche bicolore.'),
     ('Posso provare il bagno prima di comprarlo?', 'Sulla home del sito c’è il Render del bagno, un simulatore 3D sulle tue misure con i nostri prodotti. In showroom vedi tutto dal vivo.'),
     ('Consegnate fuori provincia?', 'Sì, in tutta la Sicilia. Vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.'),
   ],
-  'correlati': ['piastrelle-pavimenti', 'minipiscine', 'porte', 'showroom-petralia-soprana'],
+  'correlati': ['doccia-senza-demolire', 'piastrelle-pavimenti', 'minipiscine', 'porte', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'minipiscine', 'menu': 'Minipiscine',
@@ -524,6 +530,76 @@ PAGINE = [
     ('Quanto costa una stufa a pellet o a legna?', 'Non pubblichiamo prezzi online: dipendono da modello, finitura e installazione. Scrivici su WhatsApp e ti mandiamo prezzo e disponibilità.'),
   ],
   'correlati': ['potenza-stufa-pellet', 'stufe-a-pellet', 'stufe-a-legna', 'conto-termico', 'consegna-montaggio-sicilia'],
+ },
+ {
+  'slug': 'doccia-senza-demolire', 'menu': 'Doccia senza demolire', 'articolo': True, 'pubblicata': '2026-12-21',
+  'title': 'Rifare la doccia senza demolire: pannelli e piatti su misura | BraccoBrand',
+  'desc': 'Pannelli Duplach sopra le vecchie piastrelle, piatto doccia tagliato su misura e box nuovo: quando si può rifare la doccia senza demolire e quando no. Showroom a Petralia Soprana.',
+  'kick': 'Guida · Bagno', 'h1': 'Rifare la doccia <em>senza demolire.</em>',
+  'lead': 'Spesso si può: le pareti si rivestono con pannelli Duplach posati sopra le vecchie piastrelle, il piatto si cambia con uno tagliato sulla misura esatta del tuo spazio e il box si sceglie su misura. Non si può, o non subito, quando c’è acqua che passa dove non dovrebbe. Qui ti spieghiamo come capirlo e come scegliere, con i prodotti che trovi nel nostro showroom di Petralia Soprana.',
+  'img': ('assets/img/casa/prod/dup-pan-pietra-amb.webp', 'assets/img/casa/prod/dup-pan-pietra-amb4k.webp', 'Doccia con pannelli Duplach effetto pietra grigio e piatto doccia coordinato nello stesso colore'),
+  'wa': 'Buongiorno, vorrei rifare la doccia senza demolire. Vi mando foto e misure.',
+  'sezioni': [
+    ('Si può fare nel tuo bagno? Le quattro verifiche', '''
+<p>Prima di scegliere colori e finiture, guarda la doccia che hai. Se tutte e quattro le risposte sono «sì», rifarla senza demolire è quasi sempre la strada giusta.</p>
+<ol>
+<li><strong>Le piastrelle sono ben attaccate?</strong> Battile piano con le nocche: se qualcuna suona vuota, si muove o è crepata, va sistemata prima. I pannelli si posano sopra le piastrelle, ma il fondo deve essere solido e piano.</li>
+<li><strong>Non ci sono infiltrazioni?</strong> Macchie di umidità sulla parete dietro la doccia, sul soffitto del piano di sotto o sul pavimento accanto al piatto vogliono dire che l’acqua passa. Prima si trova e si ripara la perdita, poi si riveste.</li>
+<li><strong>Lo scarico resta dov’è?</strong> Se va bene la posizione attuale dello scarico, scegli un piatto che la rispetti (vedi sotto). Spostarlo vuol dire quasi sempre aprire il pavimento.</li>
+<li><strong>Rubinetti e tubi funzionano?</strong> Se il miscelatore a incasso va cambiato o i tubi sono vecchi, conviene farlo adesso, prima di chiudere le pareti con i pannelli.</li>
+</ol>
+<p>Non sei sicuro? Mandaci su WhatsApp due foto della doccia, una da lontano e una da vicino sulle fughe e sul piatto: ti diciamo noi come procedere.</p>'''),
+    ('Le pareti: pannelli al posto delle piastrelle', '''
+<p>I pannelli <strong>Duplach</strong> rivestono le pareti della doccia <strong>senza fughe</strong>: niente righe nere da pulire, una superficie continua dal piatto in su. Si posano anche <strong>sopra le vecchie piastrelle</strong>, quindi niente martello, niente calcinacci, niente polvere in casa.</p>
+<ul>
+<li><strong>Tinta unita</strong>: lisci, negli stessi diciotto colori dei piatti doccia, dal bianco all’antracite, dal terracotta all’oliva.</li>
+<li><strong>Effetto pietra e ardesia</strong>: la stessa superficie materica del piatto, anche in parete, per una doccia uniforme dal pavimento al soffitto.</li>
+<li><strong>3D Designs</strong>: stampati con marmi venati, legni, terrazzo, cemento e decori, per una parete che diventa il punto forte del bagno.</li>
+</ul>
+<p>I pannelli lisci, pietra e ardesia arrivano fino a <strong>120 × 240 cm</strong> con uno spessore di <strong>4 mm</strong>: in una doccia normale bastano poche lastre, con pochissime giunzioni.</p>'''),
+    ('Il piatto: sceglilo partendo dallo scarico', '''
+<p>Il vecchio piatto va tolto, ma il nuovo piatto Duplach <strong>si taglia su misura</strong>: si adatta allo spazio che hai, invece di costringerti ad allargarlo o a riempire i buchi. Il modo più semplice per scegliere è partire da dove si trova oggi lo scarico.</p>
+<div class="tab-scroll"><table class="tab tab--testo">
+<thead><tr><th scope="col">Il tuo scarico è…</th><th scope="col">Guarda</th><th scope="col">Com’è</th></tr></thead>
+<tbody>
+<tr><th scope="row">In un angolo</th><td>Stone Mio</td><td>Piatto a filo pavimento con lo scarico decentrato in un angolo</td></tr>
+<tr><th scope="row">Al centro</th><td>Stone Sorty</td><td>Il più essenziale, scarico centrale, antiscivolo</td></tr>
+<tr><th scope="row">Su un lato</th><td>Stone Smart · Stone Zeus</td><td>Canalina lineare sul lato; nella Zeus è coperta, nella stessa finitura del piatto</td></tr>
+<tr><th scope="row">Non conta, conta l’effetto</th><td>Stone Plus · Stone 3D</td><td>Plus: superficie ardesia, 3 cm di spessore. 3D: stampa effetto legno, marmo o cemento, oltre 100 decori</td></tr>
+</tbody></table></div>
+<p>I piatti Duplach si fanno in diciotto colori, gli stessi dei pannelli: puoi averli <strong>nello stesso colore delle pareti</strong>, per una doccia tutta coordinata. Quale modello va bene per il tuo scarico te lo confermiamo noi dalle foto.</p>'''),
+    ('Il box: nuovo, anche su misura', '''
+<p>Con pareti e piatto nuovi, il vecchio box di solito stona. In showroom trovi i box doccia <strong>Samo</strong> e <strong>GME</strong>:</p>
+<ul>
+<li><strong>Doccia in nicchia</strong>: porta scorrevole come la GME Temple, cristallo temperato da 6 mm su binario in acciaio.</li>
+<li><strong>Doccia ad angolo</strong>: Samo Europa, a nicchia, ad angolo o semicircolare, con porte scorrevoli, a battente o a soffietto.</li>
+<li><strong>Misure particolari</strong>: Samo Polaris Super, cristallo da 8 mm e cerniere a scomparsa, realizzabile anche su misura.</li>
+<li><strong>Senza porte</strong>: le pareti walk-in Samo Open o GME Screen Black Chess, con la griglia nera in stile industriale.</li>
+</ul>
+<p>Rubinetteria e soffioni sono nella pagina <a href="/arredo-bagno/">arredo bagno</a>.</p>'''),
+    ('Come lavoriamo', '''
+<p>Si parte da WhatsApp: ci mandi foto e misure della doccia, ti diciamo se si può fare senza demolire e cosa serve. Poi scegli in showroom, dal vivo, colori, superfici e box, mettendo uno accanto all’altro i campioni di pannello e piatto. Consegna e montaggio li facciamo noi, nelle Madonie e in tutta la Sicilia: vedi <a href="/consegna-montaggio-sicilia/">consegna e montaggio</a>.</p>
+<p>Se invece il bagno va rifatto da capo, partiamo dal pavimento: guarda <a href="/piastrelle-pavimenti/">piastrelle e pavimenti</a>.</p>'''),
+  ],
+  'schede_titolo': 'Pannelli e piatti Duplach in showroom',
+  'schede_intro': 'Foto ufficiali Duplach. Prezzo e disponibilità su richiesta: ti rispondiamo noi su WhatsApp.',
+  'schede': [
+    scheda('assets/img/casa/prod/dup-pan-liso-amb.webp', 'Duplach', 'Pannelli tinta unita', 'Da posare anche sopra le vecchie piastrelle: niente fughe, colori coordinati al piatto.', 'Rivestimento doccia', specs=[('Formato', 'fino a 120 × 240 cm'), ('Spessore', '4 mm')], land=False),
+    scheda('assets/img/casa/prod/dup-pan-pietra-amb.webp', 'Duplach', 'Pannelli pietra', 'La texture ardesia o pietra del piatto, anche in parete.', 'Effetto ardesia e pietra', specs=[('Formato', 'fino a 120 × 240 cm'), ('Spessore', '4 mm')], land=False),
+    scheda('assets/img/casa/prod/dup-pan-3d-amb.webp', 'Duplach', 'Pannelli 3D Designs', 'Marmi venati, legni e decori stampati: una parete scenografica, senza demolire.', 'Effetto marmo e decori', land=False),
+    scheda('assets/img/casa/prod/dup-mio-amb.webp', 'Duplach', 'Stone Mio', 'Piatto a filo pavimento con lo scarico decentrato in un angolo.', 'Scarico in angolo', specs=[('Taglio', 'su misura'), ('Colori', '18')], land=False),
+    scheda('assets/img/casa/prod/dup-plus-amb.webp', 'Duplach', 'Stone Plus', 'Superficie ardesia, antiscivolo e antibatterica, anche in colori intensi.', 'Effetto ardesia', specs=[('Spessore', '3 cm'), ('Colori', '18')], land=False),
+    scheda('assets/img/casa/prod/dup-smart-amb.webp', 'Duplach', 'Stone Smart', 'Lo scarico diventa una canalina lineare sul lato, facile da pulire.', 'Canalina laterale', specs=[('Spessore', '3 cm'), ('Colori', '18')], land=False),
+  ],
+  'faq': [
+    ('Si possono mettere i pannelli sopra le vecchie piastrelle?', 'Sì, i pannelli Duplach si posano anche sopra le piastrelle esistenti, purché siano ben attaccate e la parete non abbia infiltrazioni. Mandaci una foto e lo verifichiamo.'),
+    ('Devo cambiare anche il piatto doccia?', 'Non sempre, ma se il piatto è rovinato, ingiallito o perde conviene farlo insieme alle pareti: il piatto Duplach si taglia su misura e si abbina nello stesso colore dei pannelli.'),
+    ('Il piatto nuovo deve avere le stesse misure del vecchio?', 'No: i piatti Duplach si tagliano su misura, quindi si adattano allo spazio che hai. Conviene invece rispettare la posizione dello scarico: per questo ci sono modelli con scarico in angolo, al centro o con canalina sul lato.'),
+    ('I pannelli hanno le fughe?', 'No, sono lastre fino a 120 × 240 cm: in una doccia normale ne bastano poche, con pochissime giunzioni e niente fughe da pulire.'),
+    ('Fate anche il montaggio?', 'Sì, consegniamo e montiamo nelle Madonie e in tutta la Sicilia, partendo dallo showroom di Petralia Soprana.'),
+    ('Quanto costa rifare la doccia senza demolire?', 'Non pubblichiamo prezzi online: dipendono da misure, modelli e lavoro da fare. Mandaci foto e misure su WhatsApp e ti prepariamo il preventivo.'),
+  ],
+  'correlati': ['arredo-bagno', 'piastrelle-pavimenti', 'consegna-montaggio-sicilia', 'showroom-petralia-soprana'],
  },
  {
   'slug': 'consegna-montaggio-sicilia', 'menu': 'Consegna e montaggio',
