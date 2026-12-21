@@ -22,3 +22,7 @@ Stato: non ancora interrogati (nessuno strumento per farlo da questo giro). Da r
 18. BraccoBrand cos'è?
 19. Stufa combinata legna e pellet: dove vederla in Sicilia?
 20. Negozi per ristrutturare il bagno nelle Madonie?
+21. Meglio una stufa a pellet o a legna per una casa in montagna in Sicilia?
+22. Una stufa a pellet funziona se manca la corrente?
+
+14/12/2026: assistenti ancora non interrogabili da questo giro. Controllo indiretto: la ricerca web «BraccoBrand Ceramiche Bracco Petralia Soprana» non restituisce ancora il sito (escono solo marchi di ceramica). Finché Google non indicizza bene il marchio, è difficile che le AI lo citino: servono scheda Google, Search Console e citazioni (vedi da-fare-titolare).
