@@ -81,6 +81,17 @@ Grazie, buona giornata.
 
 ---
 
+## Novità del 21 dicembre
+
+### Post della settimana per la scheda Google (Post 6 — da usare dopo il «pubblica» della PR #13)
+```
+Rifare la doccia senza demolire? Spesso si può: i pannelli Duplach si posano sopra le vecchie piastrelle, senza fughe, e il piatto doccia si taglia su misura, nello stesso colore delle pareti. Mandaci due foto della tua doccia su WhatsApp e ti diciamo se si può fare. Pannelli e piatti li vedi dal vivo nello showroom di Petralia Soprana.
+```
+Pulsante: «Scopri di più» → https://www.braccobrand.com/doccia-senza-demolire/ (foto: una doccia rifatta da voi, se l'avete; altrimenti i campioni Duplach in showroom)
+
+### Una domanda per il prossimo giro
+Fate anche la trasformazione **da vasca a doccia**? Se sì, la prossima guida sarà su questo (è una delle ricerche più frequenti e in Sicilia nessun negozio ha una pagina così). Basta rispondere «sì» o «no» nella conversazione del sito.
+
 ## Altre cose (quando hai tempo)
 
 - **Concorrenti**: scrivimi i 3-5 negozi che consideri concorrenti (stufe, ceramiche, bagno) tra Madonie, Palermo e Caltanissetta.
