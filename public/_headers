@@ -11,3 +11,4 @@
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
+# Prova chiave Cloudflare 2026-12-22
