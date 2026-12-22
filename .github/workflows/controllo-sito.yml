@@ -1,0 +1,37 @@
+# Allarme: ogni 30 minuti controlla che il sito risponda.
+# Se il sito non risponde per 3 tentativi di fila (circa 3 minuti), questo controllo risulta "fallito"
+# e GitHub manda un'email al titolare. Si può lanciare anche a mano da GitHub > Actions.
+# Nota: GitHub sospende i controlli programmati dopo 60 giorni senza modifiche al sito;
+# in quel caso basta riattivarli da Actions > Controllo sito > Enable workflow.
+
+name: Controllo sito
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Il sito risponde?
+        run: |
+          prova() {
+            code=$(curl -s -o /tmp/p.html -w '%{http_code}' -L --max-time 30 "$1?controllo=$(date +%s)" || echo 000)
+            [ "$code" = "200" ] && grep -q 'BraccoBrand' /tmp/p.html
+          }
+          for u in https://www.braccobrand.com/ https://braccobrand.com/; do
+            ok=no
+            for t in 1 2 3; do
+              if prova "$u"; then ok=si; break; fi
+              echo "Tentativo $t: $u non risponde bene, riprovo tra 60 secondi..."; sleep 60
+            done
+            if [ "$ok" = "si" ]; then echo "OK: $u"; else
+              echo "::error::IL SITO NON RISPONDE: $u (dopo 3 tentativi). Controllare su dash.cloudflare.com o scrivere a Claude."
+              exit 1
+            fi
+          done

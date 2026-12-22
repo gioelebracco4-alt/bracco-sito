@@ -282,9 +282,29 @@ def dnssec():
         print(f'   {k}: {d.get(k)}')
 
 
+def certificati():
+    # CAA: solo questi enti possono rilasciare il "lucchetto" (certificato) per braccobrand.com.
+    # Sono quelli usati da Cloudflare, più Actalis (Aruba) per i servizi di posta.
+    # Nessun altro potrà creare un certificato falso per il nostro dominio.
+    z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
+    enti = ['letsencrypt.org', 'pki.goog', 'sectigo.com', 'ssl.com', 'digicert.com', 'actalis.it']
+    r = cf('GET', f'/zones/{z}/dns_records?type=CAA&name={DOMINIO}&per_page=100')
+    if not r.get('success'):
+        sys.exit('::warning::Record CAA non leggibili (la chiave Cloudflare forse non ha il permesso): ' + errori(r))
+    presenti = {((x.get('data') or {}).get('tag'), (x.get('data') or {}).get('value')) for x in r.get('result', [])}
+    for tag in ('issue', 'issuewild'):
+        for ente in enti:
+            if (tag, ente) in presenti:
+                continue
+            a = cf('POST', f'/zones/{z}/dns_records', {'type': 'CAA', 'name': DOMINIO, 'ttl': 3600,
+                                                       'data': {'flags': 0, 'tag': tag, 'value': ente}})
+            print('CAA', tag, ente, 'ok' if a.get('success') else errori(a))
+    print('Certificati: solo', ', '.join(enti), 'possono rilasciare il lucchetto per', DOMINIO)
+
+
 def solo_account():
     output('account', account())
 
 
 if __name__ == '__main__':
-    {'prepara': prepara, 'domini': domini, 'account': solo_account, 'statistiche': statistiche, 'analytics': analytics, 'dnssec': dnssec}[sys.argv[1]]()
+    {'prepara': prepara, 'domini': domini, 'account': solo_account, 'statistiche': statistiche, 'analytics': analytics, 'dnssec': dnssec, 'certificati': certificati}[sys.argv[1]]()

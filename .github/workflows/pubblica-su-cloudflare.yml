@@ -29,7 +29,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (versione fissa)
         if: env.CLOUDFLARE_API_TOKEN != ''
         with:
           fetch-depth: 1
@@ -44,7 +44,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
           RAMO: ${{ github.head_ref }}
         run: |
-          npx --yes wrangler@3 pages deploy public --project-name braccobrand --branch "$RAMO" --commit-dirty=true | tee /tmp/out.txt
+          npx --yes wrangler@3.114.17 pages deploy public --project-name braccobrand --branch "$RAMO" --commit-dirty=true | tee /tmp/out.txt
           ALIAS=$(echo "$RAMO" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28 | sed -E 's/-+$//')
           echo "url=https://$ALIAS.braccobrand.pages.dev" >> "$GITHUB_OUTPUT"
       - name: Scrivi il link dell'anteprima nella pull request
@@ -72,7 +72,7 @@ jobs:
             echo "ok=si" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (versione fissa)
         if: steps.chiave.outputs.ok == 'si'
         with:
           fetch-depth: 1
@@ -86,7 +86,7 @@ jobs:
         if: steps.chiave.outputs.ok == 'si'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
-        run: npx --yes wrangler@3 pages deploy public --project-name braccobrand --branch main --commit-dirty=true
+        run: npx --yes wrangler@3.114.17 pages deploy public --project-name braccobrand --branch main --commit-dirty=true
 
       - name: Collega www.braccobrand.com e braccobrand.com
         if: steps.chiave.outputs.ok == 'si'
@@ -96,6 +96,11 @@ jobs:
         if: steps.chiave.outputs.ok == 'si'
         continue-on-error: true
         run: python3 strumenti/cloudflare.py dnssec
+
+      - name: Solo gli enti di Cloudflare possono rilasciare il lucchetto (CAA)
+        if: steps.chiave.outputs.ok == 'si'
+        continue-on-error: true
+        run: python3 strumenti/cloudflare.py certificati
 
       - name: Attiva Web Analytics (statistiche senza cookie)
         if: steps.chiave.outputs.ok == 'si'
