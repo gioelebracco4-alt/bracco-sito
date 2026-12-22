@@ -46,14 +46,17 @@ def output(nome, valore):
             f.write(f'{nome}={valore}\n')
 
 
-DMARC = 'v=DMARC1; p=quarantine; adkim=r; aspf=r;'
+# Dal 22/12/2026: la casella @braccobrand.com riceve ma non spedisce, quindi le email "a nome nostro"
+# che non partono da Aruba vengono rifiutate (DMARC reject, SPF -all).
+DMARC = 'v=DMARC1; p=reject; adkim=r; aspf=r;'
+SPF = 'v=spf1 include:_spf.aruba.it -all'
 
 # Record copiati da Aruba il 05/12/2026 (posta, ftp, webmail, autoconfigurazione, verifiche).
 RECORD = [
     ('MX', DOMINIO, 'mx.braccobrand.com', 10),
-    ('TXT', DOMINIO, 'v=spf1 include:_spf.aruba.it ~all', None),
+    ('TXT', DOMINIO, SPF, None),
     ('TXT', DOMINIO, 'google-site-verification=supROtAiY_i1I5SgJ3R7souVsGQdfKtcU2OQ-aTxJkQ', None),
-    # DMARC: dal 22/12/2026 le email false a nome di @braccobrand.com finiscono nello spam (prima: p=none).
+    # DMARC: dal 22/12/2026 le email false a nome di @braccobrand.com vengono rifiutate (prima: p=none).
     ('TXT', '_dmarc.' + DOMINIO, DMARC, None),
     ('TXT', 'a1._domainkey.' + DOMINIO, 'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoOhAWzBuKQYXU6E3E9efq+DPvtkkvWPg3EtB+BT2cTrMGh6Xy00mXfPi/EzubRpbhHpv3b3k1d65Vyhmpp5O3HzTQyzIqYMMF5iF5y05D5aEux3pj/i1g5LkAOFE0Xdf+wnI8zppP2jP7IV4bwKPr1OnBqOjs8hfBWSEGaCSFD/aVbOdNldHiwSalzDL38E+IcT0KQB+BdutC2T9B5idcSPaBY57sC4hq31wpBlgNcYpIMDxOQN+E9E+TbgnlJYCOYsD5S0amYFivcJObjSGpdstMBfaM1ox5iEQVpEhLz5cwgohjrMst2us7G9eHZ6p2jR7X+/yTP8ryAAywzMJ5wIDAQAB', None),
     ('CNAME', 'imap.' + DOMINIO, 'imaps.aruba.it', None),
@@ -119,17 +122,19 @@ def prepara():
             r = cf('POST', f'/zones/{zid}/dns_records', {'type': 'CNAME', 'name': nome, 'content': sotto, 'proxied': True, 'ttl': 1})
             print('Collegato', nome, '->', sotto, 'ok' if r.get('success') else errori(r))
 
-    # Un solo record DMARC: se c'è quello vecchio lo aggiorno (due record DMARC verrebbero ignorati)
-    vecchi = [r for r in esistenti if r['type'] == 'TXT' and r['name'] == '_dmarc.' + DOMINIO]
-    if vecchi and not any(norm(r['content']) == norm(DMARC) for r in vecchi):
-        r = cf('PATCH', f"/zones/{zid}/dns_records/{vecchi[0]['id']}", {'content': DMARC})
-        print('Aggiornato DMARC:', DMARC, 'ok' if r.get('success') else errori(r))
-        if r.get('success'):
-            vecchi[0]['content'] = DMARC
-    if any(norm(x['content']) == norm(DMARC) for x in vecchi):
-        for extra in [x for x in vecchi if norm(x['content']) != norm(DMARC)]:
-            cf('DELETE', f"/zones/{zid}/dns_records/{extra['id']}")
-            print('Tolto un DMARC doppio:', extra['content'])
+    # Un solo record SPF e un solo DMARC: se c'è quello vecchio lo aggiorno (due record verrebbero ignorati)
+    for nome, inizio, giusto in ((DOMINIO, 'v=spf1', SPF), ('_dmarc.' + DOMINIO, 'v=dmarc1', DMARC)):
+        vecchi = [r for r in esistenti if r['type'] == 'TXT' and r['name'] == nome and norm(r['content']).startswith(inizio)]
+        if vecchi and not any(norm(r['content']) == norm(giusto) for r in vecchi):
+            r = cf('PATCH', f"/zones/{zid}/dns_records/{vecchi[0]['id']}", {'content': giusto})
+            print('Aggiornato', nome, '->', giusto, 'ok' if r.get('success') else errori(r))
+            if r.get('success'):
+                vecchi[0]['content'] = giusto
+        if any(norm(x['content']) == norm(giusto) for x in vecchi):
+            for extra in [x for x in vecchi if norm(x['content']) != norm(giusto)]:
+                cf('DELETE', f"/zones/{zid}/dns_records/{extra['id']}")
+                print('Tolto un record doppio:', extra['content'])
+        esistenti = [x for x in esistenti if x not in vecchi] + [x for x in vecchi if norm(x['content']) == norm(giusto)]
 
     # Posta e servizi Aruba
     for tipo, nome, valore, prio in RECORD:
