@@ -92,6 +92,11 @@ jobs:
         if: steps.chiave.outputs.ok == 'si'
         run: python3 strumenti/cloudflare.py domini
 
+      - name: Attiva la firma digitale del dominio (DNSSEC)
+        if: steps.chiave.outputs.ok == 'si'
+        continue-on-error: true
+        run: python3 strumenti/cloudflare.py dnssec
+
       - name: Attiva Web Analytics (statistiche senza cookie)
         if: steps.chiave.outputs.ok == 'si'
         continue-on-error: true
