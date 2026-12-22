@@ -47,7 +47,10 @@ jobs:
         run: |
           cat > ~/.lftprc <<'EOF'
           set ftp:ssl-allow true
-          set ssl:verify-certificate false
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:ssl-protect-list true
+          set ssl:verify-certificate true
           set ftp:passive-mode true
           set net:max-retries 3
           set net:timeout 30
@@ -56,8 +59,22 @@ jobs:
           printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
           chmod 600 ~/.netrc
 
+      # Sicurezza: la password e i file viaggiano solo cifrati e solo verso il vero server Aruba
+      # (certificato controllato). Se la connessione sicura non riesce, la copia su Aruba viene saltata:
+      # il sito vero è su Cloudflare e non cambia nulla.
+      - name: Prova la connessione sicura
+        id: sicura
+        run: |
+          if lftp -c "open $FTP_SERVER; cls -1 >/dev/null"; then
+            echo "ok=si" >> "$GITHUB_OUTPUT"; echo "Connessione cifrata e certificato verificati."
+          else
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+            echo "::warning::Connessione sicura ad Aruba non riuscita (certificato non valido per $FTP_SERVER?). Copia su Aruba saltata: il sito su Cloudflare non cambia. Prova con FTP_SERVER = il nome del server indicato da Aruba nel pannello."
+          fi
+
       - name: Trova la cartella del sito sul server
         id: dir
+        if: steps.sicura.outputs.ok == 'si'
         run: |
           if [ -n "$FTP_DIR" ]; then DIR="$FTP_DIR"; else
             LIST=$(lftp -c "open $FTP_SERVER; cls -1" | tr -d '\r')
@@ -76,6 +93,7 @@ jobs:
 
       - name: Esiste già la copia del vecchio sito?
         id: backup
+        if: steps.sicura.outputs.ok == 'si'
         run: |
           if git ls-remote --exit-code --heads origin backup-vecchio-sito >/dev/null 2>&1; then
             echo "fatto=si" >> "$GITHUB_OUTPUT"; echo "Copia del vecchio sito già presente: la salto."
@@ -84,14 +102,14 @@ jobs:
           fi
 
       - name: Scarica il vecchio sito (solo la prima volta)
-        if: steps.backup.outputs.fatto == 'no'
+        if: steps.sicura.outputs.ok == 'si' && steps.backup.outputs.fatto == 'no'
         run: |
           mkdir -p vecchio-sito
           lftp -c "open $FTP_SERVER; mirror --parallel=4 --verbose=1 '${{ steps.dir.outputs.dir }}' vecchio-sito"
           echo "File salvati: $(find vecchio-sito -type f | wc -l)"; du -sh vecchio-sito
 
       - name: Conserva la copia come allegato (90 giorni)
-        if: steps.backup.outputs.fatto == 'no'
+        if: steps.sicura.outputs.ok == 'si' && steps.backup.outputs.fatto == 'no'
         uses: actions/upload-artifact@v4
         with:
           name: vecchio-sito-aruba
@@ -100,7 +118,7 @@ jobs:
           include-hidden-files: true
 
       - name: Conserva la copia nel ramo backup-vecchio-sito
-        if: steps.backup.outputs.fatto == 'no'
+        if: steps.sicura.outputs.ok == 'si' && steps.backup.outputs.fatto == 'no'
         run: |
           find vecchio-sito -type f -size +90M -print -delete || true
           cd vecchio-sito
@@ -112,10 +130,12 @@ jobs:
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" backup-vecchio-sito
 
       - name: Carica il nuovo sito
+        if: steps.sicura.outputs.ok == 'si'
         run: |
           lftp -c "open $FTP_SERVER; mirror -R --delete --parallel=4 --verbose=1 --exclude-glob cgi-bin/ public/ '${{ steps.dir.outputs.dir }}'"
 
       - name: Controlla che il sito risponda
+        if: steps.sicura.outputs.ok == 'si'
         run: |
           sleep 10
           for u in https://www.braccobrand.com/ https://braccobrand.com/ http://www.braccobrand.com/; do

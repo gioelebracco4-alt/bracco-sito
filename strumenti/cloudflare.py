@@ -46,12 +46,15 @@ def output(nome, valore):
             f.write(f'{nome}={valore}\n')
 
 
+DMARC = 'v=DMARC1; p=quarantine; adkim=r; aspf=r;'
+
 # Record copiati da Aruba il 05/12/2026 (posta, ftp, webmail, autoconfigurazione, verifiche).
 RECORD = [
     ('MX', DOMINIO, 'mx.braccobrand.com', 10),
     ('TXT', DOMINIO, 'v=spf1 include:_spf.aruba.it ~all', None),
     ('TXT', DOMINIO, 'google-site-verification=supROtAiY_i1I5SgJ3R7souVsGQdfKtcU2OQ-aTxJkQ', None),
-    ('TXT', '_dmarc.' + DOMINIO, 'v=DMARC1; p=none; adkim=r; aspf=r;', None),
+    # DMARC: dal 22/12/2026 le email false a nome di @braccobrand.com finiscono nello spam (prima: p=none).
+    ('TXT', '_dmarc.' + DOMINIO, DMARC, None),
     ('TXT', 'a1._domainkey.' + DOMINIO, 'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoOhAWzBuKQYXU6E3E9efq+DPvtkkvWPg3EtB+BT2cTrMGh6Xy00mXfPi/EzubRpbhHpv3b3k1d65Vyhmpp5O3HzTQyzIqYMMF5iF5y05D5aEux3pj/i1g5LkAOFE0Xdf+wnI8zppP2jP7IV4bwKPr1OnBqOjs8hfBWSEGaCSFD/aVbOdNldHiwSalzDL38E+IcT0KQB+BdutC2T9B5idcSPaBY57sC4hq31wpBlgNcYpIMDxOQN+E9E+TbgnlJYCOYsD5S0amYFivcJObjSGpdstMBfaM1ox5iEQVpEhLz5cwgohjrMst2us7G9eHZ6p2jR7X+/yTP8ryAAywzMJ5wIDAQAB', None),
     ('CNAME', 'imap.' + DOMINIO, 'imaps.aruba.it', None),
     ('CNAME', 'autoconfig.' + DOMINIO, 'autodiscover.aruba.it', None),
@@ -115,6 +118,18 @@ def prepara():
         if not any(r['name'] == nome and r['type'] == 'CNAME' and norm(r['content']) == sotto for r in esistenti):
             r = cf('POST', f'/zones/{zid}/dns_records', {'type': 'CNAME', 'name': nome, 'content': sotto, 'proxied': True, 'ttl': 1})
             print('Collegato', nome, '->', sotto, 'ok' if r.get('success') else errori(r))
+
+    # Un solo record DMARC: se c'è quello vecchio lo aggiorno (due record DMARC verrebbero ignorati)
+    vecchi = [r for r in esistenti if r['type'] == 'TXT' and r['name'] == '_dmarc.' + DOMINIO]
+    if vecchi and not any(norm(r['content']) == norm(DMARC) for r in vecchi):
+        r = cf('PATCH', f"/zones/{zid}/dns_records/{vecchi[0]['id']}", {'content': DMARC})
+        print('Aggiornato DMARC:', DMARC, 'ok' if r.get('success') else errori(r))
+        if r.get('success'):
+            vecchi[0]['content'] = DMARC
+    if any(norm(x['content']) == norm(DMARC) for x in vecchi):
+        for extra in [x for x in vecchi if norm(x['content']) != norm(DMARC)]:
+            cf('DELETE', f"/zones/{zid}/dns_records/{extra['id']}")
+            print('Tolto un DMARC doppio:', extra['content'])
 
     # Posta e servizi Aruba
     for tipo, nome, valore, prio in RECORD:
@@ -244,9 +259,27 @@ def statistiche():
         print('Ancora nessun dato', r.get('errors') or '')
 
 
+def dnssec():
+    # Firma digitale del dominio (DNSSEC): impedisce di dirottare chi scrive braccobrand.com verso un sito falso.
+    # Cloudflare firma i record; per completare serve inserire il codice DS qui sotto nel pannello Aruba.
+    z = cf('GET', f'/zones?name={DOMINIO}')['result'][0]['id']
+    r = cf('GET', f'/zones/{z}/dnssec')
+    stato = (r.get('result') or {}).get('status')
+    if stato not in ('active', 'pending'):
+        r = cf('PATCH', f'/zones/{z}/dnssec', {'status': 'active'})
+        if not r.get('success'):
+            sys.exit('::warning::DNSSEC non attivato (la chiave Cloudflare forse non ha il permesso): ' + errori(r))
+        print('DNSSEC attivato su Cloudflare.')
+    d = r.get('result') or {}
+    print('Stato DNSSEC:', d.get('status'), '(pending = manca il codice su Aruba; active = completato)')
+    print('DATI DA INSERIRE SU ARUBA (DS):')
+    for k in ('key_tag', 'algorithm', 'digest_type', 'digest', 'flags', 'public_key'):
+        print(f'   {k}: {d.get(k)}')
+
+
 def solo_account():
     output('account', account())
 
 
 if __name__ == '__main__':
-    {'prepara': prepara, 'domini': domini, 'account': solo_account, 'statistiche': statistiche, 'analytics': analytics}[sys.argv[1]]()
+    {'prepara': prepara, 'domini': domini, 'account': solo_account, 'statistiche': statistiche, 'analytics': analytics, 'dnssec': dnssec}[sys.argv[1]]()

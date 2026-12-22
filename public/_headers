@@ -1,0 +1,13 @@
+# Regole di sicurezza che Cloudflare Pages manda al browser con ogni pagina.
+# Non cambiano l'aspetto del sito.
+#  - Strict-Transport-Security: il browser usa sempre la connessione sicura (lucchetto) per un anno.
+#  - X-Frame-Options e frame-ancestors: nessun altro sito può mostrare il nostro dentro una sua finestra
+#    (è il trucco dei siti falsi che "travestono" il nostro).
+#  - base-uri e object-src: bloccano due vecchi trucchi per inserire codice estraneo nella pagina.
+#  - Permissions-Policy: fotocamera, microfono, pagamenti e USB sono spenti; la posizione resta
+#    disponibile solo al nostro sito (serve alla mappa per calcolare la strada).
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
