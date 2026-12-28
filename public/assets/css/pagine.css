@@ -247,4 +247,8 @@ h3 { font-size: 26px; margin-bottom: 8px; }
 .tab thead th { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--label-2); }
 .tab tbody th { font-weight: 600; }
 .tab td { white-space: nowrap; }
+/* Tabelle di confronto a testo (es. pellet o legna): le celle vanno a capo e stanno nello schermo del telefono */
+.tab--testo { min-width: 0; table-layout: fixed; }
+.tab--testo td { white-space: normal; }
+.tab--testo tbody th { width: 28%; }
 .prose ol { padding-left: 22px; }
