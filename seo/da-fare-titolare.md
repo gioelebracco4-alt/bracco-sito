@@ -92,6 +92,17 @@ Pulsante: «Scopri di più» → https://www.braccobrand.com/doccia-senza-demoli
 ### Una domanda per il prossimo giro
 Fate anche la trasformazione **da vasca a doccia**? Se sì, la prossima guida sarà su questo (è una delle ricerche più frequenti e in Sicilia nessun negozio ha una pagina così). Basta rispondere «sì» o «no» nella conversazione del sito.
 
+## Novità del 28 dicembre
+
+### Post della settimana per la scheda Google (Post 7 — si può usare subito)
+```
+Freddo sulle Madonie? Nello showroom di Petralia Soprana trovi le stufe a pellet e a legna accese: le vedi scaldare dal vivo e ti aiutiamo a scegliere la potenza giusta per la tua casa. Consegna e montaggio in tutta la Sicilia. Orari: lun–ven 8:00–13:00 e 14:30–19:00, sabato 8:00–13:00. Scrivici su WhatsApp al 377 9620456.
+```
+Pulsante: «Scopri di più» → https://www.braccobrand.com/stufe-a-pellet/ (foto: una stufa accesa nello showroom)
+
+### Dopo il «pubblica» della PR #18
+Prova a mandare a te stesso su WhatsApp il link https://www.braccobrand.com/stufe-a-pellet/ : deve comparire la foto grande della stufa. Se vedi ancora la vecchia anteprima, è normale per qualche giorno (WhatsApp la ricorda).
+
 ## Altre cose (quando hai tempo)
 
 - **Concorrenti**: scrivimi i 3-5 negozi che consideri concorrenti (stufe, ceramiche, bagno) tra Madonie, Palermo e Caltanissetta.
